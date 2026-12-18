@@ -20,11 +20,11 @@ Concepts tracked: **62**. Implemented or beyond: **6**.
 | languages | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | networking | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | platform | 4 | 0 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| product | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| product | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | quality | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | reliability | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | security | 8 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| **total** | **53** | **0** | **2** | **0** | **3** | **3** | **0** | **0** | **0** | **1** | **0** |
+| **total** | **52** | **1** | **2** | **0** | **3** | **3** | **0** | **0** | **0** | **1** | **0** |
 
 ## All concepts
 
@@ -73,7 +73,7 @@ Concepts tracked: **62**. Implemented or beyond: **6**.
 | PLATFORM-GITOPS | platform | GitOps delivery | lab | identified | — |  |
 | PLATFORM-IAC | platform | Infrastructure as code | product | identified | — |  |
 | PLATFORM-K8S | platform | Kubernetes deployment and autoscaling | lab | identified | — |  |
-| PRODUCT-COMPETITOR-RESEARCH | product | Evidence-based competitor research | product | identified | — | Phase 1 task P1-001 |
+| PRODUCT-COMPETITOR-RESEARCH | product | Evidence-based competitor research | product | researched | `docs/research/competitors.md`<br>`docs/research/competitor-matrix.md` | Prices need direct vendor re-verification (P1-008) |
 | PRODUCT-PRD | product | Product requirements, personas, business rules | product | identified | — | Phase 1 task P1-003 |
 | QA-A11Y | quality | Automated and manual accessibility testing | product | identified | — |  |
 | QA-CONTRACT | quality | Contract testing | product | identified | — |  |

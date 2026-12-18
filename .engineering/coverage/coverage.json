@@ -111,12 +111,15 @@
       "technologies": [],
       "productUseCase": "Positioning and differentiation",
       "track": "product",
-      "status": "identified",
-      "evidence": [],
+      "status": "researched",
+      "evidence": [
+        "docs/research/competitors.md",
+        "docs/research/competitor-matrix.md"
+      ],
       "aws": "n/a",
       "cost": "none",
       "learningObjectives": [],
-      "gaps": "Phase 1 task P1-001"
+      "gaps": "Prices need direct vendor re-verification (P1-008)"
     },
     {
       "id": "PRODUCT-PRD",

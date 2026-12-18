@@ -330,7 +330,7 @@
       "milestone": "M1.1",
       "priority": "P0",
       "risk": "T1",
-      "status": "todo",
+      "status": "done",
       "owner": "product-strategist",
       "dependsOn": [],
       "acceptance": [
@@ -338,7 +338,9 @@
         "Every claim cites URL and access date or says unverified",
         "Limitations section"
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/research/competitors.md"
+      ],
       "risks": [
         "Some sites block automated fetches; those facts stay unverified"
       ],
@@ -346,7 +348,7 @@
         "docs/research/"
       ],
       "adrs": [],
-      "notes": ""
+      "notes": "17 listed platforms plus Hudle, KheloMore, Netgen. Most facts via search summaries; evidence labelled V/S/U."
     },
     {
       "id": "P1-002",
@@ -355,7 +357,7 @@
       "milestone": "M1.1",
       "priority": "P0",
       "risk": "T1",
-      "status": "todo",
+      "status": "done",
       "owner": "product-strategist",
       "dependsOn": [
         "P1-001"
@@ -364,7 +366,9 @@
         "Matrix rows trace to profiles",
         "Differentiators ranked with rationale"
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/research/competitor-matrix.md"
+      ],
       "risks": [],
       "files": [
         "docs/research/competitor-matrix.md"
@@ -536,6 +540,31 @@
       "risks": [],
       "files": [
         ".claude/skills/"
+      ],
+      "adrs": [],
+      "notes": ""
+    },
+    {
+      "id": "P1-008",
+      "title": "Re-verify competitor prices directly on vendor pricing pages",
+      "phase": 1,
+      "milestone": "M1.1",
+      "priority": "P2",
+      "risk": "T0",
+      "status": "todo",
+      "owner": "product-strategist",
+      "dependsOn": [
+        "P1-001"
+      ],
+      "acceptance": [
+        "Every price in competitors.md is labelled V with a vendor URL, or removed"
+      ],
+      "evidence": [],
+      "risks": [
+        "Several vendor sites block automated fetches; may need the owner to check in a browser"
+      ],
+      "files": [
+        "docs/research/competitors.md"
       ],
       "adrs": [],
       "notes": ""
