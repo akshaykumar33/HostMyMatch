@@ -1,0 +1,60 @@
+{
+  "$comment": "Real public results, used as demo data so the UI is judged against reality. Verified 2026-12-18 against the wikitext of the source below (score and penaltyscore fields). Team colours are the usual kit colours, chosen for legibility.",
+  "source": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_knockout_stage",
+  "verifiedOn": "2026-12-18",
+  "competition": {
+    "name": "FIFA World Cup 2022",
+    "stage": "Knockout stage",
+    "sport": "Football",
+    "host": "Qatar",
+    "timeZone": "Asia/Qatar"
+  },
+  "participants": [
+    { "id": "NED", "name": "Netherlands", "code": "NED", "color": "#F36C21" },
+    { "id": "USA", "name": "United States", "code": "USA", "color": "#1F2A5A" },
+    { "id": "ARG", "name": "Argentina", "code": "ARG", "color": "#6CACE4" },
+    { "id": "AUS", "name": "Australia", "code": "AUS", "color": "#E3B505" },
+    { "id": "JPN", "name": "Japan", "code": "JPN", "color": "#1B3C8C" },
+    { "id": "CRO", "name": "Croatia", "code": "CRO", "color": "#D8232A" },
+    { "id": "BRA", "name": "Brazil", "code": "BRA", "color": "#F5CB0A" },
+    { "id": "KOR", "name": "South Korea", "code": "KOR", "color": "#C8102E" },
+    { "id": "ENG", "name": "England", "code": "ENG", "color": "#1C2C5B" },
+    { "id": "SEN", "name": "Senegal", "code": "SEN", "color": "#00853F" },
+    { "id": "FRA", "name": "France", "code": "FRA", "color": "#21304D" },
+    { "id": "POL", "name": "Poland", "code": "POL", "color": "#DC143C" },
+    { "id": "MAR", "name": "Morocco", "code": "MAR", "color": "#C1272D" },
+    { "id": "ESP", "name": "Spain", "code": "ESP", "color": "#AA151B" },
+    { "id": "POR", "name": "Portugal", "code": "POR", "color": "#006600" },
+    { "id": "SUI", "name": "Switzerland", "code": "SUI", "color": "#D52B1E" }
+  ],
+  "draw": ["NED", "USA", "ARG", "AUS", "JPN", "CRO", "BRA", "KOR", "ENG", "SEN", "FRA", "POL", "MAR", "ESP", "POR", "SUI"],
+  "matches": {
+    "R1M1": { "home": 3, "away": 1, "date": "2022-12-03", "venue": "Khalifa International Stadium, Al Rayyan" },
+    "R1M2": { "home": 2, "away": 1, "date": "2022-12-03", "venue": "Ahmad bin Ali Stadium, Al Rayyan" },
+    "R1M3": { "home": 1, "away": 1, "penalties": { "home": 1, "away": 3 }, "date": "2022-12-05", "venue": "Al Janoub Stadium, Al Wakrah" },
+    "R1M4": { "home": 4, "away": 1, "date": "2022-12-05", "venue": "Stadium 974, Doha" },
+    "R1M5": { "home": 3, "away": 0, "date": "2022-12-04", "venue": "Al Bayt Stadium, Al Khor" },
+    "R1M6": { "home": 3, "away": 1, "date": "2022-12-04", "venue": "Al Thumama Stadium, Doha" },
+    "R1M7": { "home": 0, "away": 0, "penalties": { "home": 3, "away": 0 }, "date": "2022-12-06", "venue": "Education City Stadium, Al Rayyan" },
+    "R1M8": { "home": 6, "away": 1, "date": "2022-12-06", "venue": "Lusail Stadium, Lusail" },
+    "R2M1": { "home": 2, "away": 2, "penalties": { "home": 3, "away": 4 }, "date": "2022-12-09", "venue": "Lusail Stadium, Lusail" },
+    "R2M2": { "home": 1, "away": 1, "penalties": { "home": 4, "away": 2 }, "date": "2022-12-09", "venue": "Education City Stadium, Al Rayyan", "$comment": "Croatia (home slot) beat Brazil 4–2 on penalties." },
+    "R2M3": { "home": 1, "away": 2, "date": "2022-12-10", "venue": "Al Bayt Stadium, Al Khor" },
+    "R2M4": { "home": 1, "away": 0, "date": "2022-12-10", "venue": "Al Thumama Stadium, Doha" },
+    "R3M1": { "home": 3, "away": 0, "date": "2022-12-13", "venue": "Lusail Stadium, Lusail" },
+    "R3M2": { "home": 2, "away": 0, "date": "2022-12-14", "venue": "Al Bayt Stadium, Al Khor" },
+    "R4M1": { "home": 3, "away": 3, "penalties": { "home": 4, "away": 2 }, "date": "2022-12-18", "venue": "Lusail Stadium, Lusail" }
+  },
+  "final": {
+    "goals": [
+      { "minute": "23′", "team": "ARG", "player": "Lionel Messi", "note": "penalty" },
+      { "minute": "36′", "team": "ARG", "player": "Ángel Di María" },
+      { "minute": "80′", "team": "FRA", "player": "Kylian Mbappé", "note": "penalty" },
+      { "minute": "81′", "team": "FRA", "player": "Kylian Mbappé" },
+      { "minute": "108′", "team": "ARG", "player": "Lionel Messi" },
+      { "minute": "118′", "team": "FRA", "player": "Kylian Mbappé", "note": "penalty" }
+    ],
+    "playerOfTheMatch": "Lionel Messi"
+  },
+  "thirdPlace": { "home": "CRO", "away": "MAR", "homeScore": 2, "awayScore": 1, "date": "2022-12-17", "venue": "Khalifa International Stadium, Al Rayyan" }
+}
