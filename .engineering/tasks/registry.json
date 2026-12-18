@@ -383,7 +383,7 @@
       "milestone": "M1.2",
       "priority": "P0",
       "risk": "T2",
-      "status": "todo",
+      "status": "review",
       "owner": "product-strategist",
       "dependsOn": [
         "P1-002"
@@ -393,13 +393,15 @@
         "NFRs are measurable",
         "Open questions listed for the owner"
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/product/prd.md"
+      ],
       "risks": [],
       "files": [
         "docs/product/prd.md"
       ],
       "adrs": [],
-      "notes": ""
+      "notes": "Draft complete; waits for owner review (milestone M1.2 gate)."
     },
     {
       "id": "P1-004",
@@ -408,7 +410,7 @@
       "milestone": "M1.2",
       "priority": "P0",
       "risk": "T1",
-      "status": "todo",
+      "status": "review",
       "owner": "product-strategist",
       "dependsOn": [
         "P1-003"
@@ -417,13 +419,15 @@
         "Each story has Given/When/Then criteria",
         "Priority method and assumptions stated"
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/product/backlog.md"
+      ],
       "risks": [],
       "files": [
         "docs/product/backlog.md"
       ],
       "adrs": [],
-      "notes": ""
+      "notes": "Draft complete; waits for owner review."
     },
     {
       "id": "P1-005",
@@ -432,7 +436,7 @@
       "milestone": "M1.3",
       "priority": "P0",
       "risk": "T4",
-      "status": "todo",
+      "status": "done",
       "owner": "architect",
       "dependsOn": [
         "P1-003"
@@ -441,13 +445,25 @@
         "Each decision has at least three options with cost and reversibility",
         "ADRs left in proposed state for the owner"
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/architecture/alternatives.md",
+        "docs/adr/README.md",
+        "cmd: pnpm check → 7 ADRs pass structure validation"
+      ],
       "risks": [],
       "files": [
         "docs/architecture/alternatives.md",
         "docs/adr/"
       ],
-      "adrs": [],
+      "adrs": [
+        "0001",
+        "0002",
+        "0003",
+        "0004",
+        "0005",
+        "0006",
+        "0007"
+      ],
       "notes": ""
     },
     {
@@ -457,7 +473,7 @@
       "milestone": "M1.3",
       "priority": "P0",
       "risk": "T1",
-      "status": "todo",
+      "status": "done",
       "owner": "orchestrator",
       "dependsOn": [
         "P1-005"
@@ -465,7 +481,10 @@
       "acceptance": [
         "Every phase has an exit gate and the first usable increment is early"
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/product/roadmap.md",
+        "docs/architecture/repository-structure.md"
+      ],
       "risks": [],
       "files": [
         "docs/product/roadmap.md"
@@ -480,7 +499,7 @@
       "milestone": "M1.3",
       "priority": "P0",
       "risk": "T0",
-      "status": "todo",
+      "status": "done",
       "owner": "orchestrator",
       "dependsOn": [
         "P1-005",
@@ -490,7 +509,11 @@
         "Each open decision has options and a recommendation",
         "Readiness report is evidence-based"
       ],
-      "evidence": [],
+      "evidence": [
+        ".engineering/progress/decisions.md",
+        ".engineering/progress/status.md",
+        ".engineering/handovers/2026-12-18-01.md"
+      ],
       "risks": [],
       "files": [
         ".engineering/progress/"
@@ -568,6 +591,33 @@
       ],
       "adrs": [],
       "notes": ""
+    },
+    {
+      "id": "P1-009",
+      "title": "Organizer interview guide and 5–10 interviews to validate the problem",
+      "phase": 1,
+      "milestone": "M1.2",
+      "priority": "P1",
+      "risk": "T1",
+      "status": "todo",
+      "owner": "product-strategist",
+      "dependsOn": [
+        "P1-003"
+      ],
+      "acceptance": [
+        "Interview guide written",
+        "Findings summarised with quotes and no personal data",
+        "PRD problem evidence updated"
+      ],
+      "evidence": [],
+      "risks": [
+        "Needs the owner to recruit and run interviews"
+      ],
+      "files": [
+        "docs/research/interviews/"
+      ],
+      "adrs": [],
+      "notes": "Decision D4"
     }
   ]
 }

@@ -11,20 +11,20 @@ Concepts tracked: **62**. Implemented or beyond: **6**.
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | ai | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | algorithms | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| architecture | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| data | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| architecture | 4 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| data | 5 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | design | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | devsecops | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | documentation | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | finops | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | languages | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
-| networking | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| networking | 2 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | platform | 4 | 0 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| product | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| product | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | quality | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | reliability | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| security | 8 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| **total** | **52** | **1** | **2** | **0** | **3** | **3** | **0** | **0** | **0** | **1** | **0** |
+| security | 5 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| **total** | **44** | **1** | **10** | **0** | **3** | **3** | **0** | **0** | **0** | **1** | **0** |
 
 ## All concepts
 
@@ -44,12 +44,12 @@ Concepts tracked: **62**. Implemented or beyond: **6**.
 | ARCH-EVENT-DRIVEN | architecture | Event-driven architecture with transactional outbox | product | identified | — |  |
 | ARCH-HEXAGONAL | architecture | Hexagonal / clean architecture inside modules | product | identified | — |  |
 | ARCH-MICROSERVICES | architecture | Microservices and service extraction | lab | identified | — |  |
-| ARCH-MODULAR-MONOLITH | architecture | Modular monolith with enforced module boundaries | product | identified | — | ADR pending |
-| ARCH-MULTI-TENANCY | architecture | Multi-tenancy model (pool with RLS vs schema vs database per tenant) | product | identified | — | ADR pending |
+| ARCH-MODULAR-MONOLITH | architecture | Modular monolith with enforced module boundaries | product | designed | `docs/adr/0002-modular-monolith-first.md` | ADR proposed, not accepted |
+| ARCH-MULTI-TENANCY | architecture | Multi-tenancy model (pool with RLS vs schema vs database per tenant) | product | designed | `docs/adr/0004-tenancy-model.md` | ADR proposed, not accepted |
 | DATA-CACHE-VALKEY | data | Valkey cache and pub/sub | product | identified | — |  |
 | DATA-CDC | data | Change data capture | lab | identified | — |  |
 | DATA-OLAP | data | Columnar analytics | lab | identified | — |  |
-| DATA-POSTGRES-OLTP | data | PostgreSQL as the transactional store | product | identified | — |  |
+| DATA-POSTGRES-OLTP | data | PostgreSQL as the transactional store | product | designed | `docs/adr/0003-postgresql-primary-store.md` | ADR proposed |
 | DATA-SEARCH | data | Full-text event discovery | product | identified | — |  |
 | DATA-SYNTHETIC | data | Synthetic HostMyMatch datasets | product | identified | — |  |
 | UX-DESIGN-SYSTEM | design | Semantic token design system with light/dark and RTL | product | identified | — |  |
@@ -65,7 +65,7 @@ Concepts tracked: **62**. Implemented or beyond: **6**.
 | LANG-RUST | languages | Rust performance and WebAssembly | lab | identified | — |  |
 | LANG-TS | languages | TypeScript (product) | product | identified | — |  |
 | NET-API-STYLES | networking | REST vs GraphQL vs gRPC | lab | identified | — |  |
-| NET-REALTIME-WS-SSE | networking | WebSockets vs SSE for live scores | lab | identified | — |  |
+| NET-REALTIME-WS-SSE | networking | WebSockets vs SSE for live scores | lab | designed | `docs/adr/0007-realtime-transport.md` | Product uses SSE (proposed); comparison lab not built |
 | NET-TLS-MTLS | networking | TLS termination and mTLS between services | lab | identified | — |  |
 | DEVEX-AI-ENG-OS | platform | Repository-level AI engineering operating system (agents, skills, rules, hooks) | product | tested | `.claude/settings.json`<br>`scripts/engineering/check.test.mjs`<br>`cmd: pnpm test:engineering → agent and skill structure tests pass` |  |
 | PLATFORM-CI | platform | CI pipeline with quality and security gates | product | identified | — |  |
@@ -74,7 +74,7 @@ Concepts tracked: **62**. Implemented or beyond: **6**.
 | PLATFORM-IAC | platform | Infrastructure as code | product | identified | — |  |
 | PLATFORM-K8S | platform | Kubernetes deployment and autoscaling | lab | identified | — |  |
 | PRODUCT-COMPETITOR-RESEARCH | product | Evidence-based competitor research | product | researched | `docs/research/competitors.md`<br>`docs/research/competitor-matrix.md` | Prices need direct vendor re-verification (P1-008) |
-| PRODUCT-PRD | product | Product requirements, personas, business rules | product | identified | — | Phase 1 task P1-003 |
+| PRODUCT-PRD | product | Product requirements, personas, business rules | product | designed | `docs/product/prd.md`<br>`docs/product/backlog.md` | Awaiting owner review; problem unvalidated |
 | QA-A11Y | quality | Automated and manual accessibility testing | product | identified | — |  |
 | QA-CONTRACT | quality | Contract testing | product | identified | — |  |
 | QA-E2E | quality | End-to-end and visual regression tests | product | identified | — |  |
@@ -84,11 +84,11 @@ Concepts tracked: **62**. Implemented or beyond: **6**.
 | SRE-OTEL | reliability | OpenTelemetry traces, metrics and logs | product | identified | — |  |
 | SRE-SLO | reliability | SLIs, SLOs and error budgets | product | identified | — |  |
 | SEC-AUTHZ-ABAC | security | Attribute-based policies | lab | identified | — |  |
-| SEC-AUTHZ-RBAC-SCOPED | security | Scoped RBAC (role per organization/event) | product | identified | — |  |
+| SEC-AUTHZ-RBAC-SCOPED | security | Scoped RBAC (role per organization/event) | product | designed | `docs/adr/0005-authorization-model.md` | ADR proposed |
 | SEC-AUTHZ-REBAC | security | Relationship-based access control | lab | identified | — |  |
 | SEC-COMPLIANCE-DPDP | security | GDPR and India DPDP Act readiness (not certification) | theory | identified | — |  |
-| SEC-OIDC-PASSKEYS | security | OIDC login with passkeys and MFA via an established IdP | product | identified | — | IdP choice ADR pending |
-| SEC-RLS | security | PostgreSQL row-level security for tenant isolation | product | identified | — |  |
+| SEC-OIDC-PASSKEYS | security | OIDC login with passkeys and MFA via an established IdP | product | designed | `docs/adr/0006-identity-provider.md` | ADR proposed |
+| SEC-RLS | security | PostgreSQL row-level security for tenant isolation | product | designed | `docs/adr/0004-tenancy-model.md` | ADR proposed |
 | SEC-SBOM-SIGNING | security | SBOM generation and artifact signing | product | identified | — |  |
 | SEC-SECRET-SCANNING | security | Secret scanning in CI and pre-commit | product | identified | — |  |
 | SEC-THREAT-MODEL | security | STRIDE threat modelling | product | designed | `.engineering/templates/threat-model.md`<br>`.claude/skills/hmm-threat-model/SKILL.md` | No threat model written yet |

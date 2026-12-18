@@ -128,12 +128,15 @@
       "technologies": [],
       "productUseCase": "Shared definition of the MVP",
       "track": "product",
-      "status": "identified",
-      "evidence": [],
+      "status": "designed",
+      "evidence": [
+        "docs/product/prd.md",
+        "docs/product/backlog.md"
+      ],
       "aws": "n/a",
       "cost": "none",
       "learningObjectives": [],
-      "gaps": "Phase 1 task P1-003"
+      "gaps": "Awaiting owner review; problem unvalidated"
     },
     {
       "id": "ARCH-MODULAR-MONOLITH",
@@ -144,14 +147,16 @@
       ],
       "productUseCase": "Core API for MVP",
       "track": "product",
-      "status": "identified",
-      "evidence": [],
+      "status": "designed",
+      "evidence": [
+        "docs/adr/0002-modular-monolith-first.md"
+      ],
       "aws": "ECS Fargate or a single EC2",
       "cost": "none locally",
       "learningObjectives": [
         "Defend monolith-first and name extraction criteria"
       ],
-      "gaps": "ADR pending"
+      "gaps": "ADR proposed, not accepted"
     },
     {
       "id": "ARCH-MICROSERVICES",
@@ -220,12 +225,14 @@
       ],
       "productUseCase": "Organizations isolated from each other",
       "track": "product",
-      "status": "identified",
-      "evidence": [],
+      "status": "designed",
+      "evidence": [
+        "docs/adr/0004-tenancy-model.md"
+      ],
       "aws": "RDS",
       "cost": "none locally",
       "learningObjectives": [],
-      "gaps": "ADR pending"
+      "gaps": "ADR proposed, not accepted"
     },
     {
       "id": "ALGO-SINGLE-ELIM",
@@ -353,12 +360,14 @@
       "technologies": [],
       "productUseCase": "Organizer, referee, captain per event",
       "track": "product",
-      "status": "identified",
-      "evidence": [],
+      "status": "designed",
+      "evidence": [
+        "docs/adr/0005-authorization-model.md"
+      ],
       "aws": "Verified Permissions (option)",
       "cost": "none locally",
       "learningObjectives": [],
-      "gaps": ""
+      "gaps": "ADR proposed"
     },
     {
       "id": "SEC-AUTHZ-REBAC",
@@ -403,12 +412,14 @@
       ],
       "productUseCase": "Defence in depth below the app",
       "track": "product",
-      "status": "identified",
-      "evidence": [],
+      "status": "designed",
+      "evidence": [
+        "docs/adr/0004-tenancy-model.md"
+      ],
       "aws": "RDS",
       "cost": "none",
       "learningObjectives": [],
-      "gaps": ""
+      "gaps": "ADR proposed"
     },
     {
       "id": "SEC-OIDC-PASSKEYS",
@@ -421,12 +432,14 @@
       ],
       "productUseCase": "Player and organizer sign-in",
       "track": "product",
-      "status": "identified",
-      "evidence": [],
+      "status": "designed",
+      "evidence": [
+        "docs/adr/0006-identity-provider.md"
+      ],
       "aws": "Cognito",
       "cost": "Cognito has per-MAU pricing beyond its free tier (verify)",
       "learningObjectives": [],
-      "gaps": "IdP choice ADR pending"
+      "gaps": "ADR proposed"
     },
     {
       "id": "SEC-SECRET-SCANNING",
@@ -484,14 +497,16 @@
       ],
       "productUseCase": "All core entities",
       "track": "product",
-      "status": "identified",
-      "evidence": [],
+      "status": "designed",
+      "evidence": [
+        "docs/adr/0003-postgresql-primary-store.md"
+      ],
       "aws": "RDS / Aurora",
       "cost": "none locally",
       "learningObjectives": [
         "MVCC and isolation levels with real anomalies"
       ],
-      "gaps": ""
+      "gaps": "ADR proposed"
     },
     {
       "id": "DATA-CACHE-VALKEY",
@@ -583,12 +598,14 @@
       "technologies": [],
       "productUseCase": "Spectator live updates",
       "track": "lab",
-      "status": "identified",
-      "evidence": [],
+      "status": "designed",
+      "evidence": [
+        "docs/adr/0007-realtime-transport.md"
+      ],
       "aws": "API Gateway WebSocket / ALB",
       "cost": "none locally",
       "learningObjectives": [],
-      "gaps": ""
+      "gaps": "Product uses SSE (proposed); comparison lab not built"
     },
     {
       "id": "NET-API-STYLES",
