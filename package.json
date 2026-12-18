@@ -4,10 +4,17 @@
   "description": "HostMyMatch monorepo root. Tooling only until Phase 3.",
   "type": "module",
   "packageManager": "pnpm@10.33.0",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "check": "node scripts/engineering/check.mjs",
     "check:ci": "node scripts/engineering/check.mjs --check",
-    "test:engineering": "node --test \"scripts/engineering/*.test.mjs\""
+    "test:engineering": "node --test \"scripts/engineering/*.test.mjs\"",
+    "test:engine": "pnpm --filter @hostmymatch/competition-engine test",
+    "web:dev": "pnpm --filter @hostmymatch/web dev",
+    "web:build": "pnpm --filter @hostmymatch/web build",
+    "web:e2e": "pnpm --filter @hostmymatch/web exec playwright test",
+    "verify": "pnpm check:ci && pnpm test:engineering && pnpm test:engine && pnpm --filter @hostmymatch/competition-engine typecheck && pnpm --filter @hostmymatch/web lint && pnpm web:build"
   }
 }

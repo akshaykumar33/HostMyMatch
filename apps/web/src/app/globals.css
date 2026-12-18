@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/*
+  HostMyMatch tokens. Light-first and editorial: neutrals do the work, team identity colours
+  carry meaning, and one brand accent marks the single most important action or state.
+  Scale: type 12/14/16/20/25/31/39/49/61 (1.25), space on a 4px grid.
+*/
+:root {
+  --paper: #f4f4f1;
+  --surface: #ffffff;
+  --surface-2: #f9f9f7;
+  --ink: #141414;
+  --ink-2: #4b4f55;      /* 8.3:1 on white */
+  --ink-3: #6b7077;      /* 5.0:1 on white: smallest allowed grey for text */
+  --line: #e3e3de;
+  --line-strong: #cfcfc8;
+  --brand: #d7392a;      /* 4.6:1 on white */
+  --brand-ink: #ffffff;
+  --win: #14632f;
+  --live: #d7392a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #101112;
+    --surface: #17181a;
+    --surface-2: #1d1e21;
+    --ink: #ececea;
+    --ink-2: #b3b6bb;
+    --ink-3: #8e9197;
+    --line: #2a2c30;
+    --line-strong: #3a3d42;
+    --brand: #ff6a55;
+    --brand-ink: #1a0b08;
+    --win: #6fd394;
+    --live: #ff6a55;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-win: var(--win);
+  --color-live: var(--live);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-archivo);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-feature-settings: "cv11", "ss01";
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Condensed display cut of Archivo (variable width axis). */
+.display {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-stretch: 75%;
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
