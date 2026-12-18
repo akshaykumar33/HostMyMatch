@@ -1,0 +1,13 @@
+{
+  "name": "hostmymatch",
+  "private": true,
+  "description": "HostMyMatch monorepo root. Tooling only until Phase 3.",
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "check": "node scripts/engineering/check.mjs",
+    "check:ci": "node scripts/engineering/check.mjs --check",
+    "test:engineering": "node --test \"scripts/engineering/*.test.mjs\""
+  }
+}

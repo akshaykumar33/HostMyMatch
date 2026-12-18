@@ -1,0 +1,51 @@
+# HostMyMatch status
+
+- **Current phase:** 1 — Research and product definition (drafts complete, awaiting owner review)
+- **Current milestone:** M1.3 → next is M2.1 (owner decisions on foundation ADRs)
+- **Last updated:** 2026-12-18 · **Branch:** `chore/repo-engineering-foundation` → PR into `main` on github.com/akshaykumar33/HostMyMatch (public)
+- **Blockers:** owner decisions D1–D9 in [decisions.md](decisions.md); P0-010 (AWS keys) is owner-only
+- **Cloud spend:** estimated $0 · actual $0 (no resources created)
+
+## Phase 0 and Phase 1 readiness report
+
+Progress is counted from the task registry only (`.engineering/tasks/registry.json`), not estimated.
+
+| Milestone | Tasks done / total | Gate met? | Evidence |
+|---|---|---|---|
+| M0.1 Engineering OS | 7 / 7 | **Yes** | `pnpm test:engineering` → 58 pass, 0 fail; `pnpm check` passes |
+| M0.2 Governance and cost | 2 / 3 | **Partly**: P0-010 needs the owner | `docs/cost/`, `docs/aws/service-matrix.md`, `docs/README.md` |
+| M1.1 Market evidence | 2 / 3 | **Mostly**: prices need direct re-verification (P1-008) | `docs/research/` |
+| M1.2 Product definition | 2 / 3 drafted; owner approval pending | **No** until the owner reviews | `docs/product/prd.md`, `docs/product/backlog.md` |
+| M1.3 Architecture options and roadmap | 3 / 3 | **Yes** (proposals; decisions are M2.1) | `docs/architecture/`, `docs/adr/`, `docs/product/roadmap.md` |
+
+### What exists and works
+
+- Engineering operating system: 14 agents, 9 project skills, 6 path-scoped rules, permissions, two hooks.
+- Guard hook blocking cloud-spending commands, secret reads and unsafe pushes, with 28 tests.
+- Registry checker enforcing evidence for done work and coverage claims, with its own failure-case tests.
+- Coverage registry: 62 concepts; 7 at implemented or beyond, each with evidence (see generated report).
+
+### What does not exist yet (said plainly)
+
+No application code, no database, no Docker Compose files, no user research,
+no accepted architecture decision. The product is at **0%** of its MVP acceptance criteria.
+
+### Risks
+
+| Risk | Impact | Mitigation |
+|---|---|---|
+| Problem hypothesis unvalidated | Building the wrong MVP | Organizer interviews (D4, P1-009) |
+| Scope of the mandate vs one developer | Burnout, nothing shipped | Vertical slice first; labs only alongside; strict MVP "Won't" list |
+| Long-lived AWS keys on the machine | Account compromise, surprise bills | P0-010 |
+| Competitor prices from search summaries | Wrong pricing assumptions | P1-008 before pricing work |
+| Guard hook is pattern-based | False sense of safety | Documented as a seatbelt; deny rules in settings as a second layer |
+
+### Technical debt
+
+None in product code (there is none). Process debt: no commit-message lint, no CI to run the checker yet.
+
+## Next recommended actions
+
+1. Owner: review PRD, backlog and ADRs; answer D1–D9.
+2. Owner: merge the foundation PR; enable branch protection on `main` requiring the `engineering` check.
+3. Agents (after D1): Phase 2 — HLD v1, MVP ER model, threat models for login/invites, tenancy and result reporting, design language.
