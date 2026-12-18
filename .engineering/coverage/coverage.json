@@ -662,12 +662,14 @@
       ],
       "productUseCase": "Every PR",
       "track": "product",
-      "status": "identified",
-      "evidence": [],
+      "status": "implemented",
+      "evidence": [
+        ".github/workflows/engineering.yml"
+      ],
       "aws": "n/a",
       "cost": "free minutes for public repos; private repos have a monthly quota (verify)",
       "learningObjectives": [],
-      "gaps": ""
+      "gaps": "Only engineering checks; app lint/test/scan gates arrive in Phase 3"
     },
     {
       "id": "PLATFORM-IAC",

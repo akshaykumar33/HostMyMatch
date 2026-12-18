@@ -27,7 +27,7 @@ Progress is counted from the task registry only (`.engineering/tasks/registry.js
 
 ### What does not exist yet (said plainly)
 
-No application code, no database, no CI, no GitHub remote, no Docker Compose files, no user research,
+No application code, no database, no Docker Compose files, no user research,
 no accepted architecture decision. The product is at **0%** of its MVP acceptance criteria.
 
 ### Risks
