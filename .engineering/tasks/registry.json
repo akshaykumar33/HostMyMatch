@@ -36,6 +36,12 @@
       "phase": 2,
       "title": "Approved architecture",
       "exitGate": "Owner accepts stack, tenancy, identity and authorization ADRs; HLD v1"
+    },
+    {
+      "id": "M2.2",
+      "phase": 2,
+      "title": "Working prototype on real data",
+      "exitGate": "Engine replays a real tournament; web app runs locally with e2e tests on desktop and phone"
     }
   ],
   "tasks": [
@@ -618,6 +624,44 @@
       ],
       "adrs": [],
       "notes": "Decision D4"
+    },
+    {
+      "id": "P2-003",
+      "title": "Real-data web prototype: knockout engine, World Cup 2022 replay, run-your-own bracket",
+      "phase": 2,
+      "milestone": "M2.2",
+      "priority": "P0",
+      "risk": "T2",
+      "status": "done",
+      "owner": "frontend-engineer",
+      "dependsOn": [],
+      "acceptance": [
+        "Engine replays the real 2022 World Cup and crowns Argentina",
+        "Users can create a bracket, report results incl. shoot-outs, and get a champion",
+        "No horizontal overflow at 390px; light and dark themes render",
+        "E2E tests pass on desktop and phone"
+      ],
+      "evidence": [
+        "packages/competition-engine/src/knockout.test.ts",
+        "apps/web/e2e/app.spec.ts",
+        "data/real-competitions/fifa-world-cup-2022-knockout.json",
+        "cmd: pnpm test:engine → 17 passed",
+        "cmd: pnpm web:e2e → 10 passed (desktop + Pixel 7)",
+        "cmd: pnpm verify → exit 0"
+      ],
+      "risks": [
+        "Built on ADR-0001 stack while that ADR is still proposed; owner directed an app, decision remains reversible",
+        "Run-your-own state is browser-only (no server, no auth, no tenancy yet)"
+      ],
+      "files": [
+        "packages/competition-engine/",
+        "apps/web/",
+        "data/real-competitions/"
+      ],
+      "adrs": [
+        "0001"
+      ],
+      "notes": "Owner asked for a working app instead of mockups after rejecting two canvas concepts as generic and fake. Two layout bugs found by real screenshots and e2e (flex and grid min-width:auto overflow) were fixed."
     }
   ]
 }

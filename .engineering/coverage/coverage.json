@@ -195,12 +195,14 @@
       "technologies": [],
       "productUseCase": "Pure competition engine with adapters",
       "track": "product",
-      "status": "identified",
-      "evidence": [],
+      "status": "implemented",
+      "evidence": [
+        "packages/competition-engine/src/knockout.ts"
+      ],
       "aws": "n/a",
       "cost": "none",
       "learningObjectives": [],
-      "gaps": ""
+      "gaps": "Pure engine core done; adapters arrive with the API"
     },
     {
       "id": "ARCH-CQRS-ES",
@@ -243,14 +245,17 @@
       ],
       "productUseCase": "Knockout tournaments",
       "track": "product",
-      "status": "identified",
-      "evidence": [],
+      "status": "tested",
+      "evidence": [
+        "packages/competition-engine/src/knockout.ts",
+        "packages/competition-engine/src/knockout.test.ts"
+      ],
       "aws": "n/a",
       "cost": "none",
       "learningObjectives": [
         "Standard seeding order and bye placement proof"
       ],
-      "gaps": ""
+      "gaps": "No double elimination yet; seeding is manual or random only"
     },
     {
       "id": "ALGO-DOUBLE-ELIM",
@@ -803,12 +808,14 @@
       ],
       "productUseCase": "Bracket correctness",
       "track": "product",
-      "status": "identified",
-      "evidence": [],
+      "status": "tested",
+      "evidence": [
+        "packages/competition-engine/src/knockout.test.ts"
+      ],
       "aws": "n/a",
       "cost": "none",
       "learningObjectives": [],
-      "gaps": ""
+      "gaps": "Knockout only; round robin and Swiss pending"
     },
     {
       "id": "QA-E2E",
@@ -819,12 +826,15 @@
       ],
       "productUseCase": "Critical organizer journeys",
       "track": "product",
-      "status": "identified",
-      "evidence": [],
+      "status": "tested",
+      "evidence": [
+        "apps/web/e2e/app.spec.ts",
+        "apps/web/playwright.config.ts"
+      ],
       "aws": "n/a",
       "cost": "none",
       "learningObjectives": [],
-      "gaps": ""
+      "gaps": "No visual regression snapshots yet"
     },
     {
       "id": "QA-CONTRACT",
@@ -886,12 +896,14 @@
       ],
       "productUseCase": "All apps",
       "track": "product",
-      "status": "identified",
-      "evidence": [],
+      "status": "implemented",
+      "evidence": [
+        "apps/web/src/app/globals.css"
+      ],
       "aws": "n/a",
       "cost": "none",
       "learningObjectives": [],
-      "gaps": ""
+      "gaps": "Tokens in the app; not yet a shared package, no Storybook"
     },
     {
       "id": "UX-I18N",
@@ -985,8 +997,11 @@
       ],
       "productUseCase": "Web and core API",
       "track": "product",
-      "status": "identified",
-      "evidence": [],
+      "status": "implemented",
+      "evidence": [
+        "packages/competition-engine/src/knockout.ts",
+        "apps/web/src/components/bracket.tsx"
+      ],
       "aws": "n/a",
       "cost": "none",
       "learningObjectives": [],
