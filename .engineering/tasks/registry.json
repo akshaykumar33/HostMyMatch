@@ -1,0 +1,135 @@
+{
+  "$comment": "HostMyMatch task and milestone registry. Procedure: .claude/skills/hmm-task-registry/SKILL.md. Validate: node scripts/engineering/check.mjs",
+  "milestones": [
+    { "id": "M0.1", "phase": 0, "title": "Engineering operating system in the repo", "exitGate": "Agents, skills, rules, hooks, registries and checker exist and pass validation" },
+    { "id": "M0.2", "phase": 0, "title": "Governance and zero-cost policy", "exitGate": "Cost policy, ledger, security baseline and doc framework committed" },
+    { "id": "M1.1", "phase": 1, "title": "Market evidence", "exitGate": "Competitor profiles with cited sources; matrix and differentiation strategy" },
+    { "id": "M1.2", "phase": 1, "title": "Product definition", "exitGate": "PRD, personas, roles, business rules and prioritized MVP backlog approved by the owner" },
+    { "id": "M1.3", "phase": 1, "title": "Architecture options and roadmap", "exitGate": "Alternatives documented, proposed ADRs awaiting decision, roadmap and readiness report" },
+    { "id": "M2.1", "phase": 2, "title": "Approved architecture", "exitGate": "Owner accepts stack, tenancy, identity and authorization ADRs; HLD v1" }
+  ],
+  "tasks": [
+    {
+      "id": "P0-001", "title": "Inspect workspace: tools, hardware, git, Claude Code config, secrets exposure",
+      "phase": 0, "milestone": "M0.1", "priority": "P0", "risk": "T0", "status": "done", "owner": "orchestrator",
+      "dependsOn": [], "acceptance": ["Inventory recorded with real versions", "Risks found are listed"],
+      "evidence": ["docs/environment.md"], "risks": [], "files": ["docs/environment.md"], "adrs": [], "notes": ""
+    },
+    {
+      "id": "P0-002", "title": "Initialize git repository on a feature branch with hygiene files",
+      "phase": 0, "milestone": "M0.1", "priority": "P0", "risk": "T0", "status": "done", "owner": "orchestrator",
+      "dependsOn": ["P0-001"], "acceptance": ["Repo initialized, work on chore/repo-engineering-foundation", ".gitignore excludes secrets and state files"],
+      "evidence": [".gitignore", ".gitattributes", ".editorconfig", "cmd: git switch -c chore/repo-engineering-foundation → branch created"],
+      "risks": [], "files": [".gitignore", ".gitattributes", ".editorconfig"], "adrs": [], "notes": ""
+    },
+    {
+      "id": "P0-003", "title": "Write the engineering constitution and root instruction files",
+      "phase": 0, "milestone": "M0.1", "priority": "P0", "risk": "T1", "status": "done", "owner": "orchestrator",
+      "dependsOn": ["P0-001"], "acceptance": ["Constitution covers authority gates, cost, security, architecture, DoD, coverage honesty", "CLAUDE.md under 200 lines and points to it"],
+      "evidence": [".engineering/constitution/constitution.md", "CLAUDE.md", "AGENTS.md", "README.md", "CONTRIBUTING.md", "SECURITY.md"],
+      "risks": [], "files": [".engineering/constitution/constitution.md", "CLAUDE.md"], "adrs": [], "notes": ""
+    },
+    {
+      "id": "P0-004", "title": "Define consolidated specialist agents with the 16 required sections",
+      "phase": 0, "milestone": "M0.1", "priority": "P0", "risk": "T1", "status": "done", "owner": "orchestrator",
+      "dependsOn": ["P0-003"], "acceptance": ["Every starter §6 role maps to an agent", "Each agent has all 16 sections and valid frontmatter"],
+      "evidence": [".engineering/governance/agent-roster.md", ".claude/agents/orchestrator.md", "cmd: pnpm test:engineering → agent frontmatter and section tests pass"],
+      "risks": [], "files": [".claude/agents/"], "adrs": [], "notes": "Consolidated about 90 roles into 14 agents."
+    },
+    {
+      "id": "P0-005", "title": "Write project skills and map all starter §7 skill areas",
+      "phase": 0, "milestone": "M0.1", "priority": "P0", "risk": "T1", "status": "done", "owner": "orchestrator",
+      "dependsOn": ["P0-003"], "acceptance": ["No empty placeholder skills", "Each skill has steps, validation, quality gate and output", "Gaps listed honestly"],
+      "evidence": [".engineering/governance/skills-map.md", ".claude/skills/hmm-feature-lifecycle/SKILL.md", "cmd: pnpm test:engineering → skill frontmatter tests pass"],
+      "risks": ["Global skills are not versioned in this repo"], "files": [".claude/skills/"], "adrs": [], "notes": ""
+    },
+    {
+      "id": "P0-006", "title": "Add path-scoped rules, permissions and guard hooks",
+      "phase": 0, "milestone": "M0.1", "priority": "P0", "risk": "T2", "status": "done", "owner": "orchestrator",
+      "dependsOn": ["P0-003"], "acceptance": ["Guard blocks apply/deploy, mutating AWS calls, secret reads, pushes to main and plain force-push", "Guard allows ordinary commands", "Guard has automated tests"],
+      "evidence": [".claude/settings.json", ".claude/hooks/guard-bash.mjs", "scripts/engineering/guard.test.mjs", "cmd: pnpm test:engineering → guard: 28 pass, 0 fail"],
+      "risks": ["Pattern-based guard can be bypassed by unusual quoting; it is a seatbelt, not a sandbox"], "files": [".claude/"], "adrs": [],
+      "notes": "First version of the .env pattern was mangled by shell escaping and blocked every command; caught by the live hook and fixed, then covered by tests."
+    },
+    {
+      "id": "P0-007", "title": "Create workflows, templates, task registry, coverage registry and checker",
+      "phase": 0, "milestone": "M0.1", "priority": "P0", "risk": "T1", "status": "done", "owner": "orchestrator",
+      "dependsOn": ["P0-003"], "acceptance": ["Checker validates tasks, coverage and ADRs and writes the report", "Checker has tests for its failure cases"],
+      "evidence": ["scripts/engineering/check.mjs", "scripts/engineering/check.test.mjs", ".engineering/workflows/feature-lifecycle.md", ".engineering/workflows/catalog.md", ".engineering/templates/adr.md"],
+      "risks": [], "files": ["scripts/engineering/", ".engineering/"], "adrs": [], "notes": ""
+    },
+    {
+      "id": "P0-008", "title": "Zero-cost policy, cost ledger and AWS local-equivalents matrix",
+      "phase": 0, "milestone": "M0.2", "priority": "P0", "risk": "T1", "status": "todo", "owner": "platform-engineer",
+      "dependsOn": ["P0-003"], "acceptance": ["Policy covers four environments, approval flow and forbidden always-on services", "Ledger exists with zero actual spend recorded"],
+      "evidence": [], "risks": [], "files": ["docs/cost/"], "adrs": [], "notes": ""
+    },
+    {
+      "id": "P0-009", "title": "Documentation framework and indexes",
+      "phase": 0, "milestone": "M0.2", "priority": "P1", "risk": "T0", "status": "todo", "owner": "knowledge-steward",
+      "dependsOn": ["P0-003"], "acceptance": ["docs/README.md maps every doc area to its owner and status", "No empty directories"],
+      "evidence": [], "risks": [], "files": ["docs/README.md"], "adrs": [], "notes": ""
+    },
+    {
+      "id": "P0-010", "title": "Rotate or remove long-lived AWS access keys on the owner machine",
+      "phase": 0, "milestone": "M0.2", "priority": "P1", "risk": "T3", "status": "blocked", "owner": "owner",
+      "dependsOn": [], "acceptance": ["Owner confirms keys are rotated, scoped, or replaced with IAM Identity Center (aws sso login)"],
+      "evidence": [], "risks": ["Long-lived keys in ~/.aws/credentials are the most common cause of AWS account compromise"], "files": [], "adrs": [],
+      "notes": "Only the owner can do this. Found during inspection: a static access key is configured in the shared credentials file (value not read)."
+    },
+    {
+      "id": "P1-001", "title": "Competitor research: profiles with cited sources",
+      "phase": 1, "milestone": "M1.1", "priority": "P0", "risk": "T1", "status": "todo", "owner": "product-strategist",
+      "dependsOn": [], "acceptance": ["At least the starter's 17 platforms considered", "Every claim cites URL and access date or says unverified", "Limitations section"],
+      "evidence": [], "risks": ["Some sites block automated fetches; those facts stay unverified"], "files": ["docs/research/"], "adrs": [], "notes": ""
+    },
+    {
+      "id": "P1-002", "title": "Competitor matrix, opportunity assessment and differentiation strategy",
+      "phase": 1, "milestone": "M1.1", "priority": "P0", "risk": "T1", "status": "todo", "owner": "product-strategist",
+      "dependsOn": ["P1-001"], "acceptance": ["Matrix rows trace to profiles", "Differentiators ranked with rationale"],
+      "evidence": [], "risks": [], "files": ["docs/research/competitor-matrix.md"], "adrs": [], "notes": ""
+    },
+    {
+      "id": "P1-003", "title": "Initial PRD: vision, personas, roles, modules, business rules, NFRs, MVP scope",
+      "phase": 1, "milestone": "M1.2", "priority": "P0", "risk": "T2", "status": "todo", "owner": "product-strategist",
+      "dependsOn": ["P1-002"], "acceptance": ["MVP is one vertical slice", "NFRs are measurable", "Open questions listed for the owner"],
+      "evidence": [], "risks": [], "files": ["docs/product/prd.md"], "adrs": [], "notes": ""
+    },
+    {
+      "id": "P1-004", "title": "Prioritized MVP backlog with user stories and acceptance criteria",
+      "phase": 1, "milestone": "M1.2", "priority": "P0", "risk": "T1", "status": "todo", "owner": "product-strategist",
+      "dependsOn": ["P1-003"], "acceptance": ["Each story has Given/When/Then criteria", "Priority method and assumptions stated"],
+      "evidence": [], "risks": [], "files": ["docs/product/backlog.md"], "adrs": [], "notes": ""
+    },
+    {
+      "id": "P1-005", "title": "Architecture alternatives and proposed ADRs for the foundation decisions",
+      "phase": 1, "milestone": "M1.3", "priority": "P0", "risk": "T4", "status": "todo", "owner": "architect",
+      "dependsOn": ["P1-003"], "acceptance": ["Each decision has at least three options with cost and reversibility", "ADRs left in proposed state for the owner"],
+      "evidence": [], "risks": [], "files": ["docs/architecture/alternatives.md", "docs/adr/"], "adrs": [], "notes": ""
+    },
+    {
+      "id": "P1-006", "title": "Implementation roadmap with phase exit gates",
+      "phase": 1, "milestone": "M1.3", "priority": "P0", "risk": "T1", "status": "todo", "owner": "orchestrator",
+      "dependsOn": ["P1-005"], "acceptance": ["Every phase has an exit gate and the first usable increment is early"],
+      "evidence": [], "risks": [], "files": ["docs/product/roadmap.md"], "adrs": [], "notes": ""
+    },
+    {
+      "id": "P1-007", "title": "Open decisions register and Phase 0/1 readiness report",
+      "phase": 1, "milestone": "M1.3", "priority": "P0", "risk": "T0", "status": "todo", "owner": "orchestrator",
+      "dependsOn": ["P1-005", "P1-006"], "acceptance": ["Each open decision has options and a recommendation", "Readiness report is evidence-based"],
+      "evidence": [], "risks": [], "files": [".engineering/progress/"], "adrs": [], "notes": ""
+    },
+    {
+      "id": "P2-001", "title": "Owner decision on foundation ADRs (stack, tenancy, identity, authorization)",
+      "phase": 2, "milestone": "M2.1", "priority": "P0", "risk": "T4", "status": "todo", "owner": "owner",
+      "dependsOn": ["P1-005"], "acceptance": ["Each foundation ADR is accepted or revised by the owner"],
+      "evidence": [], "risks": [], "files": ["docs/adr/"], "adrs": [], "notes": ""
+    },
+    {
+      "id": "P2-002", "title": "Write project skills for tenancy, authorization policy, i18n and learning journal",
+      "phase": 2, "milestone": "M2.1", "priority": "P2", "risk": "T1", "status": "todo", "owner": "knowledge-steward",
+      "dependsOn": ["P2-001"], "acceptance": ["Gaps in skills-map.md marked closed with a skill path"],
+      "evidence": [], "risks": [], "files": [".claude/skills/"], "adrs": [], "notes": ""
+    }
+  ]
+}
