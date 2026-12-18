@@ -41,3 +41,7 @@ Thumbs.db
 # Tooling caches
 .codegraph/
 *.log
+
+# Playwright output
+test-results/
+playwright-report/

@@ -3,3 +3,4 @@ packages:
   - "packages/*"
 onlyBuiltDependencies:
   - sharp
+  - unrs-resolver
