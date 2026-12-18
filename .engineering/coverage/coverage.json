@@ -1,79 +1,1040 @@
 {
   "$comment": "Engineering coverage registry. Procedure: .claude/skills/hmm-coverage/SKILL.md. Statuses at 'implemented' or beyond require evidence; the checker enforces it. Report: docs/engineering-coverage/report.md",
   "entries": [
-    { "id": "DEVEX-AI-ENG-OS", "domain": "platform", "concept": "Repository-level AI engineering operating system (agents, skills, rules, hooks)", "technologies": ["Claude Code"], "productUseCase": "Consistent, governed AI-assisted development", "track": "product", "status": "tested", "evidence": [".claude/settings.json", "scripts/engineering/check.test.mjs", "cmd: pnpm test:engineering → agent and skill structure tests pass"], "aws": "n/a", "cost": "none", "learningObjectives": ["Explain how scoped rules, skills and hooks divide responsibility"], "gaps": "" },
-    { "id": "DEVSECOPS-POLICY-HOOK", "domain": "devsecops", "concept": "Policy-as-code guard for agent shell commands", "technologies": ["Node.js", "Claude Code hooks"], "productUseCase": "Prevent accidental spend and secret exposure", "track": "product", "status": "tested", "evidence": [".claude/hooks/guard-bash.mjs", "scripts/engineering/guard.test.mjs"], "aws": "n/a", "cost": "none", "learningObjectives": ["Know the limits of pattern-based guards versus sandboxing"], "gaps": "Not a sandbox; quoting tricks can bypass it" },
-    { "id": "DEVSECOPS-CONVENTIONAL-COMMITS", "domain": "devsecops", "concept": "Conventional commits and feature-branch workflow", "technologies": ["Git"], "productUseCase": "Readable history, automated changelogs later", "track": "product", "status": "implemented", "evidence": ["CONTRIBUTING.md"], "aws": "n/a", "cost": "none", "learningObjectives": [], "gaps": "No commit-msg lint hook yet" },
-    { "id": "DOCS-ADR", "domain": "documentation", "concept": "Architecture decision records with enforced structure", "technologies": ["Markdown"], "productUseCase": "Traceable decisions", "track": "product", "status": "implemented", "evidence": [".engineering/templates/adr.md", "scripts/engineering/check.mjs"], "aws": "n/a", "cost": "none", "learningObjectives": ["Write an ADR that a reviewer can falsify"], "gaps": "" },
-    { "id": "DOCS-COVERAGE-REGISTRY", "domain": "documentation", "concept": "Machine-readable coverage registry with evidence rules", "technologies": ["JSON", "Node.js"], "productUseCase": "Honest engineering progress", "track": "product", "status": "tested", "evidence": ["scripts/engineering/check.mjs", "scripts/engineering/check.test.mjs"], "aws": "n/a", "cost": "none", "learningObjectives": [], "gaps": "" },
-
-    { "id": "PRODUCT-COMPETITOR-RESEARCH", "domain": "product", "concept": "Evidence-based competitor research", "technologies": [], "productUseCase": "Positioning and differentiation", "track": "product", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none", "learningObjectives": [], "gaps": "Phase 1 task P1-001" },
-    { "id": "PRODUCT-PRD", "domain": "product", "concept": "Product requirements, personas, business rules", "technologies": [], "productUseCase": "Shared definition of the MVP", "track": "product", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none", "learningObjectives": [], "gaps": "Phase 1 task P1-003" },
-
-    { "id": "ARCH-MODULAR-MONOLITH", "domain": "architecture", "concept": "Modular monolith with enforced module boundaries", "technologies": ["NestJS"], "productUseCase": "Core API for MVP", "track": "product", "status": "identified", "evidence": [], "aws": "ECS Fargate or a single EC2", "cost": "none locally", "learningObjectives": ["Defend monolith-first and name extraction criteria"], "gaps": "ADR pending" },
-    { "id": "ARCH-MICROSERVICES", "domain": "architecture", "concept": "Microservices and service extraction", "technologies": [], "productUseCase": "Extract real-time or engine only on measured need", "track": "lab", "status": "identified", "evidence": [], "aws": "ECS / EKS", "cost": "high if run on AWS", "learningObjectives": [], "gaps": "" },
-    { "id": "ARCH-EVENT-DRIVEN", "domain": "architecture", "concept": "Event-driven architecture with transactional outbox", "technologies": ["PostgreSQL"], "productUseCase": "Notify, rank and analyse after match results", "track": "product", "status": "identified", "evidence": [], "aws": "EventBridge / SQS", "cost": "low", "learningObjectives": [], "gaps": "" },
-    { "id": "ARCH-HEXAGONAL", "domain": "architecture", "concept": "Hexagonal / clean architecture inside modules", "technologies": [], "productUseCase": "Pure competition engine with adapters", "track": "product", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none", "learningObjectives": [], "gaps": "" },
-    { "id": "ARCH-CQRS-ES", "domain": "architecture", "concept": "CQRS and event sourcing", "technologies": [], "productUseCase": "Match result log with replayable standings", "track": "product", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none", "learningObjectives": [], "gaps": "" },
-    { "id": "ARCH-MULTI-TENANCY", "domain": "architecture", "concept": "Multi-tenancy model (pool with RLS vs schema vs database per tenant)", "technologies": ["PostgreSQL"], "productUseCase": "Organizations isolated from each other", "track": "product", "status": "identified", "evidence": [], "aws": "RDS", "cost": "none locally", "learningObjectives": [], "gaps": "ADR pending" },
-
-    { "id": "ALGO-SINGLE-ELIM", "domain": "algorithms", "concept": "Single-elimination bracket generation with seeding and byes", "technologies": ["TypeScript"], "productUseCase": "Knockout tournaments", "track": "product", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none", "learningObjectives": ["Standard seeding order and bye placement proof"], "gaps": "" },
-    { "id": "ALGO-DOUBLE-ELIM", "domain": "algorithms", "concept": "Double elimination with losers bracket and grand final reset", "technologies": ["TypeScript"], "productUseCase": "Esports brackets", "track": "product", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none", "learningObjectives": [], "gaps": "" },
-    { "id": "ALGO-ROUND-ROBIN", "domain": "algorithms", "concept": "Round robin via circle method", "technologies": ["TypeScript"], "productUseCase": "Leagues and group stages", "track": "product", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none", "learningObjectives": [], "gaps": "" },
-    { "id": "ALGO-SWISS", "domain": "algorithms", "concept": "Swiss pairing (no rematches, score groups, colour/side balance)", "technologies": ["TypeScript"], "productUseCase": "Chess and card-game events, large esports opens", "track": "product", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none", "learningObjectives": ["Pairing as maximum-weight matching"], "gaps": "" },
-    { "id": "ALGO-RATING", "domain": "algorithms", "concept": "Elo and Glicko-2 ratings", "technologies": ["TypeScript", "Python"], "productUseCase": "Player and team rankings", "track": "product", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none", "learningObjectives": [], "gaps": "" },
-    { "id": "ALGO-SCHEDULING", "domain": "algorithms", "concept": "Constraint-based fixture scheduling (venues, courts, rest times)", "technologies": ["OR-Tools", "Python"], "productUseCase": "Multi-court tournament days", "track": "product", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none", "learningObjectives": [], "gaps": "" },
-
-    { "id": "SEC-THREAT-MODEL", "domain": "security", "concept": "STRIDE threat modelling", "technologies": [], "productUseCase": "Every T3+ feature", "track": "product", "status": "designed", "evidence": [".engineering/templates/threat-model.md", ".claude/skills/hmm-threat-model/SKILL.md"], "aws": "n/a", "cost": "none", "learningObjectives": [], "gaps": "No threat model written yet" },
-    { "id": "SEC-AUTHZ-RBAC-SCOPED", "domain": "security", "concept": "Scoped RBAC (role per organization/event)", "technologies": [], "productUseCase": "Organizer, referee, captain per event", "track": "product", "status": "identified", "evidence": [], "aws": "Verified Permissions (option)", "cost": "none locally", "learningObjectives": [], "gaps": "" },
-    { "id": "SEC-AUTHZ-REBAC", "domain": "security", "concept": "Relationship-based access control", "technologies": ["OpenFGA", "SpiceDB"], "productUseCase": "Team captain may edit their own roster only", "track": "lab", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none locally", "learningObjectives": [], "gaps": "" },
-    { "id": "SEC-AUTHZ-ABAC", "domain": "security", "concept": "Attribute-based policies", "technologies": ["Cedar", "OPA"], "productUseCase": "Results editable only during a match window", "track": "lab", "status": "identified", "evidence": [], "aws": "Verified Permissions", "cost": "none locally", "learningObjectives": [], "gaps": "" },
-    { "id": "SEC-RLS", "domain": "security", "concept": "PostgreSQL row-level security for tenant isolation", "technologies": ["PostgreSQL"], "productUseCase": "Defence in depth below the app", "track": "product", "status": "identified", "evidence": [], "aws": "RDS", "cost": "none", "learningObjectives": [], "gaps": "" },
-    { "id": "SEC-OIDC-PASSKEYS", "domain": "security", "concept": "OIDC login with passkeys and MFA via an established IdP", "technologies": ["Keycloak", "Ory", "Cognito"], "productUseCase": "Player and organizer sign-in", "track": "product", "status": "identified", "evidence": [], "aws": "Cognito", "cost": "Cognito has per-MAU pricing beyond its free tier (verify)", "learningObjectives": [], "gaps": "IdP choice ADR pending" },
-    { "id": "SEC-SECRET-SCANNING", "domain": "security", "concept": "Secret scanning in CI and pre-commit", "technologies": ["Gitleaks"], "productUseCase": "Keep keys out of git", "track": "product", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none", "learningObjectives": [], "gaps": "" },
-    { "id": "SEC-SBOM-SIGNING", "domain": "security", "concept": "SBOM generation and artifact signing", "technologies": ["Syft", "Cosign"], "productUseCase": "Supply-chain integrity for images", "track": "product", "status": "identified", "evidence": [], "aws": "ECR", "cost": "none", "learningObjectives": [], "gaps": "" },
-    { "id": "SEC-COMPLIANCE-DPDP", "domain": "security", "concept": "GDPR and India DPDP Act readiness (not certification)", "technologies": [], "productUseCase": "Players are often minors in school events", "track": "theory", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none", "learningObjectives": [], "gaps": "" },
-
-    { "id": "DATA-POSTGRES-OLTP", "domain": "data", "concept": "PostgreSQL as the transactional store", "technologies": ["PostgreSQL"], "productUseCase": "All core entities", "track": "product", "status": "identified", "evidence": [], "aws": "RDS / Aurora", "cost": "none locally", "learningObjectives": ["MVCC and isolation levels with real anomalies"], "gaps": "" },
-    { "id": "DATA-CACHE-VALKEY", "domain": "data", "concept": "Valkey cache and pub/sub", "technologies": ["Valkey"], "productUseCase": "Live score fan-out, rate limits", "track": "product", "status": "identified", "evidence": [], "aws": "ElastiCache", "cost": "none locally", "learningObjectives": [], "gaps": "" },
-    { "id": "DATA-OLAP", "domain": "data", "concept": "Columnar analytics", "technologies": ["DuckDB", "ClickHouse"], "productUseCase": "Organizer analytics", "track": "lab", "status": "identified", "evidence": [], "aws": "Athena / Redshift", "cost": "none locally", "learningObjectives": [], "gaps": "" },
-    { "id": "DATA-SEARCH", "domain": "data", "concept": "Full-text event discovery", "technologies": ["PostgreSQL FTS", "OpenSearch"], "productUseCase": "Find events near me", "track": "product", "status": "identified", "evidence": [], "aws": "OpenSearch Service", "cost": "OpenSearch is expensive always-on; start with Postgres FTS", "learningObjectives": [], "gaps": "" },
-    { "id": "DATA-CDC", "domain": "data", "concept": "Change data capture", "technologies": ["Debezium"], "productUseCase": "Feed analytics without dual writes", "track": "lab", "status": "identified", "evidence": [], "aws": "DMS / MSK Connect", "cost": "none locally", "learningObjectives": [], "gaps": "" },
-    { "id": "DATA-SYNTHETIC", "domain": "data", "concept": "Synthetic HostMyMatch datasets", "technologies": ["TypeScript", "Faker"], "productUseCase": "Tests and benchmarks without personal data", "track": "product", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none", "learningObjectives": [], "gaps": "" },
-
-    { "id": "NET-REALTIME-WS-SSE", "domain": "networking", "concept": "WebSockets vs SSE for live scores", "technologies": [], "productUseCase": "Spectator live updates", "track": "lab", "status": "identified", "evidence": [], "aws": "API Gateway WebSocket / ALB", "cost": "none locally", "learningObjectives": [], "gaps": "" },
-    { "id": "NET-API-STYLES", "domain": "networking", "concept": "REST vs GraphQL vs gRPC", "technologies": [], "productUseCase": "Public API and internal calls", "track": "lab", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none", "learningObjectives": [], "gaps": "" },
-    { "id": "NET-TLS-MTLS", "domain": "networking", "concept": "TLS termination and mTLS between services", "technologies": [], "productUseCase": "Zero-trust internal traffic", "track": "lab", "status": "identified", "evidence": [], "aws": "ACM / App Mesh", "cost": "none locally", "learningObjectives": [], "gaps": "" },
-
-    { "id": "PLATFORM-COMPOSE-PROFILES", "domain": "platform", "concept": "Local environment with Compose profiles sized to hardware", "technologies": ["Docker Compose"], "productUseCase": "One-command local stack", "track": "product", "status": "designed", "evidence": ["docs/environment.md"], "aws": "n/a", "cost": "none", "learningObjectives": [], "gaps": "Compose files not written (Phase 3)" },
-    { "id": "PLATFORM-CI", "domain": "platform", "concept": "CI pipeline with quality and security gates", "technologies": ["GitHub Actions"], "productUseCase": "Every PR", "track": "product", "status": "identified", "evidence": [], "aws": "n/a", "cost": "free minutes for public repos; private repos have a monthly quota (verify)", "learningObjectives": [], "gaps": "" },
-    { "id": "PLATFORM-IAC", "domain": "platform", "concept": "Infrastructure as code", "technologies": ["Terraform", "OpenTofu", "CDK"], "productUseCase": "Reproducible AWS sandbox", "track": "product", "status": "identified", "evidence": [], "aws": "all", "cost": "plan is free; apply is gated", "learningObjectives": [], "gaps": "" },
-    { "id": "PLATFORM-K8S", "domain": "platform", "concept": "Kubernetes deployment and autoscaling", "technologies": ["Kind", "k3d", "Helm"], "productUseCase": "Lab only until scale needs it", "track": "lab", "status": "identified", "evidence": [], "aws": "EKS (never always-on)", "cost": "EKS control plane is billed hourly", "learningObjectives": [], "gaps": "" },
-    { "id": "PLATFORM-GITOPS", "domain": "platform", "concept": "GitOps delivery", "technologies": ["Argo CD", "Flux"], "productUseCase": "Lab", "track": "lab", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none locally", "learningObjectives": [], "gaps": "" },
-    { "id": "FINOPS-ZERO-COST", "domain": "finops", "concept": "Zero-cost policy with cost gate and ledger", "technologies": [], "productUseCase": "No surprise AWS bills", "track": "product", "status": "designed", "evidence": [".claude/skills/hmm-cost-gate/SKILL.md"], "aws": "Budgets, Cost Explorer", "cost": "none", "learningObjectives": ["Why Budgets are alerts, not caps"], "gaps": "Policy doc pending (P0-008)" },
-
-    { "id": "SRE-OTEL", "domain": "reliability", "concept": "OpenTelemetry traces, metrics and logs", "technologies": ["OpenTelemetry", "Grafana", "Prometheus", "Tempo", "Loki"], "productUseCase": "Debug slow score updates", "track": "product", "status": "identified", "evidence": [], "aws": "CloudWatch / X-Ray", "cost": "none locally", "learningObjectives": [], "gaps": "" },
-    { "id": "SRE-SLO", "domain": "reliability", "concept": "SLIs, SLOs and error budgets", "technologies": [], "productUseCase": "Live score freshness during matches", "track": "product", "status": "identified", "evidence": [], "aws": "CloudWatch SLOs", "cost": "none", "learningObjectives": [], "gaps": "" },
-    { "id": "SRE-CHAOS", "domain": "reliability", "concept": "Fault injection experiments", "technologies": ["Toxiproxy"], "productUseCase": "Score updates during a cache outage", "track": "lab", "status": "identified", "evidence": [], "aws": "Fault Injection Service", "cost": "none locally", "learningObjectives": [], "gaps": "" },
-
-    { "id": "QA-PROPERTY-TESTS", "domain": "quality", "concept": "Property-based tests for engine invariants", "technologies": ["fast-check"], "productUseCase": "Bracket correctness", "track": "product", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none", "learningObjectives": [], "gaps": "" },
-    { "id": "QA-E2E", "domain": "quality", "concept": "End-to-end and visual regression tests", "technologies": ["Playwright"], "productUseCase": "Critical organizer journeys", "track": "product", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none", "learningObjectives": [], "gaps": "" },
-    { "id": "QA-CONTRACT", "domain": "quality", "concept": "Contract testing", "technologies": ["Pact", "OpenAPI"], "productUseCase": "Web ↔ API", "track": "product", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none", "learningObjectives": [], "gaps": "" },
-    { "id": "QA-LOAD", "domain": "quality", "concept": "Load, spike and soak testing", "technologies": ["k6"], "productUseCase": "Final-day spectator spike", "track": "lab", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none locally", "learningObjectives": [], "gaps": "" },
-    { "id": "QA-A11Y", "domain": "quality", "concept": "Automated and manual accessibility testing", "technologies": ["axe-core"], "productUseCase": "WCAG 2.2 AA", "track": "product", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none", "learningObjectives": [], "gaps": "" },
-
-    { "id": "UX-DESIGN-SYSTEM", "domain": "design", "concept": "Semantic token design system with light/dark and RTL", "technologies": ["Tailwind", "Radix", "Storybook"], "productUseCase": "All apps", "track": "product", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none", "learningObjectives": [], "gaps": "" },
-    { "id": "UX-I18N", "domain": "design", "concept": "Localization, time zones and currency", "technologies": ["Intl", "ICU MessageFormat"], "productUseCase": "Global events, Indian languages", "track": "product", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none", "learningObjectives": [], "gaps": "" },
-
-    { "id": "AI-SCHEDULING-OPT", "domain": "ai", "concept": "Optimization-based scheduling assistant", "technologies": ["OR-Tools"], "productUseCase": "Organizer clicks 'generate schedule'", "track": "product", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none", "learningObjectives": [], "gaps": "" },
-    { "id": "AI-RAG-RULES", "domain": "ai", "concept": "RAG over tournament rulebooks", "technologies": ["pgvector", "Ollama"], "productUseCase": "Rules assistant for referees", "track": "lab", "status": "identified", "evidence": [], "aws": "Bedrock", "cost": "none locally; Bedrock is pay per token", "learningObjectives": [], "gaps": "" },
-    { "id": "AI-AGENT-AUTHZ", "domain": "ai", "concept": "Tool authorization and human approval for AI agents", "technologies": ["MCP"], "productUseCase": "Organizer copilot that drafts but never publishes results", "track": "lab", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none", "learningObjectives": [], "gaps": "" },
-    { "id": "AI-EVALS", "domain": "ai", "concept": "LLM evaluation and regression suites", "technologies": ["Ragas", "DeepEval"], "productUseCase": "Gate prompt changes", "track": "lab", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none locally", "learningObjectives": [], "gaps": "" },
-
-    { "id": "LANG-TS", "domain": "languages", "concept": "TypeScript (product)", "technologies": ["TypeScript"], "productUseCase": "Web and core API", "track": "product", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none", "learningObjectives": [], "gaps": "" },
-    { "id": "LANG-PYTHON", "domain": "languages", "concept": "Python (AI, data, optimization)", "technologies": ["Python"], "productUseCase": "Scheduling optimizer, ML", "track": "product", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none", "learningObjectives": [], "gaps": "" },
-    { "id": "LANG-GO", "domain": "languages", "concept": "Go concurrency", "technologies": ["Go"], "productUseCase": "Candidate for real-time fan-out service", "track": "lab", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none", "learningObjectives": [], "gaps": "Go not installed" },
-    { "id": "LANG-RUST", "domain": "languages", "concept": "Rust performance and WebAssembly", "technologies": ["Rust", "WASM"], "productUseCase": "Candidate: engine in WASM for offline brackets", "track": "lab", "status": "identified", "evidence": [], "aws": "n/a", "cost": "none", "learningObjectives": [], "gaps": "" },
-    { "id": "LANG-JVM-DOTNET", "domain": "languages", "concept": "Java/Kotlin and C# enterprise integration", "technologies": ["Spring Boot", "ASP.NET Core"], "productUseCase": "Only if an enterprise integration needs it", "track": "lab", "status": "deferred", "evidence": [], "aws": "n/a", "cost": "none", "learningObjectives": [], "gaps": "No justified use yet; JDK and .NET not installed" }
+    {
+      "id": "DEVEX-AI-ENG-OS",
+      "domain": "platform",
+      "concept": "Repository-level AI engineering operating system (agents, skills, rules, hooks)",
+      "technologies": [
+        "Claude Code"
+      ],
+      "productUseCase": "Consistent, governed AI-assisted development",
+      "track": "product",
+      "status": "tested",
+      "evidence": [
+        ".claude/settings.json",
+        "scripts/engineering/check.test.mjs",
+        "cmd: pnpm test:engineering → agent and skill structure tests pass"
+      ],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [
+        "Explain how scoped rules, skills and hooks divide responsibility"
+      ],
+      "gaps": ""
+    },
+    {
+      "id": "DEVSECOPS-POLICY-HOOK",
+      "domain": "devsecops",
+      "concept": "Policy-as-code guard for agent shell commands",
+      "technologies": [
+        "Node.js",
+        "Claude Code hooks"
+      ],
+      "productUseCase": "Prevent accidental spend and secret exposure",
+      "track": "product",
+      "status": "tested",
+      "evidence": [
+        ".claude/hooks/guard-bash.mjs",
+        "scripts/engineering/guard.test.mjs"
+      ],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [
+        "Know the limits of pattern-based guards versus sandboxing"
+      ],
+      "gaps": "Not a sandbox; quoting tricks can bypass it"
+    },
+    {
+      "id": "DEVSECOPS-CONVENTIONAL-COMMITS",
+      "domain": "devsecops",
+      "concept": "Conventional commits and feature-branch workflow",
+      "technologies": [
+        "Git"
+      ],
+      "productUseCase": "Readable history, automated changelogs later",
+      "track": "product",
+      "status": "implemented",
+      "evidence": [
+        "CONTRIBUTING.md"
+      ],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": "No commit-msg lint hook yet"
+    },
+    {
+      "id": "DOCS-ADR",
+      "domain": "documentation",
+      "concept": "Architecture decision records with enforced structure",
+      "technologies": [
+        "Markdown"
+      ],
+      "productUseCase": "Traceable decisions",
+      "track": "product",
+      "status": "implemented",
+      "evidence": [
+        ".engineering/templates/adr.md",
+        "scripts/engineering/check.mjs"
+      ],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [
+        "Write an ADR that a reviewer can falsify"
+      ],
+      "gaps": ""
+    },
+    {
+      "id": "DOCS-COVERAGE-REGISTRY",
+      "domain": "documentation",
+      "concept": "Machine-readable coverage registry with evidence rules",
+      "technologies": [
+        "JSON",
+        "Node.js"
+      ],
+      "productUseCase": "Honest engineering progress",
+      "track": "product",
+      "status": "tested",
+      "evidence": [
+        "scripts/engineering/check.mjs",
+        "scripts/engineering/check.test.mjs"
+      ],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "PRODUCT-COMPETITOR-RESEARCH",
+      "domain": "product",
+      "concept": "Evidence-based competitor research",
+      "technologies": [],
+      "productUseCase": "Positioning and differentiation",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": "Phase 1 task P1-001"
+    },
+    {
+      "id": "PRODUCT-PRD",
+      "domain": "product",
+      "concept": "Product requirements, personas, business rules",
+      "technologies": [],
+      "productUseCase": "Shared definition of the MVP",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": "Phase 1 task P1-003"
+    },
+    {
+      "id": "ARCH-MODULAR-MONOLITH",
+      "domain": "architecture",
+      "concept": "Modular monolith with enforced module boundaries",
+      "technologies": [
+        "NestJS"
+      ],
+      "productUseCase": "Core API for MVP",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "ECS Fargate or a single EC2",
+      "cost": "none locally",
+      "learningObjectives": [
+        "Defend monolith-first and name extraction criteria"
+      ],
+      "gaps": "ADR pending"
+    },
+    {
+      "id": "ARCH-MICROSERVICES",
+      "domain": "architecture",
+      "concept": "Microservices and service extraction",
+      "technologies": [],
+      "productUseCase": "Extract real-time or engine only on measured need",
+      "track": "lab",
+      "status": "identified",
+      "evidence": [],
+      "aws": "ECS / EKS",
+      "cost": "high if run on AWS",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "ARCH-EVENT-DRIVEN",
+      "domain": "architecture",
+      "concept": "Event-driven architecture with transactional outbox",
+      "technologies": [
+        "PostgreSQL"
+      ],
+      "productUseCase": "Notify, rank and analyse after match results",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "EventBridge / SQS",
+      "cost": "low",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "ARCH-HEXAGONAL",
+      "domain": "architecture",
+      "concept": "Hexagonal / clean architecture inside modules",
+      "technologies": [],
+      "productUseCase": "Pure competition engine with adapters",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "ARCH-CQRS-ES",
+      "domain": "architecture",
+      "concept": "CQRS and event sourcing",
+      "technologies": [],
+      "productUseCase": "Match result log with replayable standings",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "ARCH-MULTI-TENANCY",
+      "domain": "architecture",
+      "concept": "Multi-tenancy model (pool with RLS vs schema vs database per tenant)",
+      "technologies": [
+        "PostgreSQL"
+      ],
+      "productUseCase": "Organizations isolated from each other",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "RDS",
+      "cost": "none locally",
+      "learningObjectives": [],
+      "gaps": "ADR pending"
+    },
+    {
+      "id": "ALGO-SINGLE-ELIM",
+      "domain": "algorithms",
+      "concept": "Single-elimination bracket generation with seeding and byes",
+      "technologies": [
+        "TypeScript"
+      ],
+      "productUseCase": "Knockout tournaments",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [
+        "Standard seeding order and bye placement proof"
+      ],
+      "gaps": ""
+    },
+    {
+      "id": "ALGO-DOUBLE-ELIM",
+      "domain": "algorithms",
+      "concept": "Double elimination with losers bracket and grand final reset",
+      "technologies": [
+        "TypeScript"
+      ],
+      "productUseCase": "Esports brackets",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "ALGO-ROUND-ROBIN",
+      "domain": "algorithms",
+      "concept": "Round robin via circle method",
+      "technologies": [
+        "TypeScript"
+      ],
+      "productUseCase": "Leagues and group stages",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "ALGO-SWISS",
+      "domain": "algorithms",
+      "concept": "Swiss pairing (no rematches, score groups, colour/side balance)",
+      "technologies": [
+        "TypeScript"
+      ],
+      "productUseCase": "Chess and card-game events, large esports opens",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [
+        "Pairing as maximum-weight matching"
+      ],
+      "gaps": ""
+    },
+    {
+      "id": "ALGO-RATING",
+      "domain": "algorithms",
+      "concept": "Elo and Glicko-2 ratings",
+      "technologies": [
+        "TypeScript",
+        "Python"
+      ],
+      "productUseCase": "Player and team rankings",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "ALGO-SCHEDULING",
+      "domain": "algorithms",
+      "concept": "Constraint-based fixture scheduling (venues, courts, rest times)",
+      "technologies": [
+        "OR-Tools",
+        "Python"
+      ],
+      "productUseCase": "Multi-court tournament days",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "SEC-THREAT-MODEL",
+      "domain": "security",
+      "concept": "STRIDE threat modelling",
+      "technologies": [],
+      "productUseCase": "Every T3+ feature",
+      "track": "product",
+      "status": "designed",
+      "evidence": [
+        ".engineering/templates/threat-model.md",
+        ".claude/skills/hmm-threat-model/SKILL.md"
+      ],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": "No threat model written yet"
+    },
+    {
+      "id": "SEC-AUTHZ-RBAC-SCOPED",
+      "domain": "security",
+      "concept": "Scoped RBAC (role per organization/event)",
+      "technologies": [],
+      "productUseCase": "Organizer, referee, captain per event",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "Verified Permissions (option)",
+      "cost": "none locally",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "SEC-AUTHZ-REBAC",
+      "domain": "security",
+      "concept": "Relationship-based access control",
+      "technologies": [
+        "OpenFGA",
+        "SpiceDB"
+      ],
+      "productUseCase": "Team captain may edit their own roster only",
+      "track": "lab",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none locally",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "SEC-AUTHZ-ABAC",
+      "domain": "security",
+      "concept": "Attribute-based policies",
+      "technologies": [
+        "Cedar",
+        "OPA"
+      ],
+      "productUseCase": "Results editable only during a match window",
+      "track": "lab",
+      "status": "identified",
+      "evidence": [],
+      "aws": "Verified Permissions",
+      "cost": "none locally",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "SEC-RLS",
+      "domain": "security",
+      "concept": "PostgreSQL row-level security for tenant isolation",
+      "technologies": [
+        "PostgreSQL"
+      ],
+      "productUseCase": "Defence in depth below the app",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "RDS",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "SEC-OIDC-PASSKEYS",
+      "domain": "security",
+      "concept": "OIDC login with passkeys and MFA via an established IdP",
+      "technologies": [
+        "Keycloak",
+        "Ory",
+        "Cognito"
+      ],
+      "productUseCase": "Player and organizer sign-in",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "Cognito",
+      "cost": "Cognito has per-MAU pricing beyond its free tier (verify)",
+      "learningObjectives": [],
+      "gaps": "IdP choice ADR pending"
+    },
+    {
+      "id": "SEC-SECRET-SCANNING",
+      "domain": "security",
+      "concept": "Secret scanning in CI and pre-commit",
+      "technologies": [
+        "Gitleaks"
+      ],
+      "productUseCase": "Keep keys out of git",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "SEC-SBOM-SIGNING",
+      "domain": "security",
+      "concept": "SBOM generation and artifact signing",
+      "technologies": [
+        "Syft",
+        "Cosign"
+      ],
+      "productUseCase": "Supply-chain integrity for images",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "ECR",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "SEC-COMPLIANCE-DPDP",
+      "domain": "security",
+      "concept": "GDPR and India DPDP Act readiness (not certification)",
+      "technologies": [],
+      "productUseCase": "Players are often minors in school events",
+      "track": "theory",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "DATA-POSTGRES-OLTP",
+      "domain": "data",
+      "concept": "PostgreSQL as the transactional store",
+      "technologies": [
+        "PostgreSQL"
+      ],
+      "productUseCase": "All core entities",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "RDS / Aurora",
+      "cost": "none locally",
+      "learningObjectives": [
+        "MVCC and isolation levels with real anomalies"
+      ],
+      "gaps": ""
+    },
+    {
+      "id": "DATA-CACHE-VALKEY",
+      "domain": "data",
+      "concept": "Valkey cache and pub/sub",
+      "technologies": [
+        "Valkey"
+      ],
+      "productUseCase": "Live score fan-out, rate limits",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "ElastiCache",
+      "cost": "none locally",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "DATA-OLAP",
+      "domain": "data",
+      "concept": "Columnar analytics",
+      "technologies": [
+        "DuckDB",
+        "ClickHouse"
+      ],
+      "productUseCase": "Organizer analytics",
+      "track": "lab",
+      "status": "identified",
+      "evidence": [],
+      "aws": "Athena / Redshift",
+      "cost": "none locally",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "DATA-SEARCH",
+      "domain": "data",
+      "concept": "Full-text event discovery",
+      "technologies": [
+        "PostgreSQL FTS",
+        "OpenSearch"
+      ],
+      "productUseCase": "Find events near me",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "OpenSearch Service",
+      "cost": "OpenSearch is expensive always-on; start with Postgres FTS",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "DATA-CDC",
+      "domain": "data",
+      "concept": "Change data capture",
+      "technologies": [
+        "Debezium"
+      ],
+      "productUseCase": "Feed analytics without dual writes",
+      "track": "lab",
+      "status": "identified",
+      "evidence": [],
+      "aws": "DMS / MSK Connect",
+      "cost": "none locally",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "DATA-SYNTHETIC",
+      "domain": "data",
+      "concept": "Synthetic HostMyMatch datasets",
+      "technologies": [
+        "TypeScript",
+        "Faker"
+      ],
+      "productUseCase": "Tests and benchmarks without personal data",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "NET-REALTIME-WS-SSE",
+      "domain": "networking",
+      "concept": "WebSockets vs SSE for live scores",
+      "technologies": [],
+      "productUseCase": "Spectator live updates",
+      "track": "lab",
+      "status": "identified",
+      "evidence": [],
+      "aws": "API Gateway WebSocket / ALB",
+      "cost": "none locally",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "NET-API-STYLES",
+      "domain": "networking",
+      "concept": "REST vs GraphQL vs gRPC",
+      "technologies": [],
+      "productUseCase": "Public API and internal calls",
+      "track": "lab",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "NET-TLS-MTLS",
+      "domain": "networking",
+      "concept": "TLS termination and mTLS between services",
+      "technologies": [],
+      "productUseCase": "Zero-trust internal traffic",
+      "track": "lab",
+      "status": "identified",
+      "evidence": [],
+      "aws": "ACM / App Mesh",
+      "cost": "none locally",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "PLATFORM-COMPOSE-PROFILES",
+      "domain": "platform",
+      "concept": "Local environment with Compose profiles sized to hardware",
+      "technologies": [
+        "Docker Compose"
+      ],
+      "productUseCase": "One-command local stack",
+      "track": "product",
+      "status": "designed",
+      "evidence": [
+        "docs/environment.md"
+      ],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": "Compose files not written (Phase 3)"
+    },
+    {
+      "id": "PLATFORM-CI",
+      "domain": "platform",
+      "concept": "CI pipeline with quality and security gates",
+      "technologies": [
+        "GitHub Actions"
+      ],
+      "productUseCase": "Every PR",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "free minutes for public repos; private repos have a monthly quota (verify)",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "PLATFORM-IAC",
+      "domain": "platform",
+      "concept": "Infrastructure as code",
+      "technologies": [
+        "Terraform",
+        "OpenTofu",
+        "CDK"
+      ],
+      "productUseCase": "Reproducible AWS sandbox",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "all",
+      "cost": "plan is free; apply is gated",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "PLATFORM-K8S",
+      "domain": "platform",
+      "concept": "Kubernetes deployment and autoscaling",
+      "technologies": [
+        "Kind",
+        "k3d",
+        "Helm"
+      ],
+      "productUseCase": "Lab only until scale needs it",
+      "track": "lab",
+      "status": "identified",
+      "evidence": [],
+      "aws": "EKS (never always-on)",
+      "cost": "EKS control plane is billed hourly",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "PLATFORM-GITOPS",
+      "domain": "platform",
+      "concept": "GitOps delivery",
+      "technologies": [
+        "Argo CD",
+        "Flux"
+      ],
+      "productUseCase": "Lab",
+      "track": "lab",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none locally",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "FINOPS-ZERO-COST",
+      "domain": "finops",
+      "concept": "Zero-cost policy with cost gate and ledger",
+      "technologies": [],
+      "productUseCase": "No surprise AWS bills",
+      "track": "product",
+      "status": "implemented",
+      "evidence": [
+        "docs/cost/zero-cost-policy.md",
+        "docs/cost/ledger.md",
+        ".claude/hooks/guard-bash.mjs"
+      ],
+      "aws": "Budgets, Cost Explorer",
+      "cost": "none",
+      "learningObjectives": [
+        "Why Budgets are alerts, not caps"
+      ],
+      "gaps": "No cloud billing integration; actuals depend on the owner"
+    },
+    {
+      "id": "SRE-OTEL",
+      "domain": "reliability",
+      "concept": "OpenTelemetry traces, metrics and logs",
+      "technologies": [
+        "OpenTelemetry",
+        "Grafana",
+        "Prometheus",
+        "Tempo",
+        "Loki"
+      ],
+      "productUseCase": "Debug slow score updates",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "CloudWatch / X-Ray",
+      "cost": "none locally",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "SRE-SLO",
+      "domain": "reliability",
+      "concept": "SLIs, SLOs and error budgets",
+      "technologies": [],
+      "productUseCase": "Live score freshness during matches",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "CloudWatch SLOs",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "SRE-CHAOS",
+      "domain": "reliability",
+      "concept": "Fault injection experiments",
+      "technologies": [
+        "Toxiproxy"
+      ],
+      "productUseCase": "Score updates during a cache outage",
+      "track": "lab",
+      "status": "identified",
+      "evidence": [],
+      "aws": "Fault Injection Service",
+      "cost": "none locally",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "QA-PROPERTY-TESTS",
+      "domain": "quality",
+      "concept": "Property-based tests for engine invariants",
+      "technologies": [
+        "fast-check"
+      ],
+      "productUseCase": "Bracket correctness",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "QA-E2E",
+      "domain": "quality",
+      "concept": "End-to-end and visual regression tests",
+      "technologies": [
+        "Playwright"
+      ],
+      "productUseCase": "Critical organizer journeys",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "QA-CONTRACT",
+      "domain": "quality",
+      "concept": "Contract testing",
+      "technologies": [
+        "Pact",
+        "OpenAPI"
+      ],
+      "productUseCase": "Web ↔ API",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "QA-LOAD",
+      "domain": "quality",
+      "concept": "Load, spike and soak testing",
+      "technologies": [
+        "k6"
+      ],
+      "productUseCase": "Final-day spectator spike",
+      "track": "lab",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none locally",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "QA-A11Y",
+      "domain": "quality",
+      "concept": "Automated and manual accessibility testing",
+      "technologies": [
+        "axe-core"
+      ],
+      "productUseCase": "WCAG 2.2 AA",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "UX-DESIGN-SYSTEM",
+      "domain": "design",
+      "concept": "Semantic token design system with light/dark and RTL",
+      "technologies": [
+        "Tailwind",
+        "Radix",
+        "Storybook"
+      ],
+      "productUseCase": "All apps",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "UX-I18N",
+      "domain": "design",
+      "concept": "Localization, time zones and currency",
+      "technologies": [
+        "Intl",
+        "ICU MessageFormat"
+      ],
+      "productUseCase": "Global events, Indian languages",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "AI-SCHEDULING-OPT",
+      "domain": "ai",
+      "concept": "Optimization-based scheduling assistant",
+      "technologies": [
+        "OR-Tools"
+      ],
+      "productUseCase": "Organizer clicks 'generate schedule'",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "AI-RAG-RULES",
+      "domain": "ai",
+      "concept": "RAG over tournament rulebooks",
+      "technologies": [
+        "pgvector",
+        "Ollama"
+      ],
+      "productUseCase": "Rules assistant for referees",
+      "track": "lab",
+      "status": "identified",
+      "evidence": [],
+      "aws": "Bedrock",
+      "cost": "none locally; Bedrock is pay per token",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "AI-AGENT-AUTHZ",
+      "domain": "ai",
+      "concept": "Tool authorization and human approval for AI agents",
+      "technologies": [
+        "MCP"
+      ],
+      "productUseCase": "Organizer copilot that drafts but never publishes results",
+      "track": "lab",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "AI-EVALS",
+      "domain": "ai",
+      "concept": "LLM evaluation and regression suites",
+      "technologies": [
+        "Ragas",
+        "DeepEval"
+      ],
+      "productUseCase": "Gate prompt changes",
+      "track": "lab",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none locally",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "LANG-TS",
+      "domain": "languages",
+      "concept": "TypeScript (product)",
+      "technologies": [
+        "TypeScript"
+      ],
+      "productUseCase": "Web and core API",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "LANG-PYTHON",
+      "domain": "languages",
+      "concept": "Python (AI, data, optimization)",
+      "technologies": [
+        "Python"
+      ],
+      "productUseCase": "Scheduling optimizer, ML",
+      "track": "product",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "LANG-GO",
+      "domain": "languages",
+      "concept": "Go concurrency",
+      "technologies": [
+        "Go"
+      ],
+      "productUseCase": "Candidate for real-time fan-out service",
+      "track": "lab",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": "Go not installed"
+    },
+    {
+      "id": "LANG-RUST",
+      "domain": "languages",
+      "concept": "Rust performance and WebAssembly",
+      "technologies": [
+        "Rust",
+        "WASM"
+      ],
+      "productUseCase": "Candidate: engine in WASM for offline brackets",
+      "track": "lab",
+      "status": "identified",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": ""
+    },
+    {
+      "id": "LANG-JVM-DOTNET",
+      "domain": "languages",
+      "concept": "Java/Kotlin and C# enterprise integration",
+      "technologies": [
+        "Spring Boot",
+        "ASP.NET Core"
+      ],
+      "productUseCase": "Only if an enterprise integration needs it",
+      "track": "lab",
+      "status": "deferred",
+      "evidence": [],
+      "aws": "n/a",
+      "cost": "none",
+      "learningObjectives": [],
+      "gaps": "No justified use yet; JDK and .NET not installed"
+    }
   ]
 }
