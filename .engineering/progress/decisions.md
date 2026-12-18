@@ -10,6 +10,6 @@ Each decision blocks something specific. Recommendations are the agents' view; t
 | D4 | Validate before building | 5–10 organizer interviews first · build first | **Interview first, in parallel with Phase 2** (task P1-009). The PRD's problem evidence is currently an assumption | Confidence in MVP scope |
 | D5 | Pricing model | Freemium subscription · per-event flat fee · % of registrations · enterprise only | Defer until the beta; design the data model to support all; lean towards generous free tier + flat per-event fee for paid features | Phase 6 |
 | D6 | MVP hosting and monthly budget | Cheapest VM/container host · AWS (ECS/EC2 with credits) · PaaS free tiers | Decide at Phase 4 end with a cost-gate estimate; nothing needed before then | Phase 4b beta |
-| D7 | Repository visibility and GitHub remote | Private · public | Create a **private** GitHub repo now so CI and PRs can start; revisit public later | CI (Phase 3), PR workflow |
+| D7 | Repository visibility and GitHub remote | Private · public | **Decided 2026-12-18: public** repo `akshaykumar33/HostMyMatch` | — |
 | D8 | AWS credentials on this machine | Keep static keys · rotate · move to IAM Identity Center | **Move to IAM Identity Center (`aws sso login`)** or at least rotate (task P0-010) | Any AWS work (Phase 8) |
 | D9 | Product name and brand direction | Keep "HostMyMatch" · explore | Keep; check domain and trademark availability before public launch (owner task) | Brand work in Phase 2 |

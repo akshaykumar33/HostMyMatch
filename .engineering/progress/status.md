@@ -2,7 +2,7 @@
 
 - **Current phase:** 1 — Research and product definition (drafts complete, awaiting owner review)
 - **Current milestone:** M1.3 → next is M2.1 (owner decisions on foundation ADRs)
-- **Last updated:** 2026-12-18 · **Branch:** `chore/repo-engineering-foundation` (local only, not pushed; no GitHub remote yet)
+- **Last updated:** 2026-12-18 · **Branch:** `chore/repo-engineering-foundation` → PR into `main` on github.com/akshaykumar33/HostMyMatch (public)
 - **Blockers:** owner decisions D1–D9 in [decisions.md](decisions.md); P0-010 (AWS keys) is owner-only
 - **Cloud spend:** estimated $0 · actual $0 (no resources created)
 
@@ -23,7 +23,7 @@ Progress is counted from the task registry only (`.engineering/tasks/registry.js
 - Engineering operating system: 14 agents, 9 project skills, 6 path-scoped rules, permissions, two hooks.
 - Guard hook blocking cloud-spending commands, secret reads and unsafe pushes, with 28 tests.
 - Registry checker enforcing evidence for done work and coverage claims, with its own failure-case tests.
-- Coverage registry: 62 concepts; 6 at implemented or beyond, each with evidence (see generated report).
+- Coverage registry: 62 concepts; 7 at implemented or beyond, each with evidence (see generated report).
 
 ### What does not exist yet (said plainly)
 
@@ -47,5 +47,5 @@ None in product code (there is none). Process debt: no commit-message lint, no C
 ## Next recommended actions
 
 1. Owner: review PRD, backlog and ADRs; answer D1–D9.
-2. Owner: create a private GitHub repo and push this branch; open a PR (agents will prepare it on request).
+2. Owner: merge the foundation PR; enable branch protection on `main` requiring the `engineering` check.
 3. Agents (after D1): Phase 2 — HLD v1, MVP ER model, threat models for login/invites, tenancy and result reporting, design language.
