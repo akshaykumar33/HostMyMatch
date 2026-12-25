@@ -662,6 +662,63 @@
         "0001"
       ],
       "notes": "Owner asked for a working app instead of mockups after rejecting two canvas concepts as generic and fake. Two layout bugs found by real screenshots and e2e (flex and grid min-width:auto overflow) were fixed."
+    },
+    {
+      "id": "P2-004",
+      "title": "Round robin engine with configurable tie-breakers, replayed on real World Cup 2022 Group C",
+      "phase": 2,
+      "milestone": "M2.2",
+      "priority": "P1",
+      "risk": "T2",
+      "status": "done",
+      "owner": "backend-engineer",
+      "dependsOn": [],
+      "acceptance": [
+        "Circle-method fixtures: every pair once, nobody twice per round",
+        "Real Group C table matches line by line",
+        "Group page shows the table on desktop and phone with points visible"
+      ],
+      "evidence": [
+        "packages/competition-engine/src/round-robin.test.ts",
+        "data/real-competitions/fifa-world-cup-2022-group-c.json",
+        "apps/web/src/app/c/world-cup-2022/group-c/page.tsx",
+        "cmd: pnpm test:engine → 30 passed",
+        "cmd: pnpm web:e2e → 12 passed (desktop + Pixel 7)"
+      ],
+      "risks": [],
+      "files": [
+        "packages/competition-engine/src/round-robin.ts",
+        "apps/web/src/app/c/world-cup-2022/group-c/"
+      ],
+      "adrs": [
+        "0001",
+        "0002"
+      ],
+      "notes": "Phone bug found by screenshot: points column scrolled out of view; fixed."
+    },
+    {
+      "id": "P2-005",
+      "title": "Re-apply head-to-head among teams still tied (competition-accurate tie-breaking)",
+      "phase": 2,
+      "milestone": "M2.2",
+      "priority": "P2",
+      "risk": "T1",
+      "status": "todo",
+      "owner": "backend-engineer",
+      "dependsOn": [
+        "P2-004"
+      ],
+      "acceptance": [
+        "When head-to-head leaves a subset tied, criteria restart within that subset",
+        "Test with a documented real-world case"
+      ],
+      "evidence": [],
+      "risks": [],
+      "files": [
+        "packages/competition-engine/src/round-robin.ts"
+      ],
+      "adrs": [],
+      "notes": "Known gap recorded in round-robin.test.ts."
     }
   ]
 }

@@ -46,7 +46,10 @@ export default function WorldCupPage() {
       <section aria-labelledby="bracket-heading" className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
           <h2 id="bracket-heading" className="display text-3xl font-black">Bracket</h2>
-          <p className="text-sm text-ink-3">Shoot-out scores in brackets. Select a match for the details.</p>
+          <p className="text-sm text-ink-3">
+            Shoot-out scores in brackets. Select a match for the details. How teams got here:{" "}
+            <Link href={`/c/${worldCup.slug}/group-c`} className="font-semibold text-cobalt underline underline-offset-4 dark:text-brand">Group C table</Link>
+          </p>
         </div>
         <Bracket state={worldCupState} hrefFor={(m) => `/c/${worldCup.slug}/m/${m.id}`} />
 

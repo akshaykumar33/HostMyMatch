@@ -30,6 +30,20 @@ test.describe("real World Cup 2022 bracket", () => {
   });
 });
 
+test.describe("real World Cup 2022 Group C", () => {
+  test("shows the real table in the real order, with the top two through", async ({ page }) => {
+    await page.goto("/c/world-cup-2022");
+    await page.getByRole("link", { name: "Group C table" }).click();
+    await expect(page).toHaveURL(/\/group-c$/);
+    const rows = page.getByRole("table").getByRole("row");
+    await expect(rows).toHaveCount(5); // header + 4 teams
+    const teams = await page.getByRole("table").getByRole("rowheader").allTextContents();
+    expect(teams.map((t) => t.replace("Through", "").replace(/^[A-Z]{3}/, "").trim())).toEqual(["Argentina", "Poland", "Mexico", "Saudi Arabia"]);
+    await expect(page.getByRole("table").getByText("Through")).toHaveCount(2);
+    await noHorizontalOverflow(page);
+  });
+});
+
 test.describe("run your own knockout", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/new");
