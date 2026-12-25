@@ -840,6 +840,48 @@
         "0004"
       ],
       "notes": "Self-review found the original policies did not require membership; fixed before first run."
+    },
+    {
+      "id": "P3-004",
+      "title": "R2b: core API with OIDC token verification, organizations, invitations, roles and engine-validated results",
+      "phase": 3,
+      "milestone": "M3.2",
+      "priority": "P0",
+      "risk": "T3",
+      "status": "done",
+      "owner": "backend-engineer",
+      "dependsOn": [
+        "P3-003"
+      ],
+      "acceptance": [
+        "Forged, wrong-audience or missing tokens are refused",
+        "Other organizations are 404 through every endpoint",
+        "Invitations single-use and bound to email; role escalation refused",
+        "Results validated by the engine; corrections need a reason and supersede"
+      ],
+      "evidence": [
+        "services/core-api/test/api.test.ts",
+        "packages/authorization/src/index.test.ts",
+        "data/migrations/0002_accept_invitation.sql",
+        "cmd: pnpm --filter @hostmymatch/core-api test → 18 passed",
+        "cmd: pnpm --filter @hostmymatch/authorization test → 44 passed",
+        "cmd: pnpm --filter @hostmymatch/db test → 13 passed"
+      ],
+      "risks": [
+        "Groups and Swiss results are refused by the API until the shared format logic moves into a package (R2c)",
+        "Keycloak itself is wired in R2c; tests use a local signing key"
+      ],
+      "files": [
+        "services/core-api/",
+        "packages/authorization/"
+      ],
+      "adrs": [
+        "0001",
+        "0002",
+        "0005",
+        "0006"
+      ],
+      "notes": "Found by tests: ambiguous column in accept_invitation; fixed with variable_conflict before release."
     }
   ]
 }
