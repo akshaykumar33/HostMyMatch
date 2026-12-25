@@ -4,7 +4,8 @@
 //                 BYPASSRLS so those functions work under FORCE ROW LEVEL SECURITY. Never used by the API.
 //   hmm_app       what the API connects as: not an owner, NOBYPASSRLS
 // Step 2 (as hmm_migrator): apply pending migrations in a transaction each, recording them.
-// Development-only passwords come from the environment (see infrastructure/local/env.example).
+// No passwords live in this repository. Locally, PostgreSQL trusts loopback connections only
+// (its port is bound to 127.0.0.1). Any other environment must set the *_PASSWORD variables.
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,9 +18,9 @@ const port = Number(env("POSTGRES_PORT", "55432"));
 const database = "hostmymatch";
 
 export const connections = {
-  admin: { host, port, database, user: env("POSTGRES_SUPERUSER", "hmm_admin"), password: env("POSTGRES_SUPERUSER_PASSWORD", "dev-only-change-me") },
-  migrator: { host, port, database, user: "hmm_migrator", password: env("HMM_MIGRATOR_PASSWORD", "dev-only-migrator") },
-  app: { host, port, database, user: "hmm_app", password: env("HMM_APP_PASSWORD", "dev-only-app") },
+  admin: { host, port, database, user: env("POSTGRES_SUPERUSER", "hmm_admin"), password: process.env.POSTGRES_SUPERUSER_PASSWORD },
+  migrator: { host, port, database, user: "hmm_migrator", password: process.env.HMM_MIGRATOR_PASSWORD },
+  app: { host, port, database, user: "hmm_app", password: process.env.HMM_APP_PASSWORD },
 };
 
 export async function migrate({ log = console.log } = {}) {
@@ -28,9 +29,10 @@ export async function migrate({ log = console.log } = {}) {
   try {
     for (const [role, opts] of [["hmm_migrator", "LOGIN NOSUPERUSER BYPASSRLS"], ["hmm_app", "LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE"]]) {
       const pw = role === "hmm_migrator" ? connections.migrator.password : connections.app.password;
+      const password = pw ? ` PASSWORD ${pg.escapeLiteral(pw)}` : "";
       const exists = await admin.query("SELECT 1 FROM pg_roles WHERE rolname = $1", [role]);
       const verb = exists.rowCount ? "ALTER" : "CREATE";
-      await admin.query(`${verb} ROLE ${role} WITH ${opts} PASSWORD ${pg.escapeLiteral(pw)}`);
+      await admin.query(`${verb} ROLE ${role} WITH ${opts}${password}`);
     }
     await admin.query(`GRANT ALL ON SCHEMA public TO hmm_migrator`);
     await admin.query(`ALTER SCHEMA public OWNER TO hmm_migrator`);

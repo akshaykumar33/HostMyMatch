@@ -64,7 +64,7 @@ jobs:
         env:
           POSTGRES_DB: hostmymatch
           POSTGRES_USER: hmm_admin
-          POSTGRES_PASSWORD: dev-only-change-me
+          POSTGRES_HOST_AUTH_METHOD: trust # throwaway runner, no network exposure
         ports:
           - 55432:5432
         options: >-

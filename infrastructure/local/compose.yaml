@@ -2,7 +2,8 @@
 # Profiles keep the machine light: `docker compose --profile lite up -d` starts only PostgreSQL.
 #   lite      PostgreSQL
 #   standard  + Keycloak (sign-in), from R2b
-# Credentials are development-only and come from .env (copy infrastructure/local/env.example). Never reuse them anywhere hosted.
+# No passwords: PostgreSQL trusts connections, which is safe only because the port is bound to
+# 127.0.0.1 (this machine). Never use trust authentication anywhere reachable from a network.
 
 name: hostmymatch
 
@@ -13,7 +14,7 @@ services:
     environment:
       POSTGRES_DB: hostmymatch
       POSTGRES_USER: ${POSTGRES_SUPERUSER:-hmm_admin}
-      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:-dev-only-change-me}
+      POSTGRES_HOST_AUTH_METHOD: trust
     ports:
       - "127.0.0.1:${POSTGRES_PORT:-55432}:5432"
     volumes:
