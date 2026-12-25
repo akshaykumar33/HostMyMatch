@@ -282,12 +282,15 @@
       ],
       "productUseCase": "Leagues and group stages",
       "track": "product",
-      "status": "identified",
-      "evidence": [],
+      "status": "tested",
+      "evidence": [
+        "packages/competition-engine/src/round-robin.ts",
+        "packages/competition-engine/src/round-robin.test.ts"
+      ],
       "aws": "n/a",
       "cost": "none",
       "learningObjectives": [],
-      "gaps": ""
+      "gaps": "Head-to-head is not re-applied within a still-tied subset (P2-005)"
     },
     {
       "id": "ALGO-SWISS",
