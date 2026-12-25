@@ -28,6 +28,8 @@ const allowed = [
   'git push -u origin chore/repo-engineering-foundation',
   'git push --force-with-lease origin feat/x',
   'ls docs/environment',
+  'git push -u origin feat/x; gh pr create --base main --head feat/x',
+  'git push -u origin feat/x && echo main',
 ];
 
 const blocked = [
@@ -43,6 +45,8 @@ const blocked = [
   'cat ~/.ssh/id_ed25519',
   'aws configure get aws_secret_access_key',
   'git push origin main',
+  'git push -u origin main; echo done',
+  'git push origin master',
   'git push -f origin feat/x',
   'git push --force origin feat/x',
 ];

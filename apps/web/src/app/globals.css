@@ -1,39 +1,45 @@
 @import "tailwindcss";
 
 /*
-  HostMyMatch tokens. Light-first and editorial: neutrals do the work, team identity colours
-  carry meaning, and one brand accent marks the single most important action or state.
-  Scale: type 12/14/16/20/25/31/39/49/61 (1.25), space on a 4px grid.
+  HostMyMatch on-air package.
+  Sport is a broadcast medium, so the identity borrows from TV match graphics: cobalt slabs with
+  an angled cut, giant condensed numerals, team colours as bold fields, and one signal yellow that
+  only ever means "winner" or "live". Paper carries the reading surfaces.
 */
 :root {
-  --paper: #f4f4f1;
+  --paper: #f7f7f5;
   --surface: #ffffff;
-  --surface-2: #f9f9f7;
-  --ink: #141414;
-  --ink-2: #4b4f55;      /* 8.3:1 on white */
-  --ink-3: #6b7077;      /* 5.0:1 on white: smallest allowed grey for text */
-  --line: #e3e3de;
-  --line-strong: #cfcfc8;
-  --brand: #d7392a;      /* 4.6:1 on white */
+  --surface-2: #eef0f6;
+  --ink: #14162b;
+  --ink-2: #3d4160;      /* 9.9:1 on white */
+  --ink-3: #5f6480;      /* 5.9:1 on white */
+  --line: #dfe2ec;
+  --line-strong: #b9bed2;
+  --cobalt: #2340e0;     /* white text on cobalt 6.6:1 */
+  --cobalt-deep: #1a2fa8;
+  --signal: #ffd21f;     /* ink on signal 13:1 */
+  --brand: #2340e0;
   --brand-ink: #ffffff;
-  --win: #14632f;
-  --live: #d7392a;
+  --win: #14162b;
+  --live: #e5322d;
+  --cut: 14px;           /* the angled corner of every slab */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #101112;
-    --surface: #17181a;
-    --surface-2: #1d1e21;
-    --ink: #ececea;
-    --ink-2: #b3b6bb;
-    --ink-3: #8e9197;
-    --line: #2a2c30;
-    --line-strong: #3a3d42;
-    --brand: #ff6a55;
-    --brand-ink: #1a0b08;
-    --win: #6fd394;
-    --live: #ff6a55;
+    --paper: #0f1124;
+    --surface: #171a33;
+    --surface-2: #1f2342;
+    --ink: #eef0fa;
+    --ink-2: #c3c7dc;
+    --ink-3: #9a9fbb;
+    --line: #2a2e50;
+    --line-strong: #3d4270;
+    --cobalt: #3352ff;
+    --cobalt-deep: #2238c4;
+    --brand: #8da0ff;
+    --brand-ink: #0f1124;
+    --win: #eef0fa;
   }
 }
 
@@ -46,36 +52,65 @@
   --color-ink-3: var(--ink-3);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-deep: var(--cobalt-deep);
+  --color-signal: var(--signal);
   --color-brand: var(--brand);
   --color-brand-ink: var(--brand-ink);
   --color-win: var(--win);
   --color-live: var(--live);
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-archivo);
+  --font-sans: var(--font-ui);
+  --font-display: var(--font-display);
 }
 
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-inter), system-ui, sans-serif;
-  font-feature-settings: "cv11", "ss01";
+  font-family: var(--font-ui), system-ui, sans-serif;
 }
 
-.tabular { font-variant-numeric: tabular-nums; }
-
-/* Condensed display cut of Archivo (variable width axis). */
-.display {
-  font-family: var(--font-archivo), system-ui, sans-serif;
-  font-stretch: 75%;
-  letter-spacing: -0.01em;
+/* Custom classes live in the components layer so Tailwind utilities can override them. */
+@layer components {
+  .tabular { font-variant-numeric: tabular-nums; }
+  
+  .display {
+    font-family: var(--font-display), system-ui, sans-serif;
+    letter-spacing: 0.005em;
+    line-height: 0.92;
+  }
+  
+  /* The broadcast cut: a slab with its top-left and bottom-right corners sliced off. */
+  .slab { clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); }
+  .chip { clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%); }
 }
 
 :focus-visible {
-  outline: 2px solid var(--brand);
+  outline: 3px solid var(--signal);
   outline-offset: 2px;
-  border-radius: 4px;
 }
 
+/* ---------- the one orchestrated moment ---------- */
+@keyframes wipe-in {
+  from { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+  to   { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+@keyframes rise {
+  from { transform: translateY(0.35em); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+@keyframes draw-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes draw-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes ribbon { from { transform: translateX(-12%) skewX(-18deg); } to { transform: translateX(0) skewX(-18deg); } }
+@keyframes pulse { 50% { opacity: 0.35; } }
+
+.anim-wipe { animation: wipe-in 700ms cubic-bezier(0.7, 0, 0.2, 1) both; }
+.anim-rise { animation: rise 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.anim-ribbon { animation: ribbon 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.draw-x { transform-origin: left center; animation: draw-x 260ms ease-out both; }
+.draw-y { transform-origin: top center; animation: draw-y 260ms ease-out both; }
+.live-dot { animation: pulse 1.6s ease-in-out infinite; }
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  .anim-wipe, .anim-rise, .anim-ribbon, .draw-x, .draw-y, .live-dot { animation: none !important; }
+  .anim-ribbon { transform: skewX(-18deg); }
 }

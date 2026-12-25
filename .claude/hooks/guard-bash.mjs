@@ -36,8 +36,9 @@ const rules = [
     unless: /\.env\.example\b/,
   },
   { pattern: /\baws\s+configure\s+(get|export-credentials)/i, reason: 'Prints stored AWS credentials.' },
-  { pattern: /\bgit\s+push\b[^\n]*\s(--force(?!-with-lease)|-f\b)/i, reason: 'Plain force-push is not allowed; use --force-with-lease after asking.' },
-  { pattern: /\bgit\s+push\b[^\n]*\b(origin\s+)?main\b/i, reason: 'Never push directly to main; push a feature branch and open a PR.' },
+  // Push rules look only at the push itself: up to the next ;, & or | that starts another command.
+  { pattern: /\bgit\s+push\b[^;&|\n]*\s(--force(?!-with-lease)|-f\b)/i, reason: 'Plain force-push is not allowed; use --force-with-lease after asking.' },
+  { pattern: /\bgit\s+push\b[^;&|\n]*\s(origin\s+)?(main|master)\b/i, reason: 'Never push directly to main; push a feature branch and open a PR.' },
 ];
 
 for (const rule of rules) {
