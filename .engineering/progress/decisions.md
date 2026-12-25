@@ -4,7 +4,7 @@ Each decision blocks something specific. Recommendations are the agents' view; t
 
 | # | Decision | Options | Recommendation | Blocks |
 |---|---|---|---|---|
-| D1 | Accept the foundation ADRs 0001–0007 | Accept · revise · reject each | Accept as proposed; they are the simplest path that meets the PRD and keep seams for change | All of Phase 2–3 |
+| D1 | Accept the foundation ADRs 0001–0007 | Accept · revise · reject each | **Decided 2026-12-25: all 7 accepted** by the owner | — |
 | D2 | Launch market | India first · global English first | **India first** (INR, UPI, Hindi later), English UI at MVP: biggest gap in the matrix and the owner's home market | Payments, i18n priorities, hosting region |
 | D3 | First segment for the beta | College fests · community esports · corporate sports days · club leagues | **College fests**: they need multi-competition events (differentiator #2) and have willing volunteer organizers | MVP polish order, outreach |
 | D4 | Validate before building | 5–10 organizer interviews first · build first | **Interview first, in parallel with Phase 2** (task P1-009). The PRD's problem evidence is currently an assumption | Confidence in MVP scope |

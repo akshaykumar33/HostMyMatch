@@ -73,7 +73,7 @@ Ordinary implementation choices already governed here do not need confirmation.
 ## 5. Architecture rules
 
 - Start with the **simplest architecture that meets real requirements**. Default: modular
-  monolith with strict module boundaries (ADR pending, see `docs/architecture/alternatives.md`).
+  monolith with strict module boundaries (ADR-0002, accepted 2026-12-25).
 - A module is extracted into a service only when a documented extraction criterion is met
   (independent scaling, isolation of failure, different runtime need, team ownership), with an ADR.
 - Every major decision gets an ADR with: context, problem, constraints, alternatives, decision,

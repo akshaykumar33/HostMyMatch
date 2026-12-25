@@ -1,7 +1,7 @@
 # ADR-0007: Server-Sent Events for live updates, Valkey pub/sub for fan-out
 
-- **Status:** proposed
-- **Date:** 2026-12-18
+- **Status:** accepted
+- **Date:** 2026-12-18 (proposed) · 2026-12-25 (accepted by the owner)
 - **Deciders:** project owner (approver); architect, backend-engineer consulted
 - **Related:** P1-005, PRD §7 (3 s freshness)
 
