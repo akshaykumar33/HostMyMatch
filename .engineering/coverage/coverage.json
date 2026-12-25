@@ -227,14 +227,15 @@
       ],
       "productUseCase": "Organizations isolated from each other",
       "track": "product",
-      "status": "designed",
+      "status": "tested",
       "evidence": [
-        "docs/adr/0004-tenancy-model.md"
+        "data/migrations/0001_tenancy.sql",
+        "data/tests/rls.test.ts"
       ],
       "aws": "RDS",
       "cost": "none locally",
       "learningObjectives": [],
-      "gaps": "ADR proposed, not accepted"
+      "gaps": "API layer arrives in R2b"
     },
     {
       "id": "ALGO-SINGLE-ELIM",
@@ -357,15 +358,14 @@
       "technologies": [],
       "productUseCase": "Every T3+ feature",
       "track": "product",
-      "status": "designed",
+      "status": "implemented",
       "evidence": [
-        ".engineering/templates/threat-model.md",
-        ".claude/skills/hmm-threat-model/SKILL.md"
+        "docs/security/threat-models/tenancy-and-identity.md"
       ],
       "aws": "n/a",
       "cost": "none",
       "learningObjectives": [],
-      "gaps": "No threat model written yet"
+      "gaps": "One model so far; payments and uploads not yet modelled"
     },
     {
       "id": "SEC-AUTHZ-RBAC-SCOPED",
@@ -426,14 +426,15 @@
       ],
       "productUseCase": "Defence in depth below the app",
       "track": "product",
-      "status": "designed",
+      "status": "tested",
       "evidence": [
-        "docs/adr/0004-tenancy-model.md"
+        "data/migrations/0001_tenancy.sql",
+        "data/tests/rls.test.ts"
       ],
       "aws": "RDS",
       "cost": "none",
       "learningObjectives": [],
-      "gaps": "ADR proposed"
+      "gaps": ""
     },
     {
       "id": "SEC-OIDC-PASSKEYS",
@@ -511,16 +512,17 @@
       ],
       "productUseCase": "All core entities",
       "track": "product",
-      "status": "designed",
+      "status": "implemented",
       "evidence": [
-        "docs/adr/0003-postgresql-primary-store.md"
+        "infrastructure/local/compose.yaml",
+        "data/migrations/0001_tenancy.sql"
       ],
       "aws": "RDS / Aurora",
       "cost": "none locally",
       "learningObjectives": [
         "MVCC and isolation levels with real anomalies"
       ],
-      "gaps": "ADR proposed"
+      "gaps": "No query plans recorded yet"
     },
     {
       "id": "DATA-CACHE-VALKEY",
@@ -658,14 +660,14 @@
       ],
       "productUseCase": "One-command local stack",
       "track": "product",
-      "status": "designed",
+      "status": "implemented",
       "evidence": [
-        "docs/environment.md"
+        "infrastructure/local/compose.yaml"
       ],
       "aws": "n/a",
       "cost": "none",
       "learningObjectives": [],
-      "gaps": "Compose files not written (Phase 3)"
+      "gaps": "Only the lite profile exists so far"
     },
     {
       "id": "PLATFORM-CI",
