@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { roundName, type KnockoutMatch, type KnockoutState, type Participant } from "@hostmymatch/competition-engine";
-import { TeamBadge } from "./team-badge";
+import { TeamBadge, readableOn } from "./team-badge";
 
 // Each round shares the same column height and splits it equally between its matches, so a
-// match's centre always sits exactly between the two matches that feed it. The connector lines
-// are drawn from that geometry: a stub out of every match, a vertical joining each pair, and a
-// stub into the next round.
-const ROW = 84; // px per first-round match
+// match's centre always sits exactly between the two matches that feed it. Connectors are drawn
+// from that geometry: a stub out of every match, a vertical joining each pair, a stub into the
+// next round. They draw themselves in round by round, once, on load.
+const ROW = 88; // px per first-round match
+const STEP = 320; // ms between rounds drawing in
 
 type Props = {
   state: KnockoutState;
@@ -15,43 +16,53 @@ type Props = {
   /** Client use: report or edit a result. */
   onSelect?: (match: KnockoutMatch) => void;
   selectedId?: string | null;
+  /** Skip the draw-in, e.g. when the bracket re-renders after every reported result. */
+  still?: boolean;
 };
 
-export function Bracket({ state, hrefFor, onSelect, selectedId }: Props) {
+export function Bracket({ state, hrefFor, onSelect, selectedId, still = false }: Props) {
   const total = state.rounds.length;
   const height = (state.rounds[0]?.length ?? 1) * ROW;
+  const delay = (r: number, extra = 0) => (still ? undefined : { animationDelay: `${r * STEP + extra}ms` });
+  const anim = (cls: string) => (still ? "" : cls);
 
   return (
-    <div className="overflow-x-auto pb-2" role="region" aria-label="Bracket" tabIndex={0}>
+    <div className="overflow-x-auto pb-3" role="region" aria-label="Bracket" tabIndex={0}>
       <div className="flex min-w-max">
         {state.rounds.map((round, r) => (
-          <section key={r} aria-label={roundName(r + 1, total)} className="flex w-56 flex-col">
-            <h3 className="mb-2 px-4 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-3">
-              {roundName(r + 1, total)}
-            </h3>
+          <section key={r} aria-label={roundName(r + 1, total)} className="flex w-[252px] flex-col">
+            <h3 className="display mb-3 px-4 text-xl font-extrabold text-ink-2">{roundName(r + 1, total)}</h3>
             <ol className="flex flex-col" style={{ height }}>
               {pairs(round).map((pair, p) => (
                 <li key={p} className="relative flex flex-1 flex-col">
                   {pair.map((m) => (
                     <div key={m.id} className="relative flex flex-1 items-center px-4">
-                      {r > 0 && <span aria-hidden className="absolute left-0 top-1/2 h-px w-4 bg-line-strong" />}
-                      {r < total - 1 && <span aria-hidden className="absolute right-0 top-1/2 h-px w-4 bg-line-strong" />}
-                      <MatchCell match={m} href={hrefFor?.(m)} onSelect={onSelect} selected={selectedId === m.id} />
+                      {r > 0 && (
+                        <span aria-hidden className={`absolute left-0 top-1/2 h-0.5 w-4 bg-line-strong ${anim("draw-x")}`} style={delay(r, -80)} />
+                      )}
+                      {r < total - 1 && (
+                        <span aria-hidden className={`absolute right-0 top-1/2 h-0.5 w-4 bg-line-strong ${anim("draw-x")}`} style={delay(r, 180)} />
+                      )}
+                      <div className={`w-full ${anim("anim-rise")}`} style={delay(r)}>
+                        <MatchCell match={m} href={hrefFor?.(m)} onSelect={onSelect} selected={selectedId === m.id} />
+                      </div>
                     </div>
                   ))}
                   {r < total - 1 && pair.length === 2 && (
-                    <span aria-hidden className="absolute bottom-1/4 right-0 top-1/4 w-px bg-line-strong" />
+                    <span aria-hidden className={`absolute bottom-1/4 right-0 top-1/4 w-0.5 bg-line-strong ${anim("draw-y")}`} style={delay(r, 260)} />
                   )}
                 </li>
               ))}
             </ol>
           </section>
         ))}
-        <section aria-label="Champion" className="flex w-60 flex-col">
-          <h3 className="mb-2 px-4 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-3">Champion</h3>
+        <section aria-label="Champion" className="flex w-[220px] flex-col">
+          <h3 className="display mb-3 px-4 text-xl font-extrabold text-ink-2">Champion</h3>
           <div className="relative flex items-center px-4" style={{ height }}>
-            <span aria-hidden className="absolute left-0 top-1/2 h-px w-4 bg-line-strong" />
-            <Champion team={state.champion} />
+            <span aria-hidden className={`absolute left-0 top-1/2 h-0.5 w-4 bg-line-strong ${anim("draw-x")}`} style={delay(total, -80)} />
+            <div className={`w-full ${anim("anim-wipe")}`} style={delay(total)}>
+              <Champion team={state.champion} />
+            </div>
           </div>
         </section>
       </div>
@@ -68,17 +79,17 @@ function pairs<T>(items: T[]): T[][] {
 function Champion({ team }: { team: Participant | null }) {
   if (!team) {
     return (
-      <div className="w-full rounded-lg border border-dashed border-line-strong px-4 py-5 text-center text-sm text-ink-3">
+      <div className="slab bg-surface-2 px-5 py-6 text-center text-sm font-medium text-ink-3">
         Decided by the final
       </div>
     );
   }
   return (
-    <div className="w-full rounded-lg bg-ink px-4 py-4 text-paper">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.08em] opacity-70">Winner</p>
-      <div className="mt-2 flex items-center gap-3">
+    <div className="slab bg-signal px-5 py-5 text-[#14162b]">
+      <p className="text-sm font-semibold">Champion</p>
+      <div className="mt-2 flex flex-col items-start gap-2">
         <TeamBadge team={team} size="md" />
-        <span className="display min-w-0 text-xl font-extrabold uppercase leading-tight">{team.name}</span>
+        <span className="display text-4xl font-black">{team.name}</span>
       </div>
     </div>
   );
@@ -98,51 +109,62 @@ function MatchCell({
   const body = (
     <>
       <Row match={match} side="home" />
-      <div className="h-px bg-line" />
       <Row match={match} side="away" />
     </>
   );
-  const base = "block w-full overflow-hidden rounded-md border bg-surface text-left transition-colors";
-  const border = selected ? "border-ink" : match.status === "ready" && onSelect ? "border-brand" : "border-line";
+  const ready = match.status === "ready" && onSelect;
+  const ring = selected
+    ? "outline outline-[3px] outline-signal"
+    : ready
+      ? "outline outline-2 outline-cobalt"
+      : "";
+  const base = `slab block w-full overflow-hidden bg-surface text-left shadow-[0_1px_0_var(--line-strong)] transition-transform hover:-translate-y-0.5 ${ring}`;
 
   if (match.status === "bye") {
     return (
-      <div className={`${base} border-dashed border-line opacity-80`} aria-label={`${match.home?.name ?? match.away?.name} has a bye`}>
+      <div className={`${base} opacity-70`} aria-label={`${match.home?.name ?? match.away?.name} has a bye`}>
         {body}
       </div>
     );
   }
   if (onSelect && (match.status === "ready" || match.status === "complete")) {
     return (
-      <button type="button" onClick={() => onSelect(match)} className={`${base} ${border} hover:border-ink`} aria-label={describe(match)}>
+      <button type="button" onClick={() => onSelect(match)} className={base} aria-label={describe(match)}>
         {body}
       </button>
     );
   }
   if (href) {
     return (
-      <Link href={href} className={`${base} ${border} hover:border-ink`} aria-label={describe(match)}>
+      <Link href={href} className={base} aria-label={describe(match)}>
         {body}
       </Link>
     );
   }
-  return <div className={`${base} ${border}`}>{body}</div>;
+  return <div className={base}>{body}</div>;
 }
 
 function Row({ match, side }: { match: KnockoutMatch; side: "home" | "away" }) {
   const team = match[side];
-  const won = match.winner !== null && team !== null && match.winner.id === team.id && match.status === "complete";
-  const lost = match.status === "complete" && !won;
+  const complete = match.status === "complete";
+  const won = complete && team !== null && match.winner?.id === team.id;
   const score = match.result?.[side];
   const pens = match.result?.penalties?.[side];
+  const color = team?.color ?? "var(--line-strong)";
   return (
-    <div className={`flex h-9 items-center gap-2 px-2.5 ${lost ? "text-ink-3" : "text-ink"}`}>
+    <div className={`flex h-9 items-center gap-2.5 pr-0 ${complete && !won ? "text-ink-3" : "text-ink"}`}>
+      <span aria-hidden className="h-full w-1.5 shrink-0" style={{ background: color }} />
       <TeamBadge team={team} />
-      <span className={`min-w-0 flex-1 truncate text-sm ${won ? "font-semibold" : ""}`}>
+      <span className={`min-w-0 flex-1 truncate text-[15px] ${won ? "font-bold" : ""}`}>
         {team?.name ?? (match.status === "bye" ? "Bye" : "To be decided")}
       </span>
-      {pens !== undefined && <span className="tabular text-[11px] text-ink-3">({pens})</span>}
-      <span className={`tabular w-5 text-right text-sm ${won ? "font-bold" : ""}`}>{score ?? ""}</span>
+      {pens !== undefined && <span className="tabular text-xs text-ink-3">({pens})</span>}
+      <span
+        className={`display tabular grid h-full w-9 place-items-center text-xl font-black ${won ? "" : ""}`}
+        style={won ? { background: color, color: readableOn(team?.color ?? "#5f6480") } : undefined}
+      >
+        {score ?? ""}
+      </span>
     </div>
   );
 }

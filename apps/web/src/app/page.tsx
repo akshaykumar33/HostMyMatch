@@ -1,69 +1,64 @@
 import Link from "next/link";
-import { TeamBadge } from "@/components/team-badge";
-import { worldCup, worldCupState, formatDate, matchMeta } from "@/lib/world-cup-2022";
+import { Scoreboard } from "@/components/scoreboard";
+import { TeamRibbon } from "@/components/team-ribbon";
+import { formatDate, matchMeta, worldCup, worldCupState } from "@/lib/world-cup-2022";
+
+const lines = ["Run the draw.", "Call the scores.", "Crown a champion."];
 
 export default function Home() {
-  const champion = worldCupState.champion;
-  const final = matchMeta("R4M1");
+  const final = worldCupState.rounds.at(-1)?.[0];
+  const finalMeta = matchMeta("R4M1");
+  const field = worldCupState.rounds[0]?.flatMap((m) => [m.home, m.away]).filter((t) => t !== null) ?? [];
+
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
-      <section className="max-w-3xl">
-        <p className="text-sm font-medium text-brand">Tournaments, leagues and fests</p>
-        <h1 className="display mt-3 text-4xl font-extrabold uppercase leading-[0.95] sm:text-6xl">
-          Run the bracket.
-          <br />
-          Not the spreadsheet.
-        </h1>
-        <p className="mt-5 max-w-[60ch] text-lg text-ink-2">
-          Draws, results that both sides confirm, and a live public page, for a college fest, a club league or a
-          weekend esports cup.
-        </p>
-        <div className="mt-7 flex flex-wrap gap-3">
-          <Link href="/new" className="inline-flex h-11 items-center rounded-md bg-ink px-5 text-sm font-semibold text-paper hover:opacity-90">
-            Run your own knockout
-          </Link>
-          <Link href={`/c/${worldCup.slug}`} className="inline-flex h-11 items-center rounded-md border border-line-strong bg-surface px-5 text-sm font-semibold hover:border-ink">
-            See a real bracket
-          </Link>
+    <>
+      <section className="relative overflow-hidden bg-cobalt text-white">
+        <div className="relative z-10 mx-auto max-w-6xl px-4 pb-24 pt-14 sm:px-6 sm:pb-32 sm:pt-20">
+          <h1 className="display text-[clamp(3.5rem,11vw,9rem)] font-black">
+            {lines.map((line, i) => (
+              <span key={line} className="anim-rise block" style={{ animationDelay: `${i * 140}ms` }}>
+                {line}
+              </span>
+            ))}
+          </h1>
+          <p className="anim-rise mt-6 max-w-[46ch] text-lg text-white/85" style={{ animationDelay: "480ms" }}>
+            Brackets, results both sides confirm, and a public page your players actually check. For a college fest,
+            a club league or a Friday night cup.
+          </p>
+          <div className="anim-rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "560ms" }}>
+            <Link href="/new" className="chip inline-flex h-12 items-center bg-signal px-7 text-base font-bold text-[#14162b] hover:brightness-95">
+              Run your own bracket
+            </Link>
+            <Link href={`/c/${worldCup.slug}`} className="inline-flex h-12 items-center border-2 border-white/70 px-6 text-base font-semibold text-white hover:bg-white hover:text-cobalt">
+              Replay the 2022 World Cup
+            </Link>
+          </div>
         </div>
+        <TeamRibbon teams={field} className="absolute inset-x-0 bottom-0 h-10 sm:h-14" />
       </section>
 
-      <section aria-labelledby="competitions" className="mt-14">
-        <div className="flex items-baseline justify-between border-b border-line pb-3">
-          <h2 id="competitions" className="display text-2xl font-extrabold uppercase">Competitions</h2>
-          <span className="text-sm text-ink-3">1 archived</span>
-        </div>
-
-        <Link
-          href={`/c/${worldCup.slug}`}
-          className="group mt-4 grid gap-6 rounded-xl border border-line bg-surface p-5 transition-colors hover:border-ink sm:grid-cols-[1fr_auto] sm:p-6"
-        >
-          <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-3">
-              {worldCup.sport} · {worldCup.stage} · {worldCup.host}
-            </p>
-            <h3 className="display mt-2 text-3xl font-extrabold uppercase leading-none group-hover:underline">
-              {worldCup.name}
-            </h3>
-            <p className="mt-3 text-sm text-ink-2">
-              16 teams · single elimination · 15 matches{final ? ` · final on ${formatDate(final.date)}` : ""}
+      {final && finalMeta && (
+        <section aria-labelledby="final-title" className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 id="final-title" className="display text-4xl font-black sm:text-5xl">The best final ever played, replayed</h2>
+            <p className="text-ink-3">
+              {formatDate(finalMeta.date)}, {finalMeta.venue}
             </p>
           </div>
-          {champion && (
-            <div className="flex items-center gap-3 sm:justify-end">
-              <TeamBadge team={champion} size="md" />
-              <div>
-                <p className="text-xs text-ink-3">Champion</p>
-                <p className="font-semibold">{champion.name}</p>
-              </div>
-            </div>
-          )}
-        </Link>
-        <p className="mt-3 text-xs text-ink-3">
-          Real results, verified {worldCup.verifiedOn} against{" "}
-          <a href={worldCup.source} className="underline underline-offset-2 hover:text-ink">Wikipedia</a>.
-        </p>
-      </section>
-    </div>
+          <Link href={`/c/${worldCup.slug}/m/R4M1`} className="mt-6 block hover:opacity-95" aria-label="Argentina 3, France 3, 4–2 on penalties. Open the final">
+            <Scoreboard match={final} />
+          </Link>
+          <p className="mt-4 max-w-[60ch] text-ink-2">
+            Every score in the{" "}
+            <Link href={`/c/${worldCup.slug}`} className="font-semibold text-cobalt underline underline-offset-4 dark:text-brand">
+              World Cup 2022 bracket
+            </Link>{" "}
+            is real, checked against{" "}
+            <a href={worldCup.source} className="underline underline-offset-4 hover:text-ink">Wikipedia</a>, and pushed
+            through the same engine that runs your bracket.
+          </p>
+        </section>
+      )}
+    </>
   );
 }

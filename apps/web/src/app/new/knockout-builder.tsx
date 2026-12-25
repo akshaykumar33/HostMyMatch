@@ -161,7 +161,7 @@ function Setup({ onCreate }: { onCreate: (s: Saved) => void }) {
             value={teams}
             onChange={(e) => { setTeams(e.target.value); setError(null); }}
             rows={10}
-            className="rounded-md border border-line-strong bg-surface px-3 py-2 font-mono text-sm leading-6 outline-none focus:border-ink"
+            className="rounded-md border border-line-strong bg-surface px-3 py-2 text-base leading-7 outline-none focus:border-ink"
           />
         </div>
         <fieldset className="grid gap-2">
@@ -175,15 +175,15 @@ function Setup({ onCreate }: { onCreate: (s: Saved) => void }) {
             ))}
           </div>
         </fieldset>
-        <p id={`${ids}-err`} aria-live="polite" className="min-h-5 text-sm font-medium text-brand">{error}</p>
+        <p id={`${ids}-err`} aria-live="polite" className="min-h-5 text-sm font-semibold text-live">{error}</p>
         <div>
-          <button type="submit" className="h-11 rounded-md bg-ink px-5 text-sm font-semibold text-paper hover:opacity-90">
+          <button type="submit" className="h-11 chip bg-cobalt px-7 text-sm font-bold text-white hover:bg-cobalt-deep">
             Generate bracket
           </button>
         </div>
       </div>
 
-      <aside className="h-fit rounded-xl border border-line bg-surface p-5">
+      <aside className="slab h-fit bg-surface p-5">
         <h2 className="text-sm font-semibold">Preview</h2>
         <dl className="mt-4 grid grid-cols-2 gap-y-3 text-sm">
           <dt className="text-ink-3">Teams</dt><dd className="tabular text-right font-semibold">{participants.length}</dd>
@@ -219,7 +219,7 @@ function Run({ saved, onChange, onReset }: { saved: Saved; onChange: (s: Saved) 
     <div className="grid grid-cols-1 gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="display text-4xl font-extrabold uppercase leading-none">{saved.name}</h2>
+          <h2 className="display text-5xl font-black">{saved.name}</h2>
           <p className="tabular mt-2 text-sm text-ink-2">
             {played} of {toPlay} matches played{state.champion ? ` · ${state.champion.name} win` : ""}
           </p>
@@ -229,7 +229,7 @@ function Run({ saved, onChange, onReset }: { saved: Saved; onChange: (s: Saved) 
         </button>
       </div>
       <p className="text-sm text-ink-3">Select a match outlined in red to report its result. Saved in this browser only.</p>
-      <div className="rounded-xl border border-line bg-surface p-3 sm:p-5">
+      <div className="bg-surface p-3 sm:p-5">
         <Bracket state={state} onSelect={(m) => setSelectedId(m.id)} selectedId={selectedId} />
       </div>
       {selected && (
@@ -282,10 +282,10 @@ function ReportPanel({
   const input = "tabular h-12 w-16 rounded-md border border-line-strong bg-surface text-center text-xl font-semibold outline-none focus:border-ink";
 
   return (
-    <section aria-labelledby={`${ids}-h`} className="rounded-xl border border-ink bg-surface p-5">
+    <section aria-labelledby={`${ids}-h`} className="slab border-t-4 border-cobalt bg-surface p-5">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-3">{title}</p>
+          <p className="display text-2xl font-black text-cobalt dark:text-brand">{title}</p>
           <h3 id={`${ids}-h`} className="mt-1 text-lg font-semibold">{match.home?.name} v {match.away?.name}</h3>
         </div>
         <button type="button" onClick={onClose} className="h-9 rounded-md px-3 text-sm text-ink-2 hover:bg-surface-2">Close</button>
@@ -305,9 +305,9 @@ function ReportPanel({
           </fieldset>
         )}
         {clears && <p className="text-sm text-ink-2">Changing this result clears later results that depended on it.</p>}
-        <p aria-live="polite" className="min-h-5 text-sm font-medium text-brand">{error}</p>
+        <p aria-live="polite" className="min-h-5 text-sm font-semibold text-live">{error}</p>
         <div className="flex flex-wrap gap-2">
-          <button type="submit" className="h-11 rounded-md bg-ink px-5 text-sm font-semibold text-paper hover:opacity-90">Save result</button>
+          <button type="submit" className="h-11 chip bg-cobalt px-7 text-sm font-bold text-white hover:bg-cobalt-deep">Save result</button>
           {match.status === "complete" && (
             <button type="button" onClick={() => onSave(null)} className="h-11 rounded-md border border-line-strong px-4 text-sm font-medium hover:border-ink">
               Clear result
