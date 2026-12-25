@@ -1,7 +1,7 @@
 # ADR-0006: Keycloak via standard OIDC locally, IdP-agnostic application
 
-- **Status:** proposed
-- **Date:** 2026-12-18
+- **Status:** accepted
+- **Date:** 2026-12-18 (proposed) · 2026-12-25 (accepted by the owner)
 - **Deciders:** project owner (approver); security-engineer consulted
 - **Related:** P1-005, starter §12
 

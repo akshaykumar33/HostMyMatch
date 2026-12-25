@@ -1,7 +1,7 @@
 # ADR-0001: TypeScript monorepo with Next.js web and NestJS API
 
-- **Status:** proposed
-- **Date:** 2026-12-18
+- **Status:** accepted
+- **Date:** 2026-12-18 (proposed) · 2026-12-25 (accepted by the owner)
 - **Deciders:** project owner (approver); architect, frontend-engineer, backend-engineer consulted
 - **Related:** P1-005, ADR-0002
 

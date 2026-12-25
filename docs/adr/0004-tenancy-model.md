@@ -1,7 +1,7 @@
 # ADR-0004: Pooled multi-tenancy with tenant_id and PostgreSQL row-level security
 
-- **Status:** proposed
-- **Date:** 2026-12-18
+- **Status:** accepted
+- **Date:** 2026-12-18 (proposed) · 2026-12-25 (accepted by the owner)
 - **Deciders:** project owner (approver); architect, security-engineer, data-engineer consulted
 - **Related:** P1-005, ADR-0003, ADR-0005
 

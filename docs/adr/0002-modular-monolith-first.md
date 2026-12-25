@@ -1,7 +1,7 @@
 # ADR-0002: Modular monolith first, with explicit extraction criteria
 
-- **Status:** proposed
-- **Date:** 2026-12-18
+- **Status:** accepted
+- **Date:** 2026-12-18 (proposed) · 2026-12-25 (accepted by the owner)
 - **Deciders:** project owner (approver); architect consulted
 - **Related:** P1-005, ADR-0001
 

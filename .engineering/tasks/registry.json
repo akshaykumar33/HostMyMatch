@@ -534,7 +534,7 @@
       "milestone": "M2.1",
       "priority": "P0",
       "risk": "T4",
-      "status": "todo",
+      "status": "done",
       "owner": "owner",
       "dependsOn": [
         "P1-005"
@@ -542,13 +542,16 @@
       "acceptance": [
         "Each foundation ADR is accepted or revised by the owner"
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/adr/README.md",
+        "cmd: owner answered \"Accept all 7\" on 2026-12-25"
+      ],
       "risks": [],
       "files": [
         "docs/adr/"
       ],
       "adrs": [],
-      "notes": ""
+      "notes": "Accepted via in-session question; closes issue #3."
     },
     {
       "id": "P2-002",
