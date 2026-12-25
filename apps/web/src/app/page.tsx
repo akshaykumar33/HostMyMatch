@@ -26,8 +26,8 @@ export default function Home() {
             a club league or a Friday night cup.
           </p>
           <div className="anim-rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "560ms" }}>
-            <Link href="/new" className="chip inline-flex h-12 items-center bg-signal px-7 text-base font-bold text-[#14162b] hover:brightness-95">
-              Run your own bracket
+            <Link href="/tournaments/new" className="chip inline-flex h-12 items-center bg-signal px-7 text-base font-bold text-[#14162b] hover:brightness-95">
+              Create a tournament
             </Link>
             <Link href={`/c/${worldCup.slug}`} className="inline-flex h-12 items-center border-2 border-white/70 px-6 text-base font-semibold text-white hover:bg-white hover:text-cobalt">
               Replay the 2022 World Cup

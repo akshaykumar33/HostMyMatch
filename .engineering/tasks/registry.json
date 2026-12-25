@@ -760,6 +760,42 @@
         "0001"
       ],
       "notes": "Owner chose: all formats, accounts and orgs, registration, live match day; start.gg/FACEIT look."
+    },
+    {
+      "id": "P3-002",
+      "title": "R1 app: create and run every format in an esports-grade dark UI",
+      "phase": 3,
+      "milestone": "M3.1",
+      "priority": "P0",
+      "risk": "T2",
+      "status": "done",
+      "owner": "frontend-engineer",
+      "dependsOn": [
+        "P3-001"
+      ],
+      "acceptance": [
+        "Create wizard for all 5 formats with format-specific settings and validation",
+        "Tournament page with Overview, Bracket or Standings, Matches, Participants",
+        "Every format playable to a champion in e2e on desktop and phone"
+      ],
+      "evidence": [
+        "apps/web/src/app/tournaments/[id]/tournament-view.tsx",
+        "apps/web/src/app/tournaments/new/create-tournament.tsx",
+        "apps/web/e2e/app.spec.ts",
+        "cmd: pnpm web:e2e → 20 passed (desktop + Pixel 7)"
+      ],
+      "risks": [
+        "Tournaments are browser-only until R2 adds accounts and the database",
+        "Editing a result that later matches depend on is refused rather than cascading"
+      ],
+      "files": [
+        "apps/web/src/app/tournaments/",
+        "apps/web/src/lib/tournaments.ts"
+      ],
+      "adrs": [
+        "0001"
+      ],
+      "notes": "start.gg status colours and FACEIT-style dense dark surfaces, in HostMyMatch colours."
     }
   ]
 }
