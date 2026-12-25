@@ -266,8 +266,11 @@
       ],
       "productUseCase": "Esports brackets",
       "track": "product",
-      "status": "identified",
-      "evidence": [],
+      "status": "tested",
+      "evidence": [
+        "packages/competition-engine/src/double-elimination.ts",
+        "packages/competition-engine/src/double-elimination.test.ts"
+      ],
       "aws": "n/a",
       "cost": "none",
       "learningObjectives": [],
@@ -301,14 +304,17 @@
       ],
       "productUseCase": "Chess and card-game events, large esports opens",
       "track": "product",
-      "status": "identified",
-      "evidence": [],
+      "status": "tested",
+      "evidence": [
+        "packages/competition-engine/src/swiss.ts",
+        "packages/competition-engine/src/swiss.test.ts"
+      ],
       "aws": "n/a",
       "cost": "none",
       "learningObjectives": [
         "Pairing as maximum-weight matching"
       ],
-      "gaps": ""
+      "gaps": "Greedy-with-backtracking pairing, not a maximum-weight matching; Buchholz only"
     },
     {
       "id": "ALGO-RATING",

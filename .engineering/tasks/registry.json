@@ -42,6 +42,12 @@
       "phase": 2,
       "title": "Working prototype on real data",
       "exitGate": "Engine replays a real tournament; web app runs locally with e2e tests on desktop and phone"
+    },
+    {
+      "id": "M3.1",
+      "phase": 3,
+      "title": "R1: every format plus the esports-grade UI",
+      "exitGate": "All formats creatable and playable in the app with e2e tests on desktop and phone"
     }
   ],
   "tasks": [
@@ -722,6 +728,74 @@
       ],
       "adrs": [],
       "notes": "Known gap recorded in round-robin.test.ts."
+    },
+    {
+      "id": "P3-001",
+      "title": "Engine: double elimination, Swiss, groups into knockout, best-of series",
+      "phase": 3,
+      "milestone": "M3.1",
+      "priority": "P0",
+      "risk": "T2",
+      "status": "done",
+      "owner": "backend-engineer",
+      "dependsOn": [
+        "P2-004"
+      ],
+      "acceptance": [
+        "Double elimination: non-champions lose exactly twice, champion at most once, 2n-2 or 2n-1 matches",
+        "Swiss: no rematches, one bye max, points add up",
+        "Groups to knockout crossover matches the real 2022 round of 16",
+        "Best-of score validation"
+      ],
+      "evidence": [
+        "packages/competition-engine/src/double-elimination.test.ts",
+        "packages/competition-engine/src/swiss.test.ts",
+        "cmd: pnpm test:engine → 46 passed"
+      ],
+      "risks": [],
+      "files": [
+        "packages/competition-engine/src/"
+      ],
+      "adrs": [
+        "0001"
+      ],
+      "notes": "Owner chose: all formats, accounts and orgs, registration, live match day; start.gg/FACEIT look."
+    },
+    {
+      "id": "P3-002",
+      "title": "R1 app: create and run every format in an esports-grade dark UI",
+      "phase": 3,
+      "milestone": "M3.1",
+      "priority": "P0",
+      "risk": "T2",
+      "status": "done",
+      "owner": "frontend-engineer",
+      "dependsOn": [
+        "P3-001"
+      ],
+      "acceptance": [
+        "Create wizard for all 5 formats with format-specific settings and validation",
+        "Tournament page with Overview, Bracket or Standings, Matches, Participants",
+        "Every format playable to a champion in e2e on desktop and phone"
+      ],
+      "evidence": [
+        "apps/web/src/app/tournaments/[id]/tournament-view.tsx",
+        "apps/web/src/app/tournaments/new/create-tournament.tsx",
+        "apps/web/e2e/app.spec.ts",
+        "cmd: pnpm web:e2e → 20 passed (desktop + Pixel 7)"
+      ],
+      "risks": [
+        "Tournaments are browser-only until R2 adds accounts and the database",
+        "Editing a result that later matches depend on is refused rather than cascading"
+      ],
+      "files": [
+        "apps/web/src/app/tournaments/",
+        "apps/web/src/lib/tournaments.ts"
+      ],
+      "adrs": [
+        "0001"
+      ],
+      "notes": "start.gg status colours and FACEIT-style dense dark surfaces, in HostMyMatch colours."
     }
   ]
 }

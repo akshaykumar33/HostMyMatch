@@ -7,40 +7,29 @@
   only ever means "winner" or "live". Paper carries the reading surfaces.
 */
 :root {
-  --paper: #f7f7f5;
-  --surface: #ffffff;
-  --surface-2: #eef0f6;
-  --ink: #14162b;
-  --ink-2: #3d4160;      /* 9.9:1 on white */
-  --ink-3: #5f6480;      /* 5.9:1 on white */
-  --line: #dfe2ec;
-  --line-strong: #b9bed2;
-  --cobalt: #2340e0;     /* white text on cobalt 6.6:1 */
-  --cobalt-deep: #1a2fa8;
-  --signal: #ffd21f;     /* ink on signal 13:1 */
-  --brand: #2340e0;
-  --brand-ink: #ffffff;
-  --win: #14162b;
-  --live: #e5322d;
-  --cut: 14px;           /* the angled corner of every slab */
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #0f1124;
-    --surface: #171a33;
-    --surface-2: #1f2342;
-    --ink: #eef0fa;
-    --ink-2: #c3c7dc;
-    --ink-3: #9a9fbb;
-    --line: #2a2e50;
-    --line-strong: #3d4270;
-    --cobalt: #3352ff;
-    --cobalt-deep: #2238c4;
-    --brand: #8da0ff;
-    --brand-ink: #0f1124;
-    --win: #eef0fa;
-  }
+  /* Dark-first esports surfaces: four lifts of charcoal, hairline borders, one signal accent.
+     Status colours follow start.gg semantics: blue upcoming, green live, grey finished,
+     yellow called, red needs attention. */
+  color-scheme: dark;
+  --paper: #0f1114;
+  --surface: #171a1f;
+  --surface-2: #1e2229;
+  --surface-3: #262b33;
+  --ink: #eceef2;
+  --ink-2: #b4bac6;
+  --ink-3: #8a92a2;
+  --line: #262b33;
+  --line-strong: #353b46;
+  --cobalt: #3d5cff;
+  --cobalt-deep: #2d47d6;
+  --signal: #ffd21f;
+  --brand: #ffd21f;
+  --brand-ink: #14162b;
+  --win: #eceef2;
+  --live: #2fbf71;
+  --upcoming: #4f7dff;
+  --attention: #ff5c5c;
+  --cut: 12px;
 }
 
 @theme inline {
@@ -59,6 +48,9 @@
   --color-brand-ink: var(--brand-ink);
   --color-win: var(--win);
   --color-live: var(--live);
+  --color-upcoming: var(--upcoming);
+  --color-attention: var(--attention);
+  --color-surface-3: var(--surface-3);
   --font-sans: var(--font-ui);
   --font-display: var(--font-display);
 }
