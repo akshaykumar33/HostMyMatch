@@ -1,8 +1,8 @@
 # HostMyMatch status
 
 - **Current phase:** 2 — Architecture and design (foundation ADRs accepted 2026-12-25; working prototype live)
-- **Current milestone:** M2.1 done → next: round robin in the engine, then Phase 3 foundation (database, login, organizations)
-- **Last updated:** 2026-12-18 · **Branch:** `chore/repo-engineering-foundation` → PR into `main` on github.com/akshaykumar33/HostMyMatch (public)
+- **Current milestone:** M2.1 and M2.2 done (ADRs accepted; knockout + round robin on real data) → next: Phase 3 foundation (PostgreSQL, tenancy, login)
+- **Last updated:** 2026-12-25 · **Branch:** `main`, all work merged (PRs #1, #6–#9) on github.com/akshaykumar33/HostMyMatch (public)
 - **Blockers:** remaining owner decisions D2–D6, D8, D9 in [decisions.md](decisions.md); P0-010 (AWS keys) is owner-only
 - **Cloud spend:** estimated $0 · actual $0 (no resources created)
 
