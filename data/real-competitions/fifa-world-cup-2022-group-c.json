@@ -1,0 +1,21 @@
+{
+  "$comment": "Real public results, used as demo data. Verified 2026-12-25 against the wikitext of the source below (team1, team2 and score fields of each match).",
+  "source": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_Group_C",
+  "verifiedOn": "2026-12-25",
+  "competition": { "name": "FIFA World Cup 2022", "stage": "Group C", "sport": "Football" },
+  "tieBreakers": ["points", "scoreDifference", "scoreFor", "headToHeadPoints", "headToHeadScoreDifference"],
+  "participants": [
+    { "id": "ARG", "name": "Argentina", "code": "ARG", "color": "#6CACE4" },
+    { "id": "KSA", "name": "Saudi Arabia", "code": "KSA", "color": "#006C35" },
+    { "id": "MEX", "name": "Mexico", "code": "MEX", "color": "#006847" },
+    { "id": "POL", "name": "Poland", "code": "POL", "color": "#DC143C" }
+  ],
+  "results": [
+    { "home": "ARG", "away": "KSA", "homeScore": 1, "awayScore": 2, "date": "2022-11-22", "venue": "Lusail Stadium, Lusail" },
+    { "home": "MEX", "away": "POL", "homeScore": 0, "awayScore": 0, "date": "2022-11-22", "venue": "Stadium 974, Doha" },
+    { "home": "POL", "away": "KSA", "homeScore": 2, "awayScore": 0, "date": "2022-11-26", "venue": "Education City Stadium, Al Rayyan" },
+    { "home": "ARG", "away": "MEX", "homeScore": 2, "awayScore": 0, "date": "2022-11-26", "venue": "Lusail Stadium, Lusail" },
+    { "home": "POL", "away": "ARG", "homeScore": 0, "awayScore": 2, "date": "2022-11-30", "venue": "Stadium 974, Doha" },
+    { "home": "KSA", "away": "MEX", "homeScore": 1, "awayScore": 2, "date": "2022-11-30", "venue": "Lusail Stadium, Lusail" }
+  ]
+}
