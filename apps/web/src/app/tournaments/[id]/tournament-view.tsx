@@ -8,7 +8,7 @@ import { Bracket } from "@/components/bracket";
 import { StatusChip, statusOf } from "@/components/status-chip";
 import { TeamBadge } from "@/components/team-badge";
 import { TeamRibbon } from "@/components/team-ribbon";
-import { FORMATS, champion, checkSeries, deleteTournament, derive, progress, updateTournament, type Tournament } from "@/lib/tournaments";
+import { FORMATS, champion, checkSeries, deleteTournament, derive, progress, updateTournament, type Tournament, sportOf } from "@/lib/tournaments";
 import { useTournaments } from "@/lib/use-tournaments";
 
 type Target =
@@ -381,7 +381,12 @@ function ReportDialog({ t, target, onClose }: { t: Tournament; target: Target; o
 
   useEffect(() => { ref.current?.showModal(); }, []);
 
-  const needsPens = target.kind === "ko" && t.settings.bestOf === 1 && home !== "" && home === away;
+  const sport = sportOf(t);
+  const series = sport.entry.kind === "series" && t.settings.bestOf > 1;
+  const outcome = t.sport !== undefined && sport.entry.kind === "outcome";
+  const unit = sport.entry.kind === "outcome" ? "Result" : sport.entry.unit;
+  const deciderLabel = !t.sport ? "penalty shoot-out" : sport.decider.kind === "shootout" ? sport.decider.label.toLowerCase() : null;
+  const needsPens = target.kind === "ko" && !series && deciderLabel !== null && home !== "" && home === away;
 
   function save(change: (x: Tournament) => Tournament) {
     try { updateTournament(t, change); onClose(); }
@@ -400,11 +405,12 @@ function ReportDialog({ t, target, onClose }: { t: Tournament; target: Target; o
     if (target.kind === "ko") {
       if (needsPens) {
         r.penalties = { home: n(penHome), away: n(penAway) };
-        if ([r.penalties.home, r.penalties.away].some((v) => !Number.isInteger(v) || v < 0)) return setError("A level knockout match needs a shoot-out score.");
+        if ([r.penalties.home, r.penalties.away].some((v) => !Number.isInteger(v) || v < 0)) return setError(`A level knockout match needs a ${deciderLabel} result with a winner.`);
       }
       try { checkSeries(t, r); winningSide(r); } catch (err) { return setError(sentence((err as Error).message)); }
       save((x) => ({ ...x, results: { ...x.results, [target.id]: r } }));
     } else {
+      try { checkSeries(t, r, false); } catch (err) { return setError(sentence((err as Error).message)); }
       const { home: h, away: a } = target;
       save((x) => ({ ...x, leagueResults: [...x.leagueResults.filter((lr) => !((lr.home === h.id && lr.away === a.id) || (lr.home === a.id && lr.away === h.id))), { home: h.id, away: a.id, homeScore: r.home, awayScore: r.away }] }));
     }
@@ -433,20 +439,34 @@ function ReportDialog({ t, target, onClose }: { t: Tournament; target: Target; o
         {target.kind === "swiss" ? (
           <div className="mt-5 grid gap-2">
             <button onClick={() => swiss(1)} className="h-12 rounded-md bg-surface-2 font-semibold hover:bg-surface-3">{target.home.name} won</button>
-            <button onClick={() => swiss(0.5)} className="h-12 rounded-md bg-surface-2 font-semibold hover:bg-surface-3">Draw</button>
+            {sport.allowsDraw && <button onClick={() => swiss(0.5)} className="h-12 rounded-md bg-surface-2 font-semibold hover:bg-surface-3">Draw</button>}
             <button onClick={() => swiss(0)} className="h-12 rounded-md bg-surface-2 font-semibold hover:bg-surface-3">{target.away.name} won</button>
           </div>
         ) : (
           <form onSubmit={submit} noValidate className="mt-5 grid gap-4">
-            {t.settings.bestOf > 1 && target.kind === "ko" && <p className="text-sm text-ink-2">Best of {t.settings.bestOf}: enter games won.</p>}
+            {series && target.kind === "ko" && <p className="text-sm text-ink-2">Best of {t.settings.bestOf}: enter {unit.toLowerCase()} won.</p>}
+            {!series && t.settings.bestOf > 1 && target.kind === "ko" && <p className="text-sm text-ink-2">Best of {t.settings.bestOf}: enter games won.</p>}
+            {outcome ? (
+              <div role="group" aria-label="Result" className="grid grid-cols-3 gap-2">
+                {([[1, 0, `${target.home.name} won`], [1, 1, "Draw"], [0, 1, `${target.away.name} won`]] as const).map(([h, a, text]) => {
+                  const on = home === String(h) && away === String(a);
+                  return (
+                    <button key={text} type="button" aria-pressed={on} onClick={() => { setHome(String(h)); setAway(String(a)); setError(null); }}
+                      className={`min-h-12 rounded-md px-2 text-sm font-semibold ${on ? "bg-volt text-night" : "bg-surface-2 hover:bg-surface-3"}`}>{text}</button>
+                  );
+                })}
+              </div>
+            ) : (<>
+            {t.sport && !series && <p className="text-center text-sm font-semibold text-ink-2">{unit}</p>}
             <div className="flex items-end justify-center gap-4">
               <label className="grid gap-1 text-center text-sm">{target.home.name}<input autoFocus inputMode="numeric" value={home} onChange={(e) => { setHome(e.target.value); setError(null); }} className={input} /></label>
               <span aria-hidden className="pb-4 text-ink-3">-</span>
               <label className="grid gap-1 text-center text-sm">{target.away.name}<input inputMode="numeric" value={away} onChange={(e) => { setAway(e.target.value); setError(null); }} className={input} /></label>
             </div>
+            </>)}
             {needsPens && (
               <fieldset className="flex flex-wrap items-end justify-center gap-4">
-                <legend className="mb-2 w-full text-center text-sm font-semibold">Level: penalty shoot-out</legend>
+                <legend className="mb-2 w-full text-center text-sm font-semibold">Level: {deciderLabel}</legend>
                 <label className="grid gap-1 text-center text-sm">{target.home.name}<input inputMode="numeric" value={penHome} onChange={(e) => setPenHome(e.target.value)} className={input} /></label>
                 <label className="grid gap-1 text-center text-sm">{target.away.name}<input inputMode="numeric" value={penAway} onChange={(e) => setPenAway(e.target.value)} className={input} /></label>
               </fieldset>

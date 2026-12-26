@@ -958,6 +958,40 @@
       ],
       "adrs": [],
       "notes": "Owner asked for an EA SPORTS-grade brand; research first, then system, then screens."
+    },
+    {
+      "id": "P2-006",
+      "title": "Sport profiles: sport-specific scoring, draws, deciders, points and tie-breaks as data (ADR-0008)",
+      "phase": 2,
+      "milestone": "M2.1",
+      "priority": "P0",
+      "risk": "T1",
+      "status": "done",
+      "owner": "backend-engineer",
+      "dependsOn": [],
+      "acceptance": [
+        "16 sport profiles in the engine with a single validateSportResult",
+        "Create flow opens with a sport picker and shows the rules applied",
+        "Score entry adapts: sets for racket sports, outcome buttons for chess, sport decider names",
+        "Older tournaments without a sport keep their original rules"
+      ],
+      "evidence": [
+        "docs/adr/0008-sport-profiles.md",
+        "packages/competition-engine/src/sports.ts",
+        "cmd: vitest run (engine) -> 54 passed",
+        "cmd: playwright test --workers=1 -> 26 passed, 2 skipped"
+      ],
+      "risks": [
+        "Cricket NRR, golf, timed sports and chess Buchholz need richer result shapes (R4)"
+      ],
+      "files": [
+        "packages/competition-engine/src/sports.ts",
+        "apps/web/src/app/tournaments/"
+      ],
+      "adrs": [
+        "0008"
+      ],
+      "notes": "Owner approved in chat 2026-12-26."
     }
   ]
 }
