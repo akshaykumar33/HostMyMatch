@@ -1,0 +1,45 @@
+# Local development services. Nothing here is exposed beyond this machine.
+# Profiles keep the machine light: `docker compose --profile lite up -d` starts only PostgreSQL.
+#   lite      PostgreSQL
+#   standard  + Keycloak (sign-in) on http://localhost:8180
+# No passwords: PostgreSQL trusts connections, which is safe only because the port is bound to
+# 127.0.0.1 (this machine). Never use trust authentication anywhere reachable from a network.
+
+name: hostmymatch
+
+services:
+  postgres:
+    image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+    profiles: [lite, standard]
+    environment:
+      POSTGRES_DB: hostmymatch
+      POSTGRES_USER: ${POSTGRES_SUPERUSER:-hmm_admin}
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d hostmymatch"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.6@sha256:0aae0de7fca85525f727d3354df17896092de8bb26ae4c12d89c77e5df8cbce4
+    profiles: [standard]
+    # Development mode, realm imported on start. No admin account is created, so no password is
+    # needed; people register themselves on the login page. Port bound to this machine only.
+    command: ["start-dev", "--import-realm", "--http-port=8180", "--health-enabled=true"]
+    volumes:
+      - ./keycloak:/opt/keycloak/data/import:ro
+    ports:
+      - "127.0.0.1:8180:8180"
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q UP <&3"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+volumes:
+  pgdata:

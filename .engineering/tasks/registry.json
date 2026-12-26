@@ -42,6 +42,18 @@
       "phase": 2,
       "title": "Working prototype on real data",
       "exitGate": "Engine replays a real tournament; web app runs locally with e2e tests on desktop and phone"
+    },
+    {
+      "id": "M3.1",
+      "phase": 3,
+      "title": "R1: every format plus the esports-grade UI",
+      "exitGate": "All formats creatable and playable in the app with e2e tests on desktop and phone"
+    },
+    {
+      "id": "M3.2",
+      "phase": 3,
+      "title": "R2: accounts and organizations on a real database",
+      "exitGate": "Sign in, organizations, invites and roles; tournaments persisted in PostgreSQL with RLS; cross-tenant tests in CI"
     }
   ],
   "tasks": [
@@ -722,6 +734,264 @@
       ],
       "adrs": [],
       "notes": "Known gap recorded in round-robin.test.ts."
+    },
+    {
+      "id": "P3-001",
+      "title": "Engine: double elimination, Swiss, groups into knockout, best-of series",
+      "phase": 3,
+      "milestone": "M3.1",
+      "priority": "P0",
+      "risk": "T2",
+      "status": "done",
+      "owner": "backend-engineer",
+      "dependsOn": [
+        "P2-004"
+      ],
+      "acceptance": [
+        "Double elimination: non-champions lose exactly twice, champion at most once, 2n-2 or 2n-1 matches",
+        "Swiss: no rematches, one bye max, points add up",
+        "Groups to knockout crossover matches the real 2022 round of 16",
+        "Best-of score validation"
+      ],
+      "evidence": [
+        "packages/competition-engine/src/double-elimination.test.ts",
+        "packages/competition-engine/src/swiss.test.ts",
+        "cmd: pnpm test:engine → 46 passed"
+      ],
+      "risks": [],
+      "files": [
+        "packages/competition-engine/src/"
+      ],
+      "adrs": [
+        "0001"
+      ],
+      "notes": "Owner chose: all formats, accounts and orgs, registration, live match day; start.gg/FACEIT look."
+    },
+    {
+      "id": "P3-002",
+      "title": "R1 app: create and run every format in an esports-grade dark UI",
+      "phase": 3,
+      "milestone": "M3.1",
+      "priority": "P0",
+      "risk": "T2",
+      "status": "done",
+      "owner": "frontend-engineer",
+      "dependsOn": [
+        "P3-001"
+      ],
+      "acceptance": [
+        "Create wizard for all 5 formats with format-specific settings and validation",
+        "Tournament page with Overview, Bracket or Standings, Matches, Participants",
+        "Every format playable to a champion in e2e on desktop and phone"
+      ],
+      "evidence": [
+        "apps/web/src/app/tournaments/[id]/tournament-view.tsx",
+        "apps/web/src/app/tournaments/new/create-tournament.tsx",
+        "apps/web/e2e/app.spec.ts",
+        "cmd: pnpm web:e2e → 20 passed (desktop + Pixel 7)"
+      ],
+      "risks": [
+        "Tournaments are browser-only until R2 adds accounts and the database",
+        "Editing a result that later matches depend on is refused rather than cascading"
+      ],
+      "files": [
+        "apps/web/src/app/tournaments/",
+        "apps/web/src/lib/tournaments.ts"
+      ],
+      "adrs": [
+        "0001"
+      ],
+      "notes": "start.gg status colours and FACEIT-style dense dark surfaces, in HostMyMatch colours."
+    },
+    {
+      "id": "P3-003",
+      "title": "R2a: threat model, local PostgreSQL, tenancy schema with RLS and proven isolation tests",
+      "phase": 3,
+      "milestone": "M3.2",
+      "priority": "P0",
+      "risk": "T3",
+      "status": "done",
+      "owner": "data-engineer",
+      "dependsOn": [
+        "P2-001"
+      ],
+      "acceptance": [
+        "Threat model with a test per mitigation",
+        "App role cannot read or write another tenant, even with a forged tenant id",
+        "Results append-only",
+        "Tests fail when the protection is removed"
+      ],
+      "evidence": [
+        "docs/security/threat-models/tenancy-and-identity.md",
+        "data/migrations/0001_tenancy.sql",
+        "data/tests/rls.test.ts",
+        "cmd: pnpm --filter @hostmymatch/db test → 13 passed",
+        "cmd: mutation check (membership removed from policy) → 2 targeted tests failed; restored → 13 passed"
+      ],
+      "risks": [
+        "Owner role hmm_migrator bypasses RLS by design; it must never be used by the API"
+      ],
+      "files": [
+        "data/",
+        "infrastructure/local/"
+      ],
+      "adrs": [
+        "0003",
+        "0004"
+      ],
+      "notes": "Self-review found the original policies did not require membership; fixed before first run."
+    },
+    {
+      "id": "P3-004",
+      "title": "R2b: core API with OIDC token verification, organizations, invitations, roles and engine-validated results",
+      "phase": 3,
+      "milestone": "M3.2",
+      "priority": "P0",
+      "risk": "T3",
+      "status": "done",
+      "owner": "backend-engineer",
+      "dependsOn": [
+        "P3-003"
+      ],
+      "acceptance": [
+        "Forged, wrong-audience or missing tokens are refused",
+        "Other organizations are 404 through every endpoint",
+        "Invitations single-use and bound to email; role escalation refused",
+        "Results validated by the engine; corrections need a reason and supersede"
+      ],
+      "evidence": [
+        "services/core-api/test/api.test.ts",
+        "packages/authorization/src/index.test.ts",
+        "data/migrations/0002_accept_invitation.sql",
+        "cmd: pnpm --filter @hostmymatch/core-api test → 18 passed",
+        "cmd: pnpm --filter @hostmymatch/authorization test → 44 passed",
+        "cmd: pnpm --filter @hostmymatch/db test → 13 passed"
+      ],
+      "risks": [
+        "Groups and Swiss results are refused by the API until the shared format logic moves into a package (R2c)",
+        "Keycloak itself is wired in R2c; tests use a local signing key"
+      ],
+      "files": [
+        "services/core-api/",
+        "packages/authorization/"
+      ],
+      "adrs": [
+        "0001",
+        "0002",
+        "0005",
+        "0006"
+      ],
+      "notes": "Found by tests: ambiguous column in accept_invitation; fixed with variable_conflict before release."
+    },
+    {
+      "id": "P3-005",
+      "title": "R2c: sign in with Keycloak, account page with organizations, members and invitations",
+      "phase": 3,
+      "milestone": "M3.2",
+      "priority": "P0",
+      "risk": "T3",
+      "status": "done",
+      "owner": "frontend-engineer",
+      "dependsOn": [
+        "P3-004"
+      ],
+      "acceptance": [
+        "Sign up and sign in through Keycloak with PKCE; tokens never reach the browser",
+        "Create an organization, invite by email, invited person joins with the role",
+        "Reused invitation refused; sign out ends the session"
+      ],
+      "evidence": [
+        "apps/web/src/lib/auth.ts",
+        "apps/web/e2e/auth.spec.ts",
+        "infrastructure/local/keycloak/hostmymatch-realm.json",
+        "cmd: HMM_E2E_AUTH=1 playwright test e2e/auth.spec.ts → 2 passed (desktop + Pixel 7) against real Keycloak, API and PostgreSQL",
+        "cmd: pnpm web:e2e → 20 passed, 2 skipped (auth needs services)"
+      ],
+      "risks": [
+        "Sessions live in server memory: they end on restart and need Valkey for more than one instance",
+        "Auth e2e is opt-in locally; CI does not run Keycloak yet",
+        "Tournaments still live in the browser; moving them to the API is next (R2d)"
+      ],
+      "files": [
+        "apps/web/src/lib/auth.ts",
+        "apps/web/src/app/account/",
+        "apps/web/src/app/auth/",
+        "apps/web/src/app/invite/",
+        "infrastructure/local/"
+      ],
+      "adrs": [
+        "0006"
+      ],
+      "notes": "Found by e2e: encrypted token cookie exceeded 4 KB and was dropped; moved tokens server-side."
+    },
+    {
+      "id": "P3-006",
+      "title": "Matchnight brand and design system: research-led redesign, app shell, home, host and venues",
+      "phase": 3,
+      "milestone": "M3.1",
+      "priority": "P0",
+      "risk": "T1",
+      "status": "done",
+      "owner": "ux-designer",
+      "dependsOn": [
+        "P3-002"
+      ],
+      "acceptance": [
+        "Design system written from cited research (EA SPORTS, EA FC, ESPN, Apple Sports, Riot)",
+        "Owned 12° angle, Speedline device, Volt action colour applied across screens",
+        "Top bar on desktop, bottom tab bar on phones",
+        "All e2e pass; screenshots reviewed at 1440 and 390"
+      ],
+      "evidence": [
+        "docs/design/design-system.md",
+        "apps/web/src/components/brand.tsx",
+        "apps/web/src/components/app-nav.tsx",
+        "cmd: pnpm web:e2e --workers=2 → 20 passed, 2 skipped"
+      ],
+      "risks": [
+        "Venues and casual matches are honest previews until R5 and R6",
+        "Light theme not yet designed"
+      ],
+      "files": [
+        "apps/web/src/",
+        "docs/design/"
+      ],
+      "adrs": [],
+      "notes": "Owner asked for an EA SPORTS-grade brand; research first, then system, then screens."
+    },
+    {
+      "id": "P2-006",
+      "title": "Sport profiles: sport-specific scoring, draws, deciders, points and tie-breaks as data (ADR-0008)",
+      "phase": 2,
+      "milestone": "M2.1",
+      "priority": "P0",
+      "risk": "T1",
+      "status": "done",
+      "owner": "backend-engineer",
+      "dependsOn": [],
+      "acceptance": [
+        "16 sport profiles in the engine with a single validateSportResult",
+        "Create flow opens with a sport picker and shows the rules applied",
+        "Score entry adapts: sets for racket sports, outcome buttons for chess, sport decider names",
+        "Older tournaments without a sport keep their original rules"
+      ],
+      "evidence": [
+        "docs/adr/0008-sport-profiles.md",
+        "packages/competition-engine/src/sports.ts",
+        "cmd: vitest run (engine) -> 54 passed",
+        "cmd: playwright test --workers=1 -> 26 passed, 2 skipped"
+      ],
+      "risks": [
+        "Cricket NRR, golf, timed sports and chess Buchholz need richer result shapes (R4)"
+      ],
+      "files": [
+        "packages/competition-engine/src/sports.ts",
+        "apps/web/src/app/tournaments/"
+      ],
+      "adrs": [
+        "0008"
+      ],
+      "notes": "Owner approved in chat 2026-12-26."
     }
   ]
 }

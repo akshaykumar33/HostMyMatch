@@ -18,9 +18,14 @@ type Props = {
   selectedId?: string | null;
   /** Skip the draw-in, e.g. when the bracket re-renders after every reported result. */
   still?: boolean;
+  /** Show the champion column (off for a losers bracket or a winners bracket feeding a grand final). */
+  showChampion?: boolean;
+  /** Draw halving connectors (off for losers brackets, whose rounds do not always halve). */
+  connectors?: boolean;
+  roundLabel?: (round: number, total: number) => string;
 };
 
-export function Bracket({ state, hrefFor, onSelect, selectedId, still = false }: Props) {
+export function Bracket({ state, hrefFor, onSelect, selectedId, still = false, showChampion = true, connectors = true, roundLabel = roundName }: Props) {
   const total = state.rounds.length;
   const height = (state.rounds[0]?.length ?? 1) * ROW;
   const delay = (r: number, extra = 0) => (still ? undefined : { animationDelay: `${r * STEP + extra}ms` });
@@ -30,17 +35,17 @@ export function Bracket({ state, hrefFor, onSelect, selectedId, still = false }:
     <div className="overflow-x-auto pb-3" role="region" aria-label="Bracket" tabIndex={0}>
       <div className="flex min-w-max">
         {state.rounds.map((round, r) => (
-          <section key={r} aria-label={roundName(r + 1, total)} className="flex w-[252px] flex-col">
-            <h3 className="display mb-3 px-4 text-xl font-extrabold text-ink-2">{roundName(r + 1, total)}</h3>
+          <section key={r} aria-label={roundLabel(r + 1, total)} className="flex w-[252px] flex-col">
+            <h3 className="display mb-3 px-4 text-xl font-extrabold text-ink-2">{roundLabel(r + 1, total)}</h3>
             <ol className="flex flex-col" style={{ height }}>
               {pairs(round).map((pair, p) => (
                 <li key={p} className="relative flex flex-1 flex-col">
                   {pair.map((m) => (
                     <div key={m.id} className="relative flex flex-1 items-center px-4">
-                      {r > 0 && (
+                      {connectors && r > 0 && (
                         <span aria-hidden className={`absolute left-0 top-1/2 h-0.5 w-4 bg-line-strong ${anim("draw-x")}`} style={delay(r, -80)} />
                       )}
-                      {r < total - 1 && (
+                      {connectors && r < total - 1 && (
                         <span aria-hidden className={`absolute right-0 top-1/2 h-0.5 w-4 bg-line-strong ${anim("draw-x")}`} style={delay(r, 180)} />
                       )}
                       <div className={`w-full ${anim("anim-rise")}`} style={delay(r)}>
@@ -48,7 +53,7 @@ export function Bracket({ state, hrefFor, onSelect, selectedId, still = false }:
                       </div>
                     </div>
                   ))}
-                  {r < total - 1 && pair.length === 2 && (
+                  {connectors && r < total - 1 && pair.length === 2 && (
                     <span aria-hidden className={`absolute bottom-1/4 right-0 top-1/4 w-0.5 bg-line-strong ${anim("draw-y")}`} style={delay(r, 260)} />
                   )}
                 </li>
@@ -56,6 +61,7 @@ export function Bracket({ state, hrefFor, onSelect, selectedId, still = false }:
             </ol>
           </section>
         ))}
+        {showChampion && (
         <section aria-label="Champion" className="flex w-[220px] flex-col">
           <h3 className="display mb-3 px-4 text-xl font-extrabold text-ink-2">Champion</h3>
           <div className="relative flex items-center px-4" style={{ height }}>
@@ -65,6 +71,7 @@ export function Bracket({ state, hrefFor, onSelect, selectedId, still = false }:
             </div>
           </div>
         </section>
+        )}
       </div>
     </div>
   );

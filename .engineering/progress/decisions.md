@@ -13,3 +13,9 @@ Each decision blocks something specific. Recommendations are the agents' view; t
 | D7 | Repository visibility and GitHub remote | Private · public | **Decided 2026-12-18: public** repo `akshaykumar33/HostMyMatch` | — |
 | D8 | AWS credentials on this machine | Keep static keys · rotate · move to IAM Identity Center | **Move to IAM Identity Center (`aws sso login`)** or at least rotate (task P0-010) | Any AWS work (Phase 8) |
 | D9 | Product name and brand direction | Keep "HostMyMatch" · explore | Keep; check domain and trademark availability before public launch (owner task) | Brand work in Phase 2 |
+
+## Decided
+
+| # | Decision | Answer | Date |
+|---|---|---|---|
+| D10 | Product scope | **Everything:** tournaments for organizers, casual match hosting (find players or an opponent, fill spots, split cost), and venue slot booking, sharing one set of players, teams and venues. Sequenced: R2 accounts, R3 registration, R4 live match day, R5 casual matches, R6 venues | 2026-12-26 |

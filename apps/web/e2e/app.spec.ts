@@ -24,7 +24,7 @@ test.describe("real World Cup 2022 bracket", () => {
 
   test("the final lists the real goals", async ({ page }) => {
     await page.goto("/c/world-cup-2022/m/R4M1");
-    await expect(page.getByRole("listitem")).toHaveCount(6);
+    await expect(page.getByRole("region", { name: "Goals" }).getByRole("listitem")).toHaveCount(6);
     await expect(page.getByText("Player of the match:")).toContainText("Lionel Messi");
     await noHorizontalOverflow(page);
   });
@@ -44,55 +44,164 @@ test.describe("real World Cup 2022 Group C", () => {
   });
 });
 
-test.describe("run your own knockout", () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto("/new");
-    await page.evaluate(() => localStorage.clear());
-    await page.reload();
-  });
+async function create(page: Page, name: string, format: string, entrants: string[], setup?: (page: Page) => Promise<void>) {
+  await page.goto("/tournaments/new");
+  await page.getByLabel("Tournament name").fill(name);
+  await page.getByLabel("Sport or game").fill("Test game");
+  await page.getByText(format, { exact: true }).click();
+  if (setup) await setup(page);
+  await page.getByLabel("Teams or players, one per line").fill(entrants.join("\n"));
+  await page.getByRole("button", { name: "Create tournament" }).click();
+  await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
+}
 
-  test("rejects fewer than two teams with a visible message", async ({ page }) => {
-    await page.getByLabel("Teams, one per line").fill("Only team");
-    await page.getByRole("button", { name: "Generate bracket" }).click();
-    await expect(page.getByText("Add at least two teams")).toBeVisible();
-  });
-
-  test("five teams: three byes, results advance, a level match needs penalties, a champion is crowned", async ({ page }) => {
-    await page.getByLabel("Competition name").fill("Inter-department cricket cup");
-    await page.getByLabel("Teams, one per line").fill("Finance\nEngineering\nSales\nHR\nOperations");
-    await expect(page.getByRole("complementary")).toContainText("Byes3");
-    await page.getByRole("button", { name: "Generate bracket" }).click();
-
-    await expect(page.getByRole("heading", { name: "Inter-department cricket cup" })).toBeVisible();
-    await expect(page.getByLabel(/has a bye/)).toHaveCount(3);
-
-    // Round one: the only real match is seed 4 v seed 5.
-    await page.getByRole("button", { name: /HR versus Operations/ }).click();
-    await page.getByLabel("HR", { exact: true }).fill("2");
-    await page.getByLabel("Operations", { exact: true }).fill("2");
-    await page.getByRole("button", { name: "Save result" }).click();
-    await expect(page.getByText("A level knockout match needs a shoot-out score.")).toBeVisible();
-
-    const shootout = page.getByRole("group", { name: /penalty shoot-out/ });
-    await shootout.getByLabel("HR").fill("4");
-    await shootout.getByLabel("Operations").fill("5");
-    await page.getByRole("button", { name: "Save result" }).click();
-    await expect(page.getByText("1 of 4 matches played")).toBeVisible();
-
-    // Play the rest: the home side wins each remaining match 1–0.
-    for (let i = 0; i < 3; i++) {
-      await page.getByRole("button", { name: /versus .*, not played yet/ }).first().click();
-      const inputs = page.getByRole("region").last().getByRole("textbox");
-      await inputs.nth(0).fill("1");
-      await inputs.nth(1).fill("0");
-      await page.getByRole("button", { name: "Save result" }).click();
+/** Reports every open match (home side wins 2-0, or wins the Swiss game) until none are left. */
+async function playEverything(page: Page) {
+  await page.getByRole("tab", { name: "Matches" }).click();
+  for (let guard = 0; guard < 80; guard++) {
+    const next = page.getByRole("button", { name: /^Report / }).first();
+    if ((await next.count()) === 0) return;
+    await next.click();
+    const dialog = page.getByRole("dialog");
+    const swissWin = dialog.getByRole("button", { name: / won$/ }).first();
+    if (await swissWin.count()) {
+      await swissWin.click();
+    } else {
+      const boxes = dialog.getByRole("textbox");
+      await boxes.nth(0).fill("2");
+      await boxes.nth(1).fill("0");
+      await dialog.getByRole("button", { name: "Save result" }).click();
     }
-    await expect(page.getByText("4 of 4 matches played")).toBeVisible();
-    await expect(page.getByRole("region", { name: "Champion" })).toContainText("Finance");
+    await expect(dialog).toBeHidden();
+  }
+  throw new Error("matches never ran out");
+}
 
-    // State survives a reload (saved in this browser).
-    await page.reload();
-    await expect(page.getByText("4 of 4 matches played")).toBeVisible();
+async function expectChampion(page: Page) {
+  await page.getByRole("tab", { name: "Overview" }).click();
+  await expect(page.getByText("Every match is played.")).toBeVisible();
+  await expect(page.getByText("Finished")).toBeVisible();
+}
+
+const eight = ["Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot", "Golf", "Hotel"];
+
+test.describe("create and run every format", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/tournaments");
+    await page.evaluate(() => localStorage.clear());
+  });
+
+  test("validation explains what is wrong", async ({ page }) => {
+    await page.goto("/tournaments/new");
+    await page.getByLabel("Tournament name").fill("Too small");
+    await page.getByLabel("Teams or players, one per line").fill("Only one");
+    await page.getByRole("button", { name: "Create tournament" }).click();
+    await expect(page.getByText("Add at least two teams or players")).toBeVisible();
+  });
+
+  test("single elimination with byes, a level single game needs penalties", async ({ page }) => {
+    await create(page, "Cup five", "Single elimination", eight.slice(0, 5));
+    await page.getByRole("tab", { name: "Matches" }).click();
+    await page.getByRole("button", { name: /^Report / }).first().click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("textbox").nth(0).fill("1");
+    await dialog.getByRole("textbox").nth(1).fill("1");
+    await dialog.getByRole("button", { name: "Save result" }).click();
+    await expect(dialog.getByText("A level knockout match needs a tie-breaker result with a winner.")).toBeVisible();
+    await dialog.getByRole("button", { name: "Cancel" }).click();
+    await playEverything(page);
+    await expectChampion(page);
     await noHorizontalOverflow(page);
+  });
+
+  test("double elimination runs through the losers bracket and grand final", async ({ page }) => {
+    await create(page, "Double eight", "Double elimination", eight);
+    await playEverything(page);
+    await expectChampion(page);
+    await page.getByRole("tab", { name: "Bracket" }).click();
+    await expect(page.getByRole("heading", { name: "Losers bracket" })).toBeVisible();
+  });
+
+  test("round robin league fills the table", async ({ page }) => {
+    await create(page, "League four", "Round robin league", eight.slice(0, 4));
+    await playEverything(page);
+    await expectChampion(page);
+  });
+
+  test("groups then knockout draws the bracket once groups finish", async ({ page }) => {
+    await create(page, "Groups eight", "Groups then knockout", eight);
+    await playEverything(page);
+    await expectChampion(page);
+  });
+
+  test("swiss plays every round", async ({ page }) => {
+    await create(page, "Swiss six", "Swiss", eight.slice(0, 6), async (p) => {
+      await p.getByLabel("Rounds", { exact: true }).fill("3");
+    });
+    await playEverything(page);
+    await expectChampion(page);
+  });
+});
+
+test.describe("sport profiles", () => {
+  async function createSport(page: Page, sport: string, name: string, entrants: string[]) {
+    await page.goto("/tournaments/new");
+    await page.getByRole("group", { name: "Sport" }).getByText(sport, { exact: true }).click();
+    await page.getByLabel("Tournament name").fill(name);
+    await page.getByLabel("Teams or players, one per line").fill(entrants.join("\n"));
+    await page.getByRole("button", { name: "Create tournament" }).click();
+    await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
+  }
+
+  test("cricket: picking the sport applies its rules, and a tied knockout needs a super over", async ({ page }) => {
+    await page.goto("/tournaments/new");
+    await page.getByRole("group", { name: "Sport" }).getByText("Cricket", { exact: true }).click();
+    await expect(page.getByRole("heading", { name: "Cricket rules we apply" })).toBeVisible();
+    await expect(page.getByText("A level knockout match goes to a super over.")).toBeVisible();
+    await page.getByText("Single elimination", { exact: true }).click();
+    await page.getByLabel("Tournament name").fill("Tape ball cup");
+    await page.getByLabel("Teams or players, one per line").fill("Strikers\nWarriors");
+    await page.getByRole("button", { name: "Create tournament" }).click();
+    await page.getByRole("button", { name: /^Report / }).first().click();
+    const d = page.getByRole("dialog");
+    await d.getByRole("textbox").nth(0).fill("142");
+    await d.getByRole("textbox").nth(1).fill("142");
+    await expect(d.getByText("Level: super over")).toBeVisible();
+    await d.getByRole("button", { name: "Save result" }).click();
+    await expect(d.getByText(/super over result with a winner/)).toBeVisible();
+    await d.getByRole("textbox").nth(2).fill("12");
+    await d.getByRole("textbox").nth(3).fill("8");
+    await d.getByRole("button", { name: "Save result" }).click();
+    await expect(d).toBeHidden();
+  });
+
+  test("tennis: results are sets in a best-of-three series", async ({ page }) => {
+    await createSport(page, "Tennis", "Club open", ["Asha", "Ben"]);
+    await page.getByRole("button", { name: /^Report / }).first().click();
+    const d = page.getByRole("dialog");
+    await expect(d.getByText("Best of 3: enter sets won.")).toBeVisible();
+    await d.getByRole("textbox").nth(0).fill("1");
+    await d.getByRole("textbox").nth(1).fill("1");
+    await d.getByRole("button", { name: "Save result" }).click();
+    await expect(d.locator("[aria-live]")).not.toBeEmpty();
+    await d.getByRole("textbox").nth(0).fill("2");
+    await d.getByRole("button", { name: "Save result" }).click();
+    await expect(d).toBeHidden();
+  });
+
+  test("chess: games are entered as win, draw or loss", async ({ page }) => {
+    await page.goto("/tournaments/new");
+    await page.getByRole("group", { name: "Sport" }).getByText("Chess", { exact: true }).click();
+    await page.getByText("Round robin league", { exact: true }).click();
+    await page.getByLabel("Tournament name").fill("Club round robin");
+    await page.getByLabel("Teams or players, one per line").fill("Kiran\nLeela\nMira");
+    await page.getByRole("button", { name: "Create tournament" }).click();
+    await page.getByRole("tab", { name: "Matches" }).click();
+    await page.getByRole("button", { name: /^Report / }).first().click();
+    const d = page.getByRole("dialog");
+    await d.getByRole("button", { name: "Draw" }).click();
+    await expect(d.getByRole("button", { name: "Draw" })).toHaveAttribute("aria-pressed", "true");
+    await d.getByRole("button", { name: "Save result" }).click();
+    await expect(d).toBeHidden();
   });
 });

@@ -53,3 +53,36 @@ jobs:
         run: pnpm web:build
       - name: End-to-end tests (desktop and phone, installed Chrome)
         run: pnpm web:e2e
+
+  database:
+    name: tenancy, permissions and api
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+        env:
+          POSTGRES_DB: hostmymatch
+          POSTGRES_USER: hmm_admin
+          POSTGRES_HOST_AUTH_METHOD: trust # throwaway runner, no network exposure
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U hmm_admin -d hostmymatch"
+          --health-interval 3s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Migrate and prove tenant isolation (13 tests)
+        run: pnpm --filter @hostmymatch/db test
+      - name: Permission matrix (44 tests)
+        run: pnpm --filter @hostmymatch/authorization test
+      - name: API end to end against the database (18 tests)
+        run: pnpm --filter @hostmymatch/core-api test

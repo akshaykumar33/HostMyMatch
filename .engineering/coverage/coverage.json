@@ -147,16 +147,16 @@
       ],
       "productUseCase": "Core API for MVP",
       "track": "product",
-      "status": "designed",
+      "status": "implemented",
       "evidence": [
-        "docs/adr/0002-modular-monolith-first.md"
+        "services/core-api/src/app.module.ts"
       ],
       "aws": "ECS Fargate or a single EC2",
       "cost": "none locally",
       "learningObjectives": [
         "Defend monolith-first and name extraction criteria"
       ],
-      "gaps": "ADR proposed, not accepted"
+      "gaps": "Single module so far; module boundaries enforced by lint later"
     },
     {
       "id": "ARCH-MICROSERVICES",
@@ -227,14 +227,15 @@
       ],
       "productUseCase": "Organizations isolated from each other",
       "track": "product",
-      "status": "designed",
+      "status": "tested",
       "evidence": [
-        "docs/adr/0004-tenancy-model.md"
+        "data/migrations/0001_tenancy.sql",
+        "data/tests/rls.test.ts"
       ],
       "aws": "RDS",
       "cost": "none locally",
       "learningObjectives": [],
-      "gaps": "ADR proposed, not accepted"
+      "gaps": "API layer arrives in R2b"
     },
     {
       "id": "ALGO-SINGLE-ELIM",
@@ -266,8 +267,11 @@
       ],
       "productUseCase": "Esports brackets",
       "track": "product",
-      "status": "identified",
-      "evidence": [],
+      "status": "tested",
+      "evidence": [
+        "packages/competition-engine/src/double-elimination.ts",
+        "packages/competition-engine/src/double-elimination.test.ts"
+      ],
       "aws": "n/a",
       "cost": "none",
       "learningObjectives": [],
@@ -301,14 +305,17 @@
       ],
       "productUseCase": "Chess and card-game events, large esports opens",
       "track": "product",
-      "status": "identified",
-      "evidence": [],
+      "status": "tested",
+      "evidence": [
+        "packages/competition-engine/src/swiss.ts",
+        "packages/competition-engine/src/swiss.test.ts"
+      ],
       "aws": "n/a",
       "cost": "none",
       "learningObjectives": [
         "Pairing as maximum-weight matching"
       ],
-      "gaps": ""
+      "gaps": "Greedy-with-backtracking pairing, not a maximum-weight matching; Buchholz only"
     },
     {
       "id": "ALGO-RATING",
@@ -351,15 +358,14 @@
       "technologies": [],
       "productUseCase": "Every T3+ feature",
       "track": "product",
-      "status": "designed",
+      "status": "implemented",
       "evidence": [
-        ".engineering/templates/threat-model.md",
-        ".claude/skills/hmm-threat-model/SKILL.md"
+        "docs/security/threat-models/tenancy-and-identity.md"
       ],
       "aws": "n/a",
       "cost": "none",
       "learningObjectives": [],
-      "gaps": "No threat model written yet"
+      "gaps": "One model so far; payments and uploads not yet modelled"
     },
     {
       "id": "SEC-AUTHZ-RBAC-SCOPED",
@@ -368,14 +374,15 @@
       "technologies": [],
       "productUseCase": "Organizer, referee, captain per event",
       "track": "product",
-      "status": "designed",
+      "status": "tested",
       "evidence": [
-        "docs/adr/0005-authorization-model.md"
+        "packages/authorization/src/index.ts",
+        "packages/authorization/src/index.test.ts"
       ],
       "aws": "Verified Permissions (option)",
       "cost": "none locally",
       "learningObjectives": [],
-      "gaps": "ADR proposed"
+      "gaps": ""
     },
     {
       "id": "SEC-AUTHZ-REBAC",
@@ -420,14 +427,15 @@
       ],
       "productUseCase": "Defence in depth below the app",
       "track": "product",
-      "status": "designed",
+      "status": "tested",
       "evidence": [
-        "docs/adr/0004-tenancy-model.md"
+        "data/migrations/0001_tenancy.sql",
+        "data/tests/rls.test.ts"
       ],
       "aws": "RDS",
       "cost": "none",
       "learningObjectives": [],
-      "gaps": "ADR proposed"
+      "gaps": ""
     },
     {
       "id": "SEC-OIDC-PASSKEYS",
@@ -440,14 +448,15 @@
       ],
       "productUseCase": "Player and organizer sign-in",
       "track": "product",
-      "status": "designed",
+      "status": "implemented",
       "evidence": [
-        "docs/adr/0006-identity-provider.md"
+        "services/core-api/src/auth.ts",
+        "services/core-api/test/api.test.ts"
       ],
       "aws": "Cognito",
       "cost": "Cognito has per-MAU pricing beyond its free tier (verify)",
       "learningObjectives": [],
-      "gaps": "ADR proposed"
+      "gaps": "Token verification done; Keycloak login, MFA and passkeys arrive in R2c"
     },
     {
       "id": "SEC-SECRET-SCANNING",
@@ -505,16 +514,17 @@
       ],
       "productUseCase": "All core entities",
       "track": "product",
-      "status": "designed",
+      "status": "implemented",
       "evidence": [
-        "docs/adr/0003-postgresql-primary-store.md"
+        "infrastructure/local/compose.yaml",
+        "data/migrations/0001_tenancy.sql"
       ],
       "aws": "RDS / Aurora",
       "cost": "none locally",
       "learningObjectives": [
         "MVCC and isolation levels with real anomalies"
       ],
-      "gaps": "ADR proposed"
+      "gaps": "No query plans recorded yet"
     },
     {
       "id": "DATA-CACHE-VALKEY",
@@ -652,14 +662,14 @@
       ],
       "productUseCase": "One-command local stack",
       "track": "product",
-      "status": "designed",
+      "status": "implemented",
       "evidence": [
-        "docs/environment.md"
+        "infrastructure/local/compose.yaml"
       ],
       "aws": "n/a",
       "cost": "none",
       "learningObjectives": [],
-      "gaps": "Compose files not written (Phase 3)"
+      "gaps": "Only the lite profile exists so far"
     },
     {
       "id": "PLATFORM-CI",
@@ -901,12 +911,14 @@
       "track": "product",
       "status": "implemented",
       "evidence": [
-        "apps/web/src/app/globals.css"
+        "docs/design/design-system.md",
+        "apps/web/src/app/globals.css",
+        "apps/web/src/components/brand.tsx"
       ],
       "aws": "n/a",
       "cost": "none",
       "learningObjectives": [],
-      "gaps": "Tokens in the app; not yet a shared package, no Storybook"
+      "gaps": "Tokens live in the app, not yet a shared package; light theme and Storybook pending"
     },
     {
       "id": "UX-I18N",
