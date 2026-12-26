@@ -24,6 +24,10 @@ import {
   resolveDoubleElimination,
   resolveKnockout,
   standings,
+  SPORTS,
+  sportById,
+  validateSportResult,
+  InvalidSportResultError,
   type MatchResult,
   type Participant,
   type RoundRobinResult,
@@ -131,6 +135,8 @@ const CreateTournament = z.object({
   name: z.string().trim().min(1).max(160),
   game: z.string().trim().max(80).default(""),
   format: z.enum(["single", "double", "roundRobin", "groups", "swiss"]),
+  /** Sport profile id (ADR-0008). Optional so older clients keep working with the generic rules. */
+  sport: z.enum(SPORTS.map((s) => s.id) as [string, ...string[]]).optional(),
   settings: z.record(z.string(), z.union([z.number(), z.boolean()])).default({}),
   entrants: z.array(z.string().trim().min(1).max(80)).min(2).max(128),
 }).strict();
@@ -151,7 +157,7 @@ export class TournamentsController {
   @Get()
   list(@User() user: CurrentUser, @Param("org", uuid) org: string) {
     return asMember(this.db, user, org, "tournament.read", async (c) =>
-      (await c.query("SELECT id, name, game, format, created_at FROM tournaments ORDER BY created_at DESC")).rows);
+      (await c.query("SELECT id, name, game, format, sport, created_at FROM tournaments ORDER BY created_at DESC")).rows);
   }
 
   @Post()
@@ -159,10 +165,16 @@ export class TournamentsController {
     const t = parse(CreateTournament, body);
     const lower = t.entrants.map((e) => e.toLowerCase());
     if (new Set(lower).size !== lower.length) throw new BadRequestException("Entrant names must be unique");
+    if (t.sport) {
+      const sport = sportById(t.sport);
+      const bestOf = Number(t.settings.bestOf ?? sport.defaultBestOf);
+      if (!sport.bestOf.includes(bestOf)) throw new BadRequestException(`${sport.name} does not play best of ${bestOf}`);
+      t.settings = { ...t.settings, bestOf };
+    }
     return asMember(this.db, user, org, "tournament.create", async (c) => {
       const id = (await c.query(
-        "INSERT INTO tournaments (tenant_id, name, game, format, settings, created_by) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id",
-        [org, t.name, t.game, t.format, t.settings, user.id],
+        "INSERT INTO tournaments (tenant_id, name, game, format, sport, settings, created_by) VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id",
+        [org, t.name, t.game, t.format, t.sport ?? null, t.settings, user.id],
       )).rows[0].id;
       for (const [i, name] of t.entrants.entries()) {
         const code = name.replace(/[^\p{L}\p{N}]/gu, "").slice(0, 3).toUpperCase() || `T${i + 1}`;
@@ -198,12 +210,12 @@ export class TournamentsController {
 }
 
 type Loaded = {
-  id: string; name: string; game: string; format: string; settings: Record<string, unknown>;
+  id: string; name: string; game: string; format: string; sport: string | null; settings: Record<string, unknown>;
   entrants: Participant[]; results: { id: string; matchKey: string; payload: MatchResult }[];
 };
 
 async function load(c: import("pg").PoolClient, id: string): Promise<Loaded> {
-  const t = (await c.query("SELECT id, name, game, format, settings FROM tournaments WHERE id = $1", [id])).rows[0];
+  const t = (await c.query("SELECT id, name, game, format, sport, settings FROM tournaments WHERE id = $1", [id])).rows[0];
   if (!t) throw new NotFoundException("Tournament not found");
   const entrants = (await c.query("SELECT id, name, code, color FROM entrants WHERE tournament_id = $1 ORDER BY seed", [id])).rows;
   // Latest row per match wins: corrections supersede, nothing is overwritten.
@@ -218,7 +230,10 @@ function validate(t: Loaded, matchKey: string, result: MatchResult) {
   byKey[matchKey] = result;
   try {
     const bestOf = Number(t.settings.bestOf ?? 1);
-    if ((t.format === "single" || t.format === "double") && bestOf > 1) assertBestOf(result, bestOf);
+    const knockout = t.format === "single" || t.format === "double";
+    // The sport's rules first (draws, deciders, sets), then the format's structure.
+    if (t.sport) validateSportResult(sportById(t.sport), result, { knockout, bestOf: knockout ? bestOf : 1 });
+    else if (knockout && bestOf > 1) assertBestOf(result, bestOf);
     if (t.format === "single") resolveKnockout(drawFromSeeds(t.entrants), byKey);
     else if (t.format === "double") resolveDoubleElimination(drawFromSeeds(t.entrants), byKey, { grandFinalReset: t.settings.grandFinalReset !== false });
     else if (t.format === "roundRobin") {
@@ -228,12 +243,13 @@ function validate(t: Loaded, matchKey: string, result: MatchResult) {
         if (!home || !away) throw new InvalidFixtureError(`league results are keyed home:away, got ${k}`);
         return { home, away, homeScore: v.home, awayScore: v.away };
       });
-      standings(t.entrants, league);
+      const sport = t.sport ? sportById(t.sport) : null;
+      standings(t.entrants, league, sport ? { points: sport.points, tieBreakers: sport.tieBreakers } : undefined);
     } else {
       throw new UnprocessableEntityException(`Recording ${t.format} results through the API arrives with the next release`);
     }
   } catch (e) {
-    if (e instanceof InvalidResultError || e instanceof InvalidFixtureError || e instanceof RangeError) throw new UnprocessableEntityException(e.message);
+    if (e instanceof InvalidResultError || e instanceof InvalidFixtureError || e instanceof InvalidSportResultError || e instanceof RangeError) throw new UnprocessableEntityException(e.message);
     throw e;
   }
 }
