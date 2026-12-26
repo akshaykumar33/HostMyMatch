@@ -142,7 +142,7 @@ const CreateTournament = z.object({
 }).strict();
 
 const ReportResult = z.object({
-  matchKey: z.string().min(2).max(60),
+  matchKey: z.string().min(2).max(80), // league keys are "<uuid>:<uuid>" (73 chars)
   home: z.number().int().min(0).max(999),
   away: z.number().int().min(0).max(999),
   penalties: z.object({ home: z.number().int().min(0), away: z.number().int().min(0) }).strict().optional(),
