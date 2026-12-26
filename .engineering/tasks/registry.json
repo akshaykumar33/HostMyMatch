@@ -923,6 +923,41 @@
         "0006"
       ],
       "notes": "Found by e2e: encrypted token cookie exceeded 4 KB and was dropped; moved tokens server-side."
+    },
+    {
+      "id": "P3-006",
+      "title": "Matchnight brand and design system: research-led redesign, app shell, home, host and venues",
+      "phase": 3,
+      "milestone": "M3.1",
+      "priority": "P0",
+      "risk": "T1",
+      "status": "done",
+      "owner": "ux-designer",
+      "dependsOn": [
+        "P3-002"
+      ],
+      "acceptance": [
+        "Design system written from cited research (EA SPORTS, EA FC, ESPN, Apple Sports, Riot)",
+        "Owned 12° angle, Speedline device, Volt action colour applied across screens",
+        "Top bar on desktop, bottom tab bar on phones",
+        "All e2e pass; screenshots reviewed at 1440 and 390"
+      ],
+      "evidence": [
+        "docs/design/design-system.md",
+        "apps/web/src/components/brand.tsx",
+        "apps/web/src/components/app-nav.tsx",
+        "cmd: pnpm web:e2e --workers=2 → 20 passed, 2 skipped"
+      ],
+      "risks": [
+        "Venues and casual matches are honest previews until R5 and R6",
+        "Light theme not yet designed"
+      ],
+      "files": [
+        "apps/web/src/",
+        "docs/design/"
+      ],
+      "adrs": [],
+      "notes": "Owner asked for an EA SPORTS-grade brand; research first, then system, then screens."
     }
   ]
 }

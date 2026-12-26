@@ -52,7 +52,7 @@ Concepts tracked: **62**. Implemented or beyond: **24**.
 | DATA-POSTGRES-OLTP | data | PostgreSQL as the transactional store | product | implemented | `infrastructure/local/compose.yaml`<br>`data/migrations/0001_tenancy.sql` | No query plans recorded yet |
 | DATA-SEARCH | data | Full-text event discovery | product | identified | — |  |
 | DATA-SYNTHETIC | data | Synthetic HostMyMatch datasets | product | identified | — |  |
-| UX-DESIGN-SYSTEM | design | Semantic token design system with light/dark and RTL | product | implemented | `apps/web/src/app/globals.css` | Tokens in the app; not yet a shared package, no Storybook |
+| UX-DESIGN-SYSTEM | design | Semantic token design system with light/dark and RTL | product | implemented | `docs/design/design-system.md`<br>`apps/web/src/app/globals.css`<br>`apps/web/src/components/brand.tsx` | Tokens live in the app, not yet a shared package; light theme and Storybook pending |
 | UX-I18N | design | Localization, time zones and currency | product | identified | — |  |
 | DEVSECOPS-CONVENTIONAL-COMMITS | devsecops | Conventional commits and feature-branch workflow | product | implemented | `CONTRIBUTING.md` | No commit-msg lint hook yet |
 | DEVSECOPS-POLICY-HOOK | devsecops | Policy-as-code guard for agent shell commands | product | tested | `.claude/hooks/guard-bash.mjs`<br>`scripts/engineering/guard.test.mjs` | Not a sandbox; quoting tricks can bypass it |

@@ -47,8 +47,13 @@ export function TournamentView() {
   return (
     <div>
       <header className="relative overflow-hidden border-b border-line bg-surface">
-        <TeamRibbon teams={t.participants.slice(0, 24)} className="absolute inset-x-0 top-0 h-2 opacity-90" />
-        <div className="mx-auto max-w-7xl px-4 pb-0 pt-8 sm:px-8">
+        <TeamRibbon teams={t.participants.slice(0, 24)} className="absolute inset-x-0 top-0 h-1.5 opacity-90" />
+        <div aria-hidden className="absolute -right-16 top-0 hidden h-full w-[30%] bg-blue md:block" style={{ transform: "skewX(-12deg)" }} />
+        <div className="absolute right-8 top-1/2 hidden -translate-y-1/2 text-right md:block lg:right-16">
+          <p className="score text-7xl text-white lg:text-8xl">{p.played}<span className="text-white/45">/{p.total}</span></p>
+          <p className="kicker text-white/80">matches played</p>
+        </div>
+        <div className="relative mx-auto max-w-7xl px-4 pb-0 pt-8 sm:px-8 md:pr-[34%]">
           <div className="flex flex-wrap items-center gap-3 text-sm text-ink-3">
             <Link href="/tournaments" className="hover:text-ink">Tournaments</Link>
             <span aria-hidden>/</span>

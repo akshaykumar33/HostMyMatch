@@ -24,7 +24,7 @@ test.describe("real World Cup 2022 bracket", () => {
 
   test("the final lists the real goals", async ({ page }) => {
     await page.goto("/c/world-cup-2022/m/R4M1");
-    await expect(page.getByRole("listitem")).toHaveCount(6);
+    await expect(page.getByRole("region", { name: "Goals" }).getByRole("listitem")).toHaveCount(6);
     await expect(page.getByText("Player of the match:")).toContainText("Lionel Messi");
     await noHorizontalOverflow(page);
   });
