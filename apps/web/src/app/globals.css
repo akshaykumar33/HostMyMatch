@@ -1,41 +1,63 @@
 @import "tailwindcss";
 
 /*
-  HostMyMatch on-air package.
-  Sport is a broadcast medium, so the identity borrows from TV match graphics: cobalt slabs with
-  an angled cut, giant condensed numerals, team colours as bold fields, and one signal yellow that
-  only ever means "winner" or "live". Paper carries the reading surfaces.
+  Matchnight design system (docs/design/design-system.md).
+  Owns three things: the 12° angle, the Speedline device, and Volt as the colour of action.
+  Surfaces lift night → steel → concrete → terrace; team colours bring identity; the system stays neutral.
 */
 :root {
-  /* Dark-first esports surfaces: four lifts of charcoal, hairline borders, one signal accent.
-     Status colours follow start.gg semantics: blue upcoming, green live, grey finished,
-     yellow called, red needs attention. */
   color-scheme: dark;
-  --paper: #0f1114;
-  --surface: #171a1f;
-  --surface-2: #1e2229;
-  --surface-3: #262b33;
-  --ink: #eceef2;
-  --ink-2: #b4bac6;
-  --ink-3: #8a92a2;
-  --line: #262b33;
-  --line-strong: #353b46;
-  --cobalt: #3d5cff;
-  --cobalt-deep: #2d47d6;
-  --signal: #ffd21f;
-  --brand: #ffd21f;
-  --brand-ink: #14162b;
-  --win: #eceef2;
-  --live: #2fbf71;
-  --upcoming: #4f7dff;
+  /* named palette */
+  --night: #090b10;
+  --steel: #11151d;
+  --concrete: #1a202b;
+  --terrace: #262e3c;
+  --hairline: #1f2633;
+  --chalk: #f3f5f0;
+  --mist: #a9b1c1;
+  --fog: #7c8597;
+  --blue: #3d5bff;
+  --blue-deep: #2b45d8;
+  --volt: #d4ff3a;
+  --live-red: #ff3b30;
+
+  /* semantic tokens used by components */
+  --paper: var(--night);
+  --surface: var(--steel);
+  --surface-2: var(--concrete);
+  --surface-3: var(--terrace);
+  --ink: var(--chalk);
+  --ink-2: var(--mist);
+  --ink-3: var(--fog);
+  --line: var(--hairline);
+  --line-strong: #2f3848;
+  --cobalt: var(--blue);
+  --cobalt-deep: var(--blue-deep);
+  --signal: var(--volt);
+  --brand: var(--volt);
+  --brand-ink: #0b0d12;
+  --win: #2fd17a;
+  --live: #2fd17a;
+  --upcoming: #5b7cff;
   --attention: #ff5c5c;
-  --cut: 12px;
+  --cut: 10px;
 }
 
 @theme inline {
+  --color-night: var(--night);
+  --color-steel: var(--steel);
+  --color-concrete: var(--concrete);
+  --color-terrace: var(--terrace);
+  --color-chalk: var(--chalk);
+  --color-mist: var(--mist);
+  --color-fog: var(--fog);
+  --color-blue: var(--blue);
+  --color-volt: var(--volt);
+  --color-live-red: var(--live-red);
   --color-paper: var(--paper);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);
@@ -50,7 +72,6 @@
   --color-live: var(--live);
   --color-upcoming: var(--upcoming);
   --color-attention: var(--attention);
-  --color-surface-3: var(--surface-3);
   --font-sans: var(--font-ui);
   --font-display: var(--font-display);
 }
@@ -59,29 +80,58 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: 16px;
 }
 
 /* Custom classes live in the components layer so Tailwind utilities can override them. */
 @layer components {
   .tabular { font-variant-numeric: tabular-nums; }
-  
+
+  /* Saira, compressed and heavy: headlines. */
   .display {
     font-family: var(--font-display), system-ui, sans-serif;
-    letter-spacing: 0.005em;
-    line-height: 0.92;
+    font-stretch: 78%;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 0.95;
   }
-  
-  /* The broadcast cut: a slab with its top-left and bottom-right corners sliced off. */
-  .slab { clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); }
-  .chip { clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%); }
+  /* Saira at scoreboard width: numbers that must be read across a room. */
+  .score {
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-stretch: 62%;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  /* Small Saira label (never all caps). */
+  .kicker {
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-stretch: 90%;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--mist);
+  }
+
+  /* The 12° cut: tan(12°) ≈ 0.2126 of the height on each slanted edge. */
+  .slab { clip-path: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%); }
+  .chip { clip-path: polygon(0.42em 0, 100% 0, calc(100% - 0.42em) 100%, 0 100%); }
+
+  .card {
+    background: var(--steel);
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+  }
+  .card-hover { transition: border-color 180ms ease-out, transform 180ms ease-out; }
+  .card-hover:hover { border-color: var(--line-strong); transform: translateY(-2px); }
 }
 
 :focus-visible {
-  outline: 3px solid var(--signal);
+  outline: 2px solid var(--volt);
   outline-offset: 2px;
+  border-radius: 4px;
 }
 
-/* ---------- the one orchestrated moment ---------- */
+/* ---------- motion: one orchestrated entrance, plus live feedback ---------- */
 @keyframes wipe-in {
   from { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
   to   { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
@@ -92,17 +142,19 @@ body {
 }
 @keyframes draw-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes draw-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-@keyframes ribbon { from { transform: translateX(-12%) skewX(-18deg); } to { transform: translateX(0) skewX(-18deg); } }
+@keyframes ribbon { from { transform: translateX(-12%) skewX(-12deg); } to { transform: translateX(0) skewX(-12deg); } }
+@keyframes sweep { from { transform: translateX(-110%) skewX(-12deg); } to { transform: translateX(0) skewX(-12deg); } }
 @keyframes pulse { 50% { opacity: 0.35; } }
 
 .anim-wipe { animation: wipe-in 700ms cubic-bezier(0.7, 0, 0.2, 1) both; }
 .anim-rise { animation: rise 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .anim-ribbon { animation: ribbon 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.anim-sweep { animation: sweep 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .draw-x { transform-origin: left center; animation: draw-x 260ms ease-out both; }
 .draw-y { transform-origin: top center; animation: draw-y 260ms ease-out both; }
 .live-dot { animation: pulse 1.6s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .anim-wipe, .anim-rise, .anim-ribbon, .draw-x, .draw-y, .live-dot { animation: none !important; }
-  .anim-ribbon { transform: skewX(-18deg); }
+  .anim-wipe, .anim-rise, .anim-ribbon, .anim-sweep, .draw-x, .draw-y, .live-dot { animation: none !important; }
+  .anim-ribbon, .anim-sweep { transform: skewX(-12deg); }
 }

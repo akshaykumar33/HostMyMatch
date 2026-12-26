@@ -911,12 +911,14 @@
       "track": "product",
       "status": "implemented",
       "evidence": [
-        "apps/web/src/app/globals.css"
+        "docs/design/design-system.md",
+        "apps/web/src/app/globals.css",
+        "apps/web/src/components/brand.tsx"
       ],
       "aws": "n/a",
       "cost": "none",
       "learningObjectives": [],
-      "gaps": "Tokens in the app; not yet a shared package, no Storybook"
+      "gaps": "Tokens live in the app, not yet a shared package; light theme and Storybook pending"
     },
     {
       "id": "UX-I18N",
