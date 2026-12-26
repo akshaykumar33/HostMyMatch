@@ -146,3 +146,48 @@ describe("results go through the engine and are append-only (threat model #8, #9
     await as(alice).post(url(), { matchKey: "R1M2", home: 2, away: 0, reported_by: "someone-else" }).expect(400);
   });
 });
+
+describe("sport profiles are enforced on the server (ADR-0008)", () => {
+  const create = (body: object) => as(alice).post(`/orgs/${aliceOrg}/tournaments`, body);
+
+  it("a tournament records its sport and the sport's default best-of", async () => {
+    const id = (await create({ name: "Club open", sport: "tennis", format: "single", entrants: ["Asha", "Ben"] }).expect(201)).body.id;
+    const t = await as(alice).get(`/orgs/${aliceOrg}/tournaments/${id}`).expect(200);
+    expect(t.body.sport).toBe("tennis");
+    expect(t.body.settings.bestOf).toBe(3);
+  });
+
+  it("an unknown sport and a best-of the sport does not play are refused", async () => {
+    await create({ name: "x", sport: "quidditch", format: "single", entrants: ["a", "b"] }).expect(400);
+    await create({ name: "x", sport: "tennis", format: "single", settings: { bestOf: 4 }, entrants: ["a", "b"] }).expect(400);
+  });
+
+  it("tennis sets: 2-2 is refused, 2-1 is accepted", async () => {
+    const id = (await create({ name: "Sets", sport: "tennis", format: "single", entrants: ["Asha", "Ben"] }).expect(201)).body.id;
+    const url = `/orgs/${aliceOrg}/tournaments/${id}/results`;
+    await as(alice).post(url, { matchKey: "R1M1", home: 2, away: 2 }).expect(422);
+    await as(alice).post(url, { matchKey: "R1M1", home: 2, away: 1 }).expect(201);
+  });
+
+  it("cricket: a tied knockout needs a super over", async () => {
+    const id = (await create({ name: "Tape ball", sport: "cricket", format: "single", entrants: ["Strikers", "Warriors"] }).expect(201)).body.id;
+    const url = `/orgs/${aliceOrg}/tournaments/${id}/results`;
+    const refused = await as(alice).post(url, { matchKey: "R1M1", home: 150, away: 150 }).expect(422);
+    expect(refused.body.message).toMatch(/super over/i);
+    await as(alice).post(url, { matchKey: "R1M1", home: 150, away: 150, penalties: { home: 12, away: 8 } }).expect(201);
+  });
+
+  it("basketball league games cannot be drawn", async () => {
+    const id = (await create({ name: "Hoops", sport: "basketball", format: "roundRobin", entrants: ["Ants", "Bees", "Cats"] }).expect(201)).body.id;
+    const t = await as(alice).get(`/orgs/${aliceOrg}/tournaments/${id}`).expect(200);
+    const [a, b] = t.body.entrants;
+    const url = `/orgs/${aliceOrg}/tournaments/${id}/results`;
+    await as(alice).post(url, { matchKey: `${a.id}:${b.id}`, home: 80, away: 80 }).expect(422);
+    await as(alice).post(url, { matchKey: `${a.id}:${b.id}`, home: 82, away: 80 }).expect(201);
+  });
+
+  it("another organization cannot see a sport tournament", async () => {
+    const id = (await create({ name: "Private", sport: "chess", format: "roundRobin", entrants: ["Kiran", "Leela"] }).expect(201)).body.id;
+    await as(bob).get(`/orgs/${bobOrg}/tournaments/${id}`).expect(404);
+  });
+});
