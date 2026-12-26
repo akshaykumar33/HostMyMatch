@@ -1,18 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CalendarClock, MapPin, Wallet } from "lucide-react";
-import { Speedline } from "@/components/brand";
+import { PageHero } from "@/components/page-hero";
 
 export const metadata: Metadata = { title: "Venues" };
 
 export default function VenuesPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <Speedline className="h-2.5 w-20" />
-      <h1 className="display mt-5 text-5xl sm:text-6xl">Venues</h1>
-      <p className="mt-3 max-w-[52ch] text-mist">
-        Venue booking arrives in release R6. Here is what it will do, so you know what to expect.
-      </p>
+    <>
+    <PageHero photo="cricket" title="Venues" lead="Venue booking arrives in release R6. Here is what it will do, so you know what to expect." />
+    <div className="mx-auto max-w-5xl px-4 pb-16 sm:px-6">
       <ul className="mt-10 grid gap-4 sm:grid-cols-3">
         {[
           { icon: MapPin, title: "Find a venue", text: "Turfs, courts and halls near you, with sports, surfaces and photos." },
@@ -32,5 +29,6 @@ export default function VenuesPage() {
         <Link href="/tournaments/new" className="chip mt-4 inline-flex h-11 items-center bg-volt px-6 text-sm font-bold text-night">Host a tournament</Link>
       </div>
     </div>
+    </>
   );
 }

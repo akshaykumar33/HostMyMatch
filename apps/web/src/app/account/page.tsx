@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { can, canGrant, isRole, type Role } from "@hostmymatch/authorization";
 import { ApiError, api, getSession, hasExpiredSession } from "@/lib/auth";
+import { Photo } from "@/components/photo";
 import { CreateOrgForm, InviteForm } from "./forms";
 
 export const metadata: Metadata = { title: "Account" };
@@ -13,10 +14,13 @@ type Member = { id: string; name: string; email: string; role: Role };
 
 export default function AccountPage(props: PageProps<"/account">) {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-8">
+    <div className="relative isolate">
+      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-80 overflow-hidden"><Photo photo="tennis" fade="bottom" /></div>
+      <div className="mx-auto max-w-5xl px-4 pb-16 pt-14 sm:px-8">
       <Suspense fallback={<p className="text-ink-3">Loading your account…</p>}>
         <Account searchParams={props.searchParams} />
       </Suspense>
+      </div>
     </div>
   );
 }
@@ -28,10 +32,10 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
     if (await hasExpiredSession()) redirect("/auth/refresh?next=/account");
     return (
       <section className="mx-auto max-w-lg py-16 text-center">
-        <h1 className="display text-5xl font-black">Sign in</h1>
+        <h1 className="headline text-6xl text-white sm:text-7xl">Sign in</h1>
         <p className="mt-3 text-ink-2">Create an organization, invite your co-organizers and scorers, and keep tournaments safe in your account.</p>
         {params.error && <p role="alert" className="mt-4 font-semibold text-attention">Sign-in did not complete. Please try again.</p>}
-        <Link href="/auth/login?next=/account" className="chip mt-8 inline-flex h-12 items-center bg-signal px-8 font-bold text-[#14162b]">Sign in or create an account</Link>
+        <Link href="/auth/login?next=/account" className="chip mt-8 inline-flex h-12 items-center bg-volt px-8 font-bold text-night">Sign in or create an account</Link>
         <p className="mt-4 text-sm text-ink-3">Sign-in is handled by Keycloak. HostMyMatch never sees your password.</p>
       </section>
     );
@@ -53,7 +57,7 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
     <div className="grid gap-10">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="display text-5xl font-black">Account</h1>
+          <h1 className="headline text-6xl text-white sm:text-7xl">Account</h1>
           <p className="mt-1 text-ink-2">Signed in as <b className="text-ink">{me.user.name}</b> ({me.user.email})</p>
         </div>
         <form action="/auth/logout" method="post">
@@ -62,7 +66,7 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
       </header>
 
       <section aria-labelledby="orgs" className="grid gap-4">
-        <h2 id="orgs" className="display text-3xl font-black">Your organizations</h2>
+        <h2 id="orgs" className="headline text-4xl">Your organizations</h2>
         {me.organizations.length === 0 ? (
           <p className="text-ink-2">You are not in an organization yet. Create one below, or open an invitation link someone sent you.</p>
         ) : (
