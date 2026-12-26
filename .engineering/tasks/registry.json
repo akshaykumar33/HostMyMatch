@@ -48,6 +48,12 @@
       "phase": 3,
       "title": "R1: every format plus the esports-grade UI",
       "exitGate": "All formats creatable and playable in the app with e2e tests on desktop and phone"
+    },
+    {
+      "id": "M3.2",
+      "phase": 3,
+      "title": "R2: accounts and organizations on a real database",
+      "exitGate": "Sign in, organizations, invites and roles; tournaments persisted in PostgreSQL with RLS; cross-tenant tests in CI"
     }
   ],
   "tasks": [
@@ -796,6 +802,44 @@
         "0001"
       ],
       "notes": "start.gg status colours and FACEIT-style dense dark surfaces, in HostMyMatch colours."
+    },
+    {
+      "id": "P3-003",
+      "title": "R2a: threat model, local PostgreSQL, tenancy schema with RLS and proven isolation tests",
+      "phase": 3,
+      "milestone": "M3.2",
+      "priority": "P0",
+      "risk": "T3",
+      "status": "done",
+      "owner": "data-engineer",
+      "dependsOn": [
+        "P2-001"
+      ],
+      "acceptance": [
+        "Threat model with a test per mitigation",
+        "App role cannot read or write another tenant, even with a forged tenant id",
+        "Results append-only",
+        "Tests fail when the protection is removed"
+      ],
+      "evidence": [
+        "docs/security/threat-models/tenancy-and-identity.md",
+        "data/migrations/0001_tenancy.sql",
+        "data/tests/rls.test.ts",
+        "cmd: pnpm --filter @hostmymatch/db test → 13 passed",
+        "cmd: mutation check (membership removed from policy) → 2 targeted tests failed; restored → 13 passed"
+      ],
+      "risks": [
+        "Owner role hmm_migrator bypasses RLS by design; it must never be used by the API"
+      ],
+      "files": [
+        "data/",
+        "infrastructure/local/"
+      ],
+      "adrs": [
+        "0003",
+        "0004"
+      ],
+      "notes": "Self-review found the original policies did not require membership; fixed before first run."
     }
   ]
 }
