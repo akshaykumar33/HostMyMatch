@@ -5,6 +5,8 @@
   "description": "HostMyMatch core API: a NestJS modular monolith (ADR-0001, ADR-0002).",
   "type": "module",
   "scripts": {
+    "start": "node --import @swc-node/register/esm-register src/main.ts",
+    "migrate": "node ../../data/migrate.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
@@ -21,6 +23,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@swc-node/register": "1.12.1",
     "@swc/core": "1.16.32",
     "@types/node": "24.19.5",
     "@types/pg": "8.23.1",
