@@ -882,6 +882,47 @@
         "0006"
       ],
       "notes": "Found by tests: ambiguous column in accept_invitation; fixed with variable_conflict before release."
+    },
+    {
+      "id": "P3-005",
+      "title": "R2c: sign in with Keycloak, account page with organizations, members and invitations",
+      "phase": 3,
+      "milestone": "M3.2",
+      "priority": "P0",
+      "risk": "T3",
+      "status": "done",
+      "owner": "frontend-engineer",
+      "dependsOn": [
+        "P3-004"
+      ],
+      "acceptance": [
+        "Sign up and sign in through Keycloak with PKCE; tokens never reach the browser",
+        "Create an organization, invite by email, invited person joins with the role",
+        "Reused invitation refused; sign out ends the session"
+      ],
+      "evidence": [
+        "apps/web/src/lib/auth.ts",
+        "apps/web/e2e/auth.spec.ts",
+        "infrastructure/local/keycloak/hostmymatch-realm.json",
+        "cmd: HMM_E2E_AUTH=1 playwright test e2e/auth.spec.ts → 2 passed (desktop + Pixel 7) against real Keycloak, API and PostgreSQL",
+        "cmd: pnpm web:e2e → 20 passed, 2 skipped (auth needs services)"
+      ],
+      "risks": [
+        "Sessions live in server memory: they end on restart and need Valkey for more than one instance",
+        "Auth e2e is opt-in locally; CI does not run Keycloak yet",
+        "Tournaments still live in the browser; moving them to the API is next (R2d)"
+      ],
+      "files": [
+        "apps/web/src/lib/auth.ts",
+        "apps/web/src/app/account/",
+        "apps/web/src/app/auth/",
+        "apps/web/src/app/invite/",
+        "infrastructure/local/"
+      ],
+      "adrs": [
+        "0006"
+      ],
+      "notes": "Found by e2e: encrypted token cookie exceeded 4 KB and was dropped; moved tokens server-side."
     }
   ]
 }

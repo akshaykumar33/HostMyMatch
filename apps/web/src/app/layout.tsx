@@ -14,6 +14,7 @@ export const metadata: Metadata = {
 const nav = [
   { href: "/tournaments", label: "Tournaments" },
   { href: "/tournaments/new", label: "Create tournament" },
+  { href: "/account", label: "Account and organizations" },
 ];
 const showcase = [
   { href: "/c/world-cup-2022", label: "World Cup 2022 bracket" },
