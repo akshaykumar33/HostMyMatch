@@ -85,6 +85,21 @@ body {
 
 /* Custom classes live in the components layer so Tailwind utilities can override them. */
 @layer components {
+  /* EA-style headline: heavy, condensed, italic, uppercase. Headlines only, never labels. */
+  .headline {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 900;
+    font-stretch: 72%;
+    text-transform: uppercase;
+    line-height: 0.86;
+    letter-spacing: -0.01em;
+  }
+  /* Results ticker: one slow loop, paused on hover and for reduced motion. */
+  .ticker { animation: ticker 60s linear infinite; }
+  .ticker:hover { animation-play-state: paused; }
+  @keyframes ticker { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .ticker { animation: none; } }
   .tabular { font-variant-numeric: tabular-nums; }
 
   /* Saira, compressed and heavy: headlines. */

@@ -1,4 +1,6 @@
 "use client";
+import { Photo } from "@/components/photo";
+import { photoForSport } from "@/lib/photos";
 
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -46,9 +48,10 @@ export function TournamentView() {
 
   return (
     <div>
-      <header className="relative overflow-hidden border-b border-line bg-surface">
+      <header className="relative isolate overflow-hidden border-b border-line bg-surface">
+        <Photo photo={photoForSport(t.sport)} fade="left" priority />
         <TeamRibbon teams={t.participants.slice(0, 24)} className="absolute inset-x-0 top-0 h-1.5 opacity-90" />
-        <div aria-hidden className="absolute -right-16 top-0 hidden h-full w-[30%] bg-blue md:block" style={{ transform: "skewX(-12deg)" }} />
+        <div aria-hidden className="absolute -right-16 top-0 hidden h-full w-[30%] bg-blue/85 mix-blend-multiply md:block" style={{ transform: "skewX(-12deg)" }} />
         <div className="absolute right-8 top-1/2 hidden -translate-y-1/2 text-right md:block lg:right-16">
           <p className="score text-7xl text-white lg:text-8xl">{p.played}<span className="text-white/45">/{p.total}</span></p>
           <p className="kicker text-white/80">matches played</p>
@@ -59,7 +62,7 @@ export function TournamentView() {
             <span aria-hidden>/</span>
             <StatusChip status={statusOf(p.played, p.total)} />
           </div>
-          <h1 className="display mt-3 text-5xl font-black sm:text-6xl">{t.name}</h1>
+          <h1 className="headline mt-4 text-6xl text-white sm:text-7xl">{t.name}</h1>
           <p className="mt-2 text-ink-2">
             {t.game || "Any sport or game"}, {format.name}{t.settings.bestOf > 1 && t.format !== "roundRobin" && t.format !== "swiss" ? `, best of ${t.settings.bestOf}` : ""}, {t.participants.length} entrants
           </p>

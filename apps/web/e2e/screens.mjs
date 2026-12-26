@@ -6,10 +6,17 @@ const out = process.argv[2] ?? ".";
 const base = "http://localhost:3100";
 const browser = await chromium.launch({ channel: "chrome" });
 
+// Scroll through the page so lazy images load, then wait for the network to settle.
+async function settle(page) {
+  await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); } window.scrollTo(0, 0); });
+  await page.waitForLoadState("networkidle");
+  await page.waitForTimeout(600);
+}
+
 async function shoot(width, height, name, path, mobile = false) {
   const page = await browser.newPage({ viewport: { width, height }, isMobile: mobile, hasTouch: mobile });
   await page.goto(`${base}${path}`);
-  await page.waitForTimeout(1400);
+  await settle(page);
   await page.screenshot({ path: `${out}/${name}.png`, fullPage: true });
   await page.close();
 }
@@ -37,11 +44,13 @@ for (let i = 0; i < 6; i++) {
   await d.getByRole("button", { name: "Save result" }).click();
 }
 await page.getByRole("tab", { name: "Overview" }).click();
+await settle(page);
 await page.screenshot({ path: `${out}/tournament.png`, fullPage: true });
 await page.getByRole("tab", { name: "Bracket" }).click();
 await page.waitForTimeout(2200);
 await page.screenshot({ path: `${out}/bracket.png`, fullPage: true });
 const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 await phone.goto(page.url());
+await settle(phone);
 await phone.screenshot({ path: `${out}/tournament-phone.png`, fullPage: true });
 await browser.close();
