@@ -55,7 +55,7 @@ jobs:
         run: pnpm web:e2e
 
   database:
-    name: tenancy and row-level security
+    name: tenancy, permissions and api
     runs-on: ubuntu-latest
     timeout-minutes: 10
     services:
@@ -82,3 +82,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Migrate and prove tenant isolation (13 tests)
         run: pnpm --filter @hostmymatch/db test
+      - name: Permission matrix (44 tests)
+        run: pnpm --filter @hostmymatch/authorization test
+      - name: API end to end against the database (18 tests)
+        run: pnpm --filter @hostmymatch/core-api test

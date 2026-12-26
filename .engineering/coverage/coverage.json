@@ -147,16 +147,16 @@
       ],
       "productUseCase": "Core API for MVP",
       "track": "product",
-      "status": "designed",
+      "status": "implemented",
       "evidence": [
-        "docs/adr/0002-modular-monolith-first.md"
+        "services/core-api/src/app.module.ts"
       ],
       "aws": "ECS Fargate or a single EC2",
       "cost": "none locally",
       "learningObjectives": [
         "Defend monolith-first and name extraction criteria"
       ],
-      "gaps": "ADR proposed, not accepted"
+      "gaps": "Single module so far; module boundaries enforced by lint later"
     },
     {
       "id": "ARCH-MICROSERVICES",
@@ -374,14 +374,15 @@
       "technologies": [],
       "productUseCase": "Organizer, referee, captain per event",
       "track": "product",
-      "status": "designed",
+      "status": "tested",
       "evidence": [
-        "docs/adr/0005-authorization-model.md"
+        "packages/authorization/src/index.ts",
+        "packages/authorization/src/index.test.ts"
       ],
       "aws": "Verified Permissions (option)",
       "cost": "none locally",
       "learningObjectives": [],
-      "gaps": "ADR proposed"
+      "gaps": ""
     },
     {
       "id": "SEC-AUTHZ-REBAC",
@@ -447,14 +448,15 @@
       ],
       "productUseCase": "Player and organizer sign-in",
       "track": "product",
-      "status": "designed",
+      "status": "implemented",
       "evidence": [
-        "docs/adr/0006-identity-provider.md"
+        "services/core-api/src/auth.ts",
+        "services/core-api/test/api.test.ts"
       ],
       "aws": "Cognito",
       "cost": "Cognito has per-MAU pricing beyond its free tier (verify)",
       "learningObjectives": [],
-      "gaps": "ADR proposed"
+      "gaps": "Token verification done; Keycloak login, MFA and passkeys arrive in R2c"
     },
     {
       "id": "SEC-SECRET-SCANNING",
