@@ -4,7 +4,7 @@ import { BottomBar, TopBar } from "@/components/app-nav";
 import "./globals.css";
 
 // Saira (variable width and weight) for headlines and numerals; Inter Tight for the interface.
-const display = Saira({ variable: "--font-display", subsets: ["latin"], axes: ["wdth"] });
+const display = Saira({ variable: "--font-display", subsets: ["latin"], axes: ["wdth"], style: ["normal", "italic"] });
 const ui = Inter_Tight({ variable: "--font-ui", subsets: ["latin"] });
 
 export const metadata: Metadata = {
