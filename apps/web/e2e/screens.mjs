@@ -53,4 +53,7 @@ const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, isM
 await phone.goto(page.url());
 await settle(phone);
 await phone.screenshot({ path: `${out}/tournament-phone.png`, fullPage: true });
+await page.goto(`${base}/tournaments`);
+await settle(page);
+await page.screenshot({ path: `${out}/list.png`, fullPage: true });
 await browser.close();

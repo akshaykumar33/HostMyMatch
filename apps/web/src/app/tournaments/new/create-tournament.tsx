@@ -98,8 +98,8 @@ export function CreateTournament() {
             return (
               <label key={s.id} className={`relative flex cursor-pointer flex-col items-center gap-2 rounded-lg border px-2 py-4 text-center text-sm font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-volt ${on ? "border-volt bg-volt text-night" : "border-line bg-surface text-chalk hover:border-line-strong"}`}>
                 <input type="radio" name="sport" value={s.id} checked={on} onChange={() => pickSport(s)} className="sr-only" />
-                <Icon size={26} strokeWidth={on ? 2.4 : 1.8} aria-hidden />
-                {s.name}
+                <Icon size={28} strokeWidth={on ? 2.4 : 1.8} aria-hidden />
+                <span className="headline text-lg leading-none">{s.name}</span>
               </label>
             );
           })}
