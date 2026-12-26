@@ -12,3 +12,4 @@ Only the owner moves an ADR to `accepted`. Accepted ADRs are superseded, never r
 | [0005](0005-authorization-model.md) | Scoped RBAC in a single in-process authorization package | accepted | 2026-12-25 |
 | [0006](0006-identity-provider.md) | Keycloak via standard OIDC locally, IdP-agnostic application | accepted | 2026-12-25 |
 | [0007](0007-realtime-transport.md) | Server-Sent Events for live updates, Valkey pub/sub for fan-out | accepted | 2026-12-25 |
+| [0008](0008-sport-profiles.md) | Sport profiles as data over one sport-agnostic engine | accepted | 2026-12-26 |

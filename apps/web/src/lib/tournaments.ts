@@ -14,12 +14,15 @@ import {
   standings,
   swissPairings,
   swissStandings,
+  sportById,
+  validateSportResult,
   FIFA_GROUP_TIEBREAKERS,
   LEAGUE_TIEBREAKERS,
   type MatchResult,
   type Participant,
   type RoundRobinResult,
   type SwissResult,
+  type SportProfile,
 } from "@hostmymatch/competition-engine";
 
 export type Format = "single" | "double" | "roundRobin" | "groups" | "swiss";
@@ -45,6 +48,8 @@ export interface Tournament {
   id: string;
   name: string;
   game: string;
+  /** Sport profile id (ADR 0008). Absent on tournaments made before profiles existed. */
+  sport?: string;
   format: Format;
   settings: Settings;
   participants: Participant[];
@@ -70,9 +75,18 @@ export function toParticipants(names: string[]): Participant[] {
   }));
 }
 
-/** Validates a knockout-style result against the tournament's best-of setting. */
-export function checkSeries(t: Tournament, r: MatchResult) {
-  if (t.settings.bestOf > 1) assertBestOf(r, t.settings.bestOf);
+export const sportOf = (t: Tournament): SportProfile => sportById(t.sport);
+
+/** Validates a result: by the sport's rules when the tournament has a sport, else by best-of alone. */
+export function checkSeries(t: Tournament, r: MatchResult, knockout = true) {
+  if (t.sport) return validateSportResult(sportOf(t), r, { knockout, bestOf: knockout ? t.settings.bestOf : 1 });
+  if (knockout && t.settings.bestOf > 1) assertBestOf(r, t.settings.bestOf);
+}
+
+/** League points and tie-breaks: the sport's, or the original defaults for older tournaments. */
+function leagueRules(t: Tournament, fallback: typeof LEAGUE_TIEBREAKERS) {
+  if (t.sport) { const s = sportOf(t); return { tieBreakers: s.tieBreakers, points: s.points }; }
+  return { tieBreakers: fallback, points: { win: 3, draw: t.settings.pointsForDraw ? 1 : 0, loss: 0 } };
 }
 
 // ---------- derived views per format ----------
@@ -83,7 +97,7 @@ export function groupsOf(t: Tournament) {
     const ids = new Set(members.map((m) => m.id));
     const results = t.leagueResults.filter((r) => ids.has(r.home) && ids.has(r.away));
     const fixtures = roundRobinSchedule(members);
-    const table = standings(members, results, { tieBreakers: FIFA_GROUP_TIEBREAKERS, points: { win: 3, draw: 1, loss: 0 } });
+    const table = standings(members, results, t.sport ? leagueRules(t, FIFA_GROUP_TIEBREAKERS) : { tieBreakers: FIFA_GROUP_TIEBREAKERS, points: { win: 3, draw: 1, loss: 0 } });
     const done = results.length === fixtures.length;
     return { name: `Group ${String.fromCharCode(65 + g)}`, members, fixtures, results, table, done };
   });
@@ -97,10 +111,7 @@ export function derive(t: Tournament) {
       return { kind: "double" as const, state: resolveDoubleElimination(drawFromSeeds(t.participants), t.results, { grandFinalReset: t.settings.grandFinalReset }) };
     case "roundRobin": {
       const fixtures = roundRobinSchedule(t.participants);
-      const table = standings(t.participants, t.leagueResults, {
-        tieBreakers: LEAGUE_TIEBREAKERS,
-        points: { win: 3, draw: t.settings.pointsForDraw ? 1 : 0, loss: 0 },
-      });
+      const table = standings(t.participants, t.leagueResults, leagueRules(t, LEAGUE_TIEBREAKERS));
       return { kind: "roundRobin" as const, fixtures, table, results: t.leagueResults };
     }
     case "groups": {
