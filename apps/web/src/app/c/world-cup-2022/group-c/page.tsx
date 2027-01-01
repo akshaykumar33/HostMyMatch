@@ -12,14 +12,14 @@ const signed = (n: number) => (n > 0 ? `+${n}` : String(n));
 export default function GroupCPage() {
   return (
     <div>
-      <section className="relative overflow-hidden bg-cobalt text-white">
+      <section className="relative overflow-hidden bg-field text-field-ink">
         <div className="relative z-10 mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6 sm:pb-24 sm:pt-14">
-          <nav aria-label="Breadcrumb" className="text-sm text-white/75">
-            <Link href="/" className="hover:text-white">Home</Link> <span aria-hidden>/</span>{" "}
-            <Link href="/c/world-cup-2022" className="hover:text-white">World Cup 2022</Link> <span aria-hidden>/</span> Group C
+          <nav aria-label="Breadcrumb" className="text-sm text-field-ink">
+            <Link href="/" className="hover:underline">Home</Link> <span aria-hidden>/</span>{" "}
+            <Link href="/c/world-cup-2022" className="hover:underline">World Cup 2022</Link> <span aria-hidden>/</span> Group C
           </nav>
           <h1 className="anim-rise display mt-4 text-[clamp(3rem,9vw,7.5rem)] font-black">Group C</h1>
-          <p className="anim-rise mt-3 max-w-[52ch] text-lg text-white/85" style={{ animationDelay: "120ms" }}>
+          <p className="anim-rise mt-3 max-w-[52ch] text-lg text-field-ink" style={{ animationDelay: "120ms" }}>
             The group where Saudi Arabia beat Argentina, and Poland edged Mexico on goal difference to reach the knockouts.
           </p>
         </div>
@@ -57,7 +57,7 @@ export default function GroupCPage() {
                       <span className="flex items-center gap-3">
                         <TeamBadge team={row.participant} />
                         <span className="text-lg font-semibold">{row.participant.name}</span>
-                        {through && <span className="chip bg-signal px-2.5 py-0.5 text-xs font-bold text-[#14162b]">Through</span>}
+                        {through && <span className="chip bg-accent px-2.5 py-0.5 text-xs font-bold text-accent-ink">Through</span>}
                       </span>
                     </th>
                     {[row.played, row.won, row.drawn, row.lost, row.scoreFor, row.scoreAgainst].map((v, k) => (

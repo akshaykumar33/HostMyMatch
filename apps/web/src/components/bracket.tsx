@@ -92,7 +92,7 @@ function Champion({ team }: { team: Participant | null }) {
     );
   }
   return (
-    <div className="slab bg-signal px-5 py-5 text-[#14162b]">
+    <div className="slab bg-accent px-5 py-5 text-accent-ink">
       <p className="text-sm font-semibold">Champion</p>
       <div className="mt-2 flex flex-col items-start gap-2">
         <TeamBadge team={team} size="md" />
@@ -121,9 +121,9 @@ function MatchCell({
   );
   const ready = match.status === "ready" && onSelect;
   const ring = selected
-    ? "outline outline-[3px] outline-signal"
+    ? "outline outline-[3px] outline-accent-text"
     : ready
-      ? "outline outline-2 outline-cobalt"
+      ? "outline outline-2 outline-accent-text"
       : "";
   const base = `slab block w-full overflow-hidden bg-surface text-left shadow-[0_1px_0_var(--line-strong)] transition-transform hover:-translate-y-0.5 ${ring}`;
 

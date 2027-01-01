@@ -58,7 +58,7 @@ export default async function MatchPage({ params }: PageProps<"/c/world-cup-2022
         {isFinal ? (
           <section aria-labelledby="goals" className="mt-10">
             <h2 id="goals" className="display text-4xl font-black">Goals</h2>
-            <ol className="mt-4 border-l-4 border-cobalt">
+            <ol className="mt-4 border-l-4 border-accent-text">
               {goals.map((g, i) => {
                 const team = teamById(g.team) ?? null;
                 return (

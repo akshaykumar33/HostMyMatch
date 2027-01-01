@@ -1,37 +1,25 @@
-// Brand primitives (docs/design/design-system.md §2): the Speedline and the bracket-H mark.
+// The mark is an H drawn as a court seen from above: two sidelines, the net between them, and one
+// player on each side in diagonal service position. No single sport owns it.
 
-/** Three parallel bars at 12°, Blue into Volt. The one decorative device in the system. */
-export function Speedline({ className = "", animate = false }: { className?: string; animate?: boolean }) {
-  return (
-    <span aria-hidden className={`inline-flex gap-[18%] ${className}`}>
-      {["#3d5bff", "#8fb0ff", "#d4ff3a"].map((c, i) => (
-        <span
-          key={c}
-          className={`block h-full flex-1 ${animate ? "anim-sweep" : ""}`}
-          style={{ background: c, transform: "skewX(-12deg)", animationDelay: animate ? `${i * 90}ms` : undefined }}
-        />
-      ))}
-    </span>
-  );
-}
+/** The mark's geometry on a 40-unit square, shared with the icon files (scripts/icons.mjs). */
+export const MARK_PATH = "M7 9h5.5v8.4h15V9H33v22h-5.5v-8.4h-15V31H7z";
+export const MARK_DOTS = [[22.9, 12.1], [17.1, 27.9]] as const;
 
-/** The monogram: an H built from two facing brackets, the shape of a match. */
 export function Mark({ size = 32 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden className="shrink-0">
-      <rect width="32" height="32" rx="7" fill="#d4ff3a" />
-      <path d="M9 8h4v6h6V8h4v16h-4v-6h-6v6H9z" fill="#090b10" transform="skewX(-12) translate(3.4 0)" />
+    <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden className="shrink-0">
+      <rect width="40" height="40" rx="9" fill="var(--field)" />
+      <path d={MARK_PATH} fill="var(--field-ink)" />
+      {MARK_DOTS.map(([cx, cy]) => <circle key={cy} cx={cx} cy={cy} r="3.1" fill="var(--field-mark)" />)}
     </svg>
   );
 }
 
-export function Logo({ compact = false }: { compact?: boolean }) {
+export function Logo() {
   return (
     <span className="flex items-center gap-2.5">
-      <Mark size={compact ? 28 : 32} />
-      <span className="display text-[22px] leading-none">
-        HostMy<span className="text-volt">Match</span>
-      </span>
+      <Mark size={34} />
+      <span className="text-[19px] font-bold leading-none tracking-[-0.035em]">HostMyMatch</span>
     </span>
   );
 }

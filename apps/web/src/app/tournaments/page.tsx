@@ -9,8 +9,8 @@ export const metadata: Metadata = { title: "Tournaments" };
 export default function TournamentsPage() {
   return (
     <>
-      <PageHero photo="stadium" title="Tournaments" lead="Everything you are running or playing in. Open one to report scores and follow the bracket.">
-        <Link href="/tournaments/new" className="chip inline-flex h-12 items-center gap-2 bg-volt px-7 font-bold text-night hover:brightness-95">
+      <PageHero title="Tournaments" lead="Everything you are running or playing in. Open one to report scores and follow the bracket.">
+        <Link href="/tournaments/new" className="btn btn-lg btn-field">
           Create tournament <ArrowRight size={18} aria-hidden />
         </Link>
       </PageHero>

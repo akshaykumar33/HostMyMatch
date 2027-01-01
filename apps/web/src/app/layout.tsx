@@ -1,32 +1,48 @@
 import type { Metadata, Viewport } from "next";
-import { Inter_Tight, Saira } from "next/font/google";
+import { Anybody, Big_Shoulders, Bricolage_Grotesque, Familjen_Grotesk, Instrument_Sans, Saira } from "next/font/google";
 import { BottomBar, TopBar } from "@/components/app-nav";
+import { MotionProvider } from "@/components/motion-provider";
+import { BOOT_SCRIPT, DEFAULT_THEME } from "@/lib/themes";
 import "./globals.css";
 
-// Saira (variable width and weight) for headlines and numerals; Inter Tight for the interface.
-const display = Saira({ variable: "--font-display", subsets: ["latin"], axes: ["wdth"], style: ["normal", "italic"] });
-const ui = Inter_Tight({ variable: "--font-ui", subsets: ["latin"] });
+// One interface font, plus one headline font per theme. Only the default theme's headline font is
+// preloaded; the browser downloads the others the first time a page uses them.
+const ui = Instrument_Sans({ variable: "--font-ui", subsets: ["latin"] });
+const court = Anybody({ variable: "--font-court", subsets: ["latin"], axes: ["wdth"], style: ["normal", "italic"] });
+const mat = Familjen_Grotesk({ variable: "--font-mat", subsets: ["latin"], preload: false });
+const stadium = Saira({ variable: "--font-stadium", subsets: ["latin"], axes: ["wdth"], style: ["normal", "italic"], preload: false });
+const arena = Big_Shoulders({ variable: "--font-arena", subsets: ["latin"], preload: false });
+const board = Bricolage_Grotesque({ variable: "--font-board", subsets: ["latin"], axes: ["wdth"], preload: false });
+const fonts = [ui, court, mat, stadium, arena, board].map((f) => f.variable).join(" ");
 
 export const metadata: Metadata = {
   title: { default: "HostMyMatch", template: "%s | HostMyMatch" },
-  description: "Host tournaments, casual matches and venue bookings for every sport and esport.",
+  description: "Run badminton, martial arts and team sport tournaments: draws, brackets, tables and scores for every sport and esport.",
+  applicationName: "HostMyMatch",
+  appleWebApp: { capable: true, title: "HostMyMatch", statusBarStyle: "default" },
 };
 
-export const viewport: Viewport = { themeColor: "#090b10", width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#07201a", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${ui.variable} h-full antialiased`}>
+    // The boot script sets the saved mode and theme before React loads, hence suppressHydrationWarning.
+    <html lang="en" data-mode="dark" data-theme={DEFAULT_THEME} suppressHydrationWarning className={`${fonts} h-full antialiased`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
+      </head>
       <body className="min-h-full">
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-volt focus:px-4 focus:py-2 focus:text-night">
-          Skip to content
-        </a>
-        <TopBar />
-        <main id="main" className="min-w-0 pb-24 md:pb-0">{children}</main>
-        <footer className="hidden border-t border-line md:block">
-          <p className="mx-auto max-w-7xl px-6 py-6 text-sm text-fog">Prototype. Real results always show their source.</p>
-        </footer>
-        <BottomBar />
+        <MotionProvider>
+          <a href="#main" className="btn btn-accent sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60]">
+            Skip to content
+          </a>
+          <TopBar />
+          <main id="main" className="min-w-0">{children}</main>
+          <footer className="border-t border-line pb-28 md:pb-0">
+            <p className="mx-auto max-w-7xl px-4 py-6 text-sm text-ink-3 sm:px-6">HostMyMatch is a prototype. Real results always show their source.</p>
+          </footer>
+          <BottomBar />
+        </MotionProvider>
       </body>
     </html>
   );

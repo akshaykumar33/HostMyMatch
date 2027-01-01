@@ -4,7 +4,6 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { can, canGrant, isRole, type Role } from "@hostmymatch/authorization";
 import { ApiError, api, getSession, hasExpiredSession } from "@/lib/auth";
-import { Photo } from "@/components/photo";
 import { CreateOrgForm, InviteForm } from "./forms";
 
 export const metadata: Metadata = { title: "Account" };
@@ -14,8 +13,7 @@ type Member = { id: string; name: string; email: string; role: Role };
 
 export default function AccountPage(props: PageProps<"/account">) {
   return (
-    <div className="relative isolate">
-      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-80 overflow-hidden"><Photo photo="tennis" fade="bottom" /></div>
+    <div>
       <div className="mx-auto max-w-5xl px-4 pb-16 pt-14 sm:px-8">
       <Suspense fallback={<p className="text-ink-3">Loading your account…</p>}>
         <Account searchParams={props.searchParams} />
@@ -32,10 +30,10 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
     if (await hasExpiredSession()) redirect("/auth/refresh?next=/account");
     return (
       <section className="mx-auto max-w-lg py-16 text-center">
-        <h1 className="headline text-6xl text-white sm:text-7xl">Sign in</h1>
+        <h1 className="headline text-6xl sm:text-7xl">Sign in</h1>
         <p className="mt-3 text-ink-2">Create an organization, invite your co-organizers and scorers, and keep tournaments safe in your account.</p>
-        {params.error && <p role="alert" className="mt-4 font-semibold text-attention">Sign-in did not complete. Please try again.</p>}
-        <Link href="/auth/login?next=/account" className="chip mt-8 inline-flex h-12 items-center bg-volt px-8 font-bold text-night">Sign in or create an account</Link>
+        {params.error && <p role="alert" className="mt-4 font-semibold text-danger">Sign-in did not complete. Please try again.</p>}
+        <Link href="/auth/login?next=/account" className="chip mt-8 inline-flex h-12 items-center bg-accent px-8 font-bold text-accent-ink">Sign in or create an account</Link>
         <p className="mt-4 text-sm text-ink-3">Sign-in is handled by Keycloak. HostMyMatch never sees your password.</p>
       </section>
     );
@@ -46,7 +44,7 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
     me = await api<Me>("/me");
   } catch (e) {
     if (e instanceof ApiError && e.status === 401) redirect("/auth/refresh?next=/account");
-    return <p role="alert" className="font-semibold text-attention">The HostMyMatch API is not reachable. Start it with: pnpm --filter @hostmymatch/core-api start</p>;
+    return <p role="alert" className="font-semibold text-danger">The HostMyMatch API is not reachable. Start it with: pnpm --filter @hostmymatch/core-api start</p>;
   }
 
   const members = await Promise.all(
@@ -57,11 +55,11 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
     <div className="grid gap-10">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="headline text-6xl text-white sm:text-7xl">Account</h1>
+          <h1 className="headline text-6xl sm:text-7xl">Account</h1>
           <p className="mt-1 text-ink-2">Signed in as <b className="text-ink">{me.user.name}</b> ({me.user.email})</p>
         </div>
         <form action="/auth/logout" method="post">
-          <button className="h-10 rounded-md border border-line-strong px-4 text-sm font-semibold hover:border-attention">Sign out</button>
+          <button className="h-10 rounded-md border border-line-strong px-4 text-sm font-semibold hover:border-danger">Sign out</button>
         </form>
       </header>
 

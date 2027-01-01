@@ -26,7 +26,7 @@ async function Invite({ searchParams }: { searchParams: PageProps<"/invite">["se
       <h1 className="display text-5xl font-black">You are invited</h1>
       <p className="mt-3 text-ink-2">Someone invited you to help run their tournaments on HostMyMatch.</p>
       {error === "invalid" && (
-        <p role="alert" className="mt-4 font-semibold text-attention">
+        <p role="alert" className="mt-4 font-semibold text-danger">
           This invitation is invalid, already used, expired, or was sent to a different email than the one you signed in with.
         </p>
       )}
@@ -34,10 +34,10 @@ async function Invite({ searchParams }: { searchParams: PageProps<"/invite">["se
         <form action={acceptInvitation} className="mt-8">
           <input type="hidden" name="token" value={t} />
           <p className="mb-4 text-sm text-ink-3">Signed in as {session.email}</p>
-          <button className="chip h-12 bg-signal px-8 font-bold text-[#14162b]">Join the organization</button>
+          <button className="chip h-12 bg-accent px-8 font-bold text-accent-ink">Join the organization</button>
         </form>
       ) : (
-        <Link href={`/auth/login?next=${encodeURIComponent(`/invite?token=${t}`)}`} className="chip mt-8 inline-flex h-12 items-center bg-signal px-8 font-bold text-[#14162b]">
+        <Link href={`/auth/login?next=${encodeURIComponent(`/invite?token=${t}`)}`} className="chip mt-8 inline-flex h-12 items-center bg-accent px-8 font-bold text-accent-ink">
           Sign in to accept
         </Link>
       )}

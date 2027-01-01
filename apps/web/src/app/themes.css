@@ -1,0 +1,273 @@
+/*
+  Theme packs (ADR-0009). Each theme states its light (--l-*) and dark (--d-*) values once; the mode blocks
+  at the end choose between them. Any element can carry data-theme (wear another sport) or
+  data-mode="dark" (a photo or floodlit scene that stays dark in light mode).
+  Contrast is checked by scripts/contrast.mjs.
+*/
+
+/* Deep court green, shuttle white, line yellow. */
+:root, [data-theme="court"] {
+  --d-ground: #07201a;
+  --d-surface: #0c2b23;
+  --d-surface-2: #133a30;
+  --d-surface-3: #1c4b3e;
+  --d-line: #1b4337;
+  --d-line-strong: #5b8a7b;
+  --d-ink: #f4f7f1;
+  --d-ink-2: #b5cbc1;
+  --d-ink-3: #8fab9f;
+  --d-accent: #ffd84a;
+  --d-accent-ink: #10231c;
+  --d-accent-text: #ffd84a;
+  --l-ground: #f1f5ee;
+  --l-surface: #ffffff;
+  --l-surface-2: #e4ebe0;
+  --l-surface-3: #d3ded0;
+  --l-line: #d0dbcd;
+  --l-line-strong: #7d9488;
+  --l-ink: #0b2a21;
+  --l-ink-2: #40574d;
+  --l-ink-3: #566c61;
+  --l-accent: #0b6b4e;
+  --l-accent-ink: #ffffff;
+  --l-accent-text: #0b6b4e;
+  --field: #0e6b4f;
+  --field-ink: #f4f7f1;
+  --field-mark: #ffd84a;
+  --display-font: var(--font-court);
+  --display-style: italic;
+  --display-case: uppercase;
+  --display-stretch: 88%;
+  --display-weight: 850;
+  --display-tracking: -0.015em;
+  --display-leading: 0.88;
+  --r-ctl: 6px;
+  --r-card: 10px;
+  --show-court: block;
+  --show-mat: none;
+  --show-stadium: none;
+  --show-arena: none;
+  --show-board: none;
+}
+
+/* Ink, undyed cloth, fresh tatami. */
+[data-theme="mat"] {
+  --d-ground: #111216;
+  --d-surface: #1a1c21;
+  --d-surface-2: #25282f;
+  --d-surface-3: #343841;
+  --d-line: #2a2d35;
+  --d-line-strong: #757b88;
+  --d-ink: #f1f2ee;
+  --d-ink-2: #bfc2c4;
+  --d-ink-3: #969ba2;
+  --d-accent: #c7cf6e;
+  --d-accent-ink: #15170a;
+  --d-accent-text: #c7cf6e;
+  --l-ground: #edefeb;
+  --l-surface: #ffffff;
+  --l-surface-2: #e0e3de;
+  --l-surface-3: #cfd3cc;
+  --l-line: #cdd1ca;
+  --l-line-strong: #80857f;
+  --l-ink: #15171a;
+  --l-ink-2: #464a4e;
+  --l-ink-3: #5c6165;
+  --l-accent: #15171a;
+  --l-accent-ink: #ffffff;
+  --l-accent-text: #15171a;
+  --field: #c7cf6e;
+  --field-ink: #15170a;
+  --field-mark: #15170a;
+  --display-font: var(--font-mat);
+  --display-style: normal;
+  --display-case: none;
+  --display-stretch: 100%;
+  --display-weight: 700;
+  --display-tracking: -0.035em;
+  --display-leading: 0.92;
+  --r-ctl: 0px;
+  --r-card: 0px;
+  --show-court: none;
+  --show-mat: block;
+  --show-stadium: none;
+  --show-arena: none;
+  --show-board: none;
+}
+
+/* Floodlit night, pitch-side blue, volt. */
+[data-theme="stadium"] {
+  --d-ground: #090c17;
+  --d-surface: #12172a;
+  --d-surface-2: #1b223b;
+  --d-surface-3: #28314f;
+  --d-line: #20283f;
+  --d-line-strong: #707da3;
+  --d-ink: #f3f5fb;
+  --d-ink-2: #b2bbd3;
+  --d-ink-3: #8c97b5;
+  --d-accent: #d4ff3a;
+  --d-accent-ink: #10150a;
+  --d-accent-text: #d4ff3a;
+  --l-ground: #f1f3f9;
+  --l-surface: #ffffff;
+  --l-surface-2: #e3e7f2;
+  --l-surface-3: #d1d8e9;
+  --l-line: #d0d6e6;
+  --l-line-strong: #7f8aa8;
+  --l-ink: #0d1430;
+  --l-ink-2: #434d6e;
+  --l-ink-3: #59638a;
+  --l-accent: #2b45d8;
+  --l-accent-ink: #ffffff;
+  --l-accent-text: #2b45d8;
+  --field: #2b45d8;
+  --field-ink: #ffffff;
+  --field-mark: #d4ff3a;
+  --display-font: var(--font-stadium);
+  --display-style: italic;
+  --display-case: uppercase;
+  --display-stretch: 74%;
+  --display-weight: 850;
+  --display-tracking: -0.01em;
+  --display-leading: 0.88;
+  --r-ctl: 8px;
+  --r-card: 14px;
+  --show-court: none;
+  --show-mat: none;
+  --show-stadium: block;
+  --show-arena: none;
+  --show-board: none;
+}
+
+/* Dark hall, plum stage, hot light. */
+[data-theme="arena"] {
+  --d-ground: #150d19;
+  --d-surface: #201526;
+  --d-surface-2: #2d1f35;
+  --d-surface-3: #3f2d49;
+  --d-line: #34243d;
+  --d-line-strong: #8d729b;
+  --d-ink: #f8f1f8;
+  --d-ink-2: #cbb7cf;
+  --d-ink-3: #a48dab;
+  --d-accent: #ff835c;
+  --d-accent-ink: #240d06;
+  --d-accent-text: #ff835c;
+  --l-ground: #f7f2f6;
+  --l-surface: #ffffff;
+  --l-surface-2: #ede3ec;
+  --l-surface-3: #dfd0de;
+  --l-line: #dccfdb;
+  --l-line-strong: #947f95;
+  --l-ink: #2a1230;
+  --l-ink-2: #5d4661;
+  --l-ink-3: #725a76;
+  --l-accent: #a62a4e;
+  --l-accent-ink: #ffffff;
+  --l-accent-text: #a62a4e;
+  --field: #5b1e6e;
+  --field-ink: #fbf3fb;
+  --field-mark: #ff835c;
+  --display-font: var(--font-arena);
+  --display-style: normal;
+  --display-case: uppercase;
+  --display-stretch: 100%;
+  --display-weight: 850;
+  --display-tracking: 0em;
+  --display-leading: 0.86;
+  --r-ctl: 999px;
+  --r-card: 22px;
+  --show-court: none;
+  --show-mat: none;
+  --show-stadium: none;
+  --show-arena: block;
+  --show-board: none;
+}
+
+/* Walnut and maple. */
+[data-theme="board"] {
+  --d-ground: #18110d;
+  --d-surface: #241a14;
+  --d-surface-2: #32251c;
+  --d-surface-3: #463529;
+  --d-line: #3a2b21;
+  --d-line-strong: #8f745f;
+  --d-ink: #f6eee6;
+  --d-ink-2: #cfbba9;
+  --d-ink-3: #a8917d;
+  --d-accent: #eab676;
+  --d-accent-ink: #22140a;
+  --d-accent-text: #eab676;
+  --l-ground: #f2ede7;
+  --l-surface: #ffffff;
+  --l-surface-2: #e8dfd6;
+  --l-surface-3: #d8cabd;
+  --l-line: #d6cabe;
+  --l-line-strong: #8f7e6f;
+  --l-ink: #2b1a10;
+  --l-ink-2: #5c493c;
+  --l-ink-3: #6f5b4d;
+  --l-accent: #7a3e1d;
+  --l-accent-ink: #ffffff;
+  --l-accent-text: #7a3e1d;
+  --field: #7a3e1d;
+  --field-ink: #fbf3ea;
+  --field-mark: #eab676;
+  --display-font: var(--font-board);
+  --display-style: normal;
+  --display-case: none;
+  --display-stretch: 88%;
+  --display-weight: 750;
+  --display-tracking: -0.03em;
+  --display-leading: 0.94;
+  --r-ctl: 6px;
+  --r-card: 8px;
+  --show-court: none;
+  --show-mat: none;
+  --show-stadium: none;
+  --show-arena: none;
+  --show-board: block;
+}
+
+/* ---------- mode ---------- */
+[data-mode="light"], [data-mode="light"] [data-theme] {
+  color-scheme: light;
+  --ground: var(--l-ground);
+  --surface: var(--l-surface);
+  --surface-2: var(--l-surface-2);
+  --surface-3: var(--l-surface-3);
+  --line: var(--l-line);
+  --line-strong: var(--l-line-strong);
+  --ink: var(--l-ink);
+  --ink-2: var(--l-ink-2);
+  --ink-3: var(--l-ink-3);
+  --accent: var(--l-accent);
+  --accent-ink: var(--l-accent-ink);
+  --accent-text: var(--l-accent-text);
+  --win: #09683a;
+  --upcoming: #2a51c9;
+  --danger: #b3261e;
+  --final: #5b6470;
+}
+
+/* Last, so a dark scene wins inside a light page. */
+[data-mode="dark"], [data-mode="dark"] [data-theme] {
+  color-scheme: dark;
+  --ground: var(--d-ground);
+  --surface: var(--d-surface);
+  --surface-2: var(--d-surface-2);
+  --surface-3: var(--d-surface-3);
+  --line: var(--d-line);
+  --line-strong: var(--d-line-strong);
+  --ink: var(--d-ink);
+  --ink-2: var(--d-ink-2);
+  --ink-3: var(--d-ink-3);
+  --accent: var(--d-accent);
+  --accent-ink: var(--d-accent-ink);
+  --accent-text: var(--d-accent-text);
+  --win: #5fdc98;
+  --upcoming: #a3b8ff;
+  --danger: #ff8f8a;
+  --final: #a7afba;
+}

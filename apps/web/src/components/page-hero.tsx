@@ -1,19 +1,20 @@
 import type { ReactNode } from "react";
-import { Speedline } from "./brand";
-import { Photo } from "./photo";
-import type { PhotoKey } from "@/lib/photos";
+import type { ThemeId } from "@/lib/themes";
+import { FieldArt } from "./field-art";
 
-/** The page header used across the app: photo, Speedline, a heavy italic headline, then actions. */
-export function PageHero({ photo, title, lead, children, size = "md" }: {
-  photo: PhotoKey; title: ReactNode; lead?: ReactNode; children?: ReactNode; size?: "md" | "lg";
+/** The page header used across the app: the theme's field colour, its playing surface and a headline. */
+export function PageHero({ title, lead, children, above, theme }: {
+  title: ReactNode; lead?: ReactNode; children?: ReactNode; above?: ReactNode; theme?: ThemeId | undefined;
 }) {
   return (
-    <header className="relative isolate overflow-hidden border-b border-line">
-      <Photo photo={photo} fade="left" priority />
-      <div className={`relative mx-auto max-w-7xl px-4 sm:px-6 ${size === "lg" ? "pb-14 pt-24" : "pb-10 pt-14"}`}>
-        <Speedline className="h-2.5 w-20" />
-        <h1 className={`headline mt-5 text-white ${size === "lg" ? "text-6xl sm:text-8xl" : "text-5xl sm:text-7xl"}`}>{title}</h1>
-        {lead && <p className="mt-3 max-w-[54ch] text-lg text-chalk/85">{lead}</p>}
+    <header data-theme={theme} className="relative isolate overflow-hidden bg-field text-field-ink">
+      <div className="field-fade absolute inset-0 -z-10">
+        <FieldArt {...(theme ? { theme } : {})} className="field-tilt absolute right-[-45%] top-[58%] w-[150%] -translate-y-1/2 sm:right-[-10%] sm:top-1/2 sm:w-[min(58rem,80%)]" />
+      </div>
+      <div className="mx-auto max-w-7xl px-4 pb-10 pt-12 sm:px-6 sm:pb-14 sm:pt-16">
+        {above}
+        <h1 className="headline max-w-[14ch] text-5xl sm:text-7xl lg:text-8xl">{title}</h1>
+        {lead && <p className="mt-4 max-w-[48ch] text-lg">{lead}</p>}
         {children && <div className="mt-7 flex flex-wrap gap-3">{children}</div>}
       </div>
     </header>

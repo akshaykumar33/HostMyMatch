@@ -1023,6 +1023,44 @@
       ],
       "adrs": [],
       "notes": "Step 1 of the sport themes revamp. Next: visual options for the owner to pick."
+    },
+    {
+      "id": "P3-008",
+      "title": "Theme system: five sport themes, light and dark mode, new logo, icons and app shell",
+      "phase": 3,
+      "milestone": "M3.1",
+      "priority": "P1",
+      "risk": "T1",
+      "status": "done",
+      "owner": "ux-designer",
+      "dependsOn": [
+        "P3-007"
+      ],
+      "acceptance": [
+        "Five themes in light and dark pass WCAG AA contrast by script",
+        "Visitors choose light, dark or automatic and a theme; the choice applies before first paint",
+        "New mark, favicon and opaque 180 px Apple touch icon",
+        "Existing e2e tests pass on desktop and phone"
+      ],
+      "evidence": [
+        "docs/adr/0009-theme-system.md",
+        "apps/web/src/app/themes.css",
+        "apps/web/scripts/contrast.mjs",
+        "cmd: node scripts/contrast.mjs -> 5 themes, 270 checks, 0 failures",
+        "cmd: playwright test --workers=4 -> 26 passed, 2 skipped"
+      ],
+      "risks": [
+        "No trademark search for the new mark (D9)",
+        "No user has reviewed the themes"
+      ],
+      "files": [
+        "apps/web/src/",
+        "apps/web/scripts/"
+      ],
+      "adrs": [
+        "0009"
+      ],
+      "notes": "Owner left the logo and theme choices to the agents."
     }
   ]
 }
