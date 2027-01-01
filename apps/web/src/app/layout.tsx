@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { ViewTransition } from "react";
-import { Anybody, Big_Shoulders, Bricolage_Grotesque, Familjen_Grotesk, Instrument_Sans, Saira } from "next/font/google";
+import { Anybody, Baloo_2, Big_Shoulders, Bricolage_Grotesque, Familjen_Grotesk, Fredoka, Instrument_Sans, Saira } from "next/font/google";
 import { BottomBar, TopBar } from "@/components/app-nav";
 import { MotionProvider } from "@/components/motion-provider";
 import { BOOT_SCRIPT, DEFAULT_THEME } from "@/lib/themes";
@@ -14,7 +14,9 @@ const mat = Familjen_Grotesk({ variable: "--font-mat", subsets: ["latin"], prelo
 const stadium = Saira({ variable: "--font-stadium", subsets: ["latin"], axes: ["wdth"], style: ["normal", "italic"], preload: false });
 const arena = Big_Shoulders({ variable: "--font-arena", subsets: ["latin"], preload: false });
 const board = Bricolage_Grotesque({ variable: "--font-board", subsets: ["latin"], axes: ["wdth"], preload: false });
-const fonts = [ui, court, mat, stadium, arena, board].map((f) => f.variable).join(" ");
+const cloud = Fredoka({ variable: "--font-cloud", subsets: ["latin"], preload: false });
+const candy = Baloo_2({ variable: "--font-candy", subsets: ["latin"], preload: false });
+const fonts = [ui, court, mat, stadium, arena, board, cloud, candy].map((f) => f.variable).join(" ");
 
 export const metadata: Metadata = {
   title: { default: "HostMyMatch", template: "%s | HostMyMatch" },
@@ -28,11 +30,11 @@ export const viewport: Viewport = { themeColor: "#07201a", width: "device-width"
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // The boot script sets the saved mode and theme before React loads, hence suppressHydrationWarning.
-    <html lang="en" data-mode="dark" data-theme={DEFAULT_THEME} suppressHydrationWarning className={`${fonts} h-full antialiased`}>
+    <html lang="en" data-mode="dark" data-theme={DEFAULT_THEME} suppressHydrationWarning className={`${fonts} antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
       </head>
-      <body className="min-h-full">
+      <body className="min-h-dvh">
         <MotionProvider>
           <a href="#main" className="btn btn-accent sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60]">
             Skip to content

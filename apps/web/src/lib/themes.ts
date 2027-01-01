@@ -1,4 +1,4 @@
-// The five looks of HostMyMatch (ADR-0009). A theme is data: colours, type and shape live as CSS custom
+// The looks of HostMyMatch (ADR-0009). A theme is data: colours, type and shape live as CSS custom
 // properties in src/app/themes.css under [data-theme]; this file names them and maps sports to them.
 
 export const THEMES = [
@@ -7,6 +7,8 @@ export const THEMES = [
   { id: "stadium", name: "Stadium", hint: "Team sports" },
   { id: "arena", name: "Arena", hint: "Esports" },
   { id: "board", name: "Board", hint: "Chess and carrom" },
+  { id: "cloud", name: "Cloud", hint: "Soft and sunny" },
+  { id: "candy", name: "Candy", hint: "Sweet and playful" },
 ] as const;
 
 export type ThemeId = (typeof THEMES)[number]["id"];

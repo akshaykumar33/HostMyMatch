@@ -2,6 +2,7 @@
 
 import { useId } from "react";
 import { Monitor, Moon, Palette, Sun, X } from "lucide-react";
+import { FieldArt } from "./field-art";
 import { setAppearance, useAppearance } from "@/lib/appearance";
 import { THEMES, type Mode } from "@/lib/themes";
 
@@ -21,7 +22,7 @@ export function AppearanceMenu() {
         <Palette size={20} aria-hidden />
       </button>
       <div id={id} popover="auto" aria-label="Appearance"
-        className="sheet fixed inset-x-3 bottom-3 top-auto m-0 w-auto rounded-3xl border border-line bg-surface p-5 text-ink shadow-2xl md:inset-x-auto md:bottom-auto md:right-6 md:top-[72px] md:w-[22rem]">
+        className="sheet fixed max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain inset-x-3 bottom-3 top-auto m-0 w-auto rounded-3xl border border-line bg-surface p-5 text-ink shadow-2xl md:inset-x-auto md:bottom-auto md:right-6 md:top-[72px] md:w-[22rem]">
         <div className="flex items-center justify-between">
           <p className="text-lg font-bold">Appearance</p>
           <button type="button" popoverTarget={id} popoverTargetAction="hide" aria-label="Close" className="btn -mr-3 -mt-2 aspect-square !px-0 text-ink-2"><X size={20} aria-hidden /></button>
@@ -40,18 +41,18 @@ export function AppearanceMenu() {
         <fieldset className="mt-5">
           <legend className="text-sm font-semibold">Theme</legend>
           <p className="text-sm text-ink-3">Sport pages and tournaments wear their own.</p>
-          <div className="mt-3 grid gap-1">
+          <div className="mt-3 grid grid-cols-2 gap-2">
             {THEMES.map((t) => (
-              <label key={t.id} className="flex min-h-14 items-center gap-3 rounded-2xl px-2 hover:bg-surface-2 has-[:checked]:bg-surface-2 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-accent-text">
-                <input type="radio" name={`${id}-theme`} checked={theme === t.id} onChange={() => setAppearance({ theme: t.id })} className="peer sr-only" />
-                <span data-theme={t.id} aria-hidden className="grid h-10 w-14 shrink-0 place-items-center bg-field text-field-ink" style={{ borderRadius: "min(var(--r-card), 12px)" }}>
-                  <span className="headline text-lg !leading-none">Aa</span>
+              <label key={t.id} className="press relative grid gap-2 rounded-2xl border-2 border-transparent p-1.5 hover:bg-surface-2 has-[:checked]:border-accent-text has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent-text">
+                <input type="radio" name={`${id}-theme`} checked={theme === t.id} onChange={() => setAppearance({ theme: t.id })} className="sr-only" />
+                <span data-theme={t.id} aria-hidden className="relative flex h-16 items-end overflow-hidden rounded-xl bg-field px-2.5 pb-1.5 text-field-ink">
+                  <FieldArt theme={t.id} className="absolute -right-4 -top-2 w-28 opacity-70" />
+                  <span className="headline relative text-2xl !leading-none">Aa</span>
                 </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-semibold">{t.name}</span>
-                  <span className="block text-sm text-ink-3">{t.hint}</span>
+                <span className="px-1 pb-0.5">
+                  <span className="block text-sm font-semibold">{t.name}</span>
+                  <span className="block text-xs text-ink-3">{t.hint}</span>
                 </span>
-                <span aria-hidden className="mr-1 hidden size-2.5 rounded-full bg-accent-text peer-checked:block" />
               </label>
             ))}
           </div>

@@ -60,7 +60,7 @@ export default function Home() {
         <ul className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
           {sports.map((s) => (
             <li key={s.id} data-theme={themeForFamily(s.family)}>
-              <Link href={`/sports/${s.id}`} className="group flex h-full min-h-32 flex-col justify-between gap-5 rounded-card bg-field p-4 text-field-ink">
+              <Link href={`/sports/${s.id}`} className="card-hover press group flex h-full min-h-32 flex-col justify-between gap-5 rounded-card border border-transparent bg-field p-4 text-field-ink">
                 <SportIcon sport={s.id} size={36} className="transition-transform duration-300 ease-[var(--ease-spring)] group-hover:-translate-y-1 motion-reduce:transform-none" />
                 <span className="headline text-2xl">{s.name}</span>
               </Link>

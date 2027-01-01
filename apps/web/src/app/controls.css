@@ -1,0 +1,150 @@
+/*
+  Native controls, dressed by the theme (docs/design/design-system.md §7).
+  They stay real HTML controls: keyboard, screen reader and form behaviour come from the browser.
+*/
+@layer components {
+  /* ---------- text inputs ---------- */
+  .field {
+    min-height: 50px;
+    width: 100%;
+    padding-inline: 1rem;
+    border: 1.5px solid var(--line-strong);
+    border-radius: min(var(--r-ctl), 16px);
+    background: var(--surface);
+    color: var(--ink);
+    caret-color: var(--accent-text);
+    transition: border-color 150ms ease-out, box-shadow 150ms ease-out, background-color 150ms ease-out;
+  }
+  .field::placeholder { color: var(--ink-3); opacity: 1; }
+  .field:hover { border-color: var(--ink-3); }
+  .field:focus-visible {
+    outline: none;
+    border-color: var(--accent-text);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent-text) 28%, transparent);
+  }
+  .field:user-invalid { border-color: var(--danger); }
+  textarea.field { field-sizing: content; min-height: 11rem; max-height: 26rem; resize: vertical; }
+
+  /* ---------- dropdown ---------- */
+  select.field {
+    appearance: none;
+    padding-right: 2.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%), linear-gradient(-45deg, transparent 50%, var(--ink-2) 50%);
+    background-position: right 1.3rem center, right 0.95rem center;
+    background-size: 6px 6px;
+    background-repeat: no-repeat;
+  }
+  /* Chrome, Edge and Safari 27 let the open list follow the theme. Others keep their own list. */
+  @supports (appearance: base-select) {
+    select.field, select.field::picker(select) { appearance: base-select; }
+    select.field { display: flex; align-items: center; padding-right: 0.5rem; background-image: none; }
+    select.field::picker-icon {
+      content: "";
+      width: 30px;
+      height: 30px;
+      margin-left: auto;
+      border-radius: 50%;
+      background: var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a94a0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") center / 18px no-repeat;
+      transition: rotate 320ms var(--ease-spring);
+    }
+    select.field:open::picker-icon { rotate: 180deg; }
+    select.field::picker(select) {
+      margin-block: 8px;
+      padding: 6px;
+      max-height: 20rem;
+      border: 1px solid var(--line);
+      border-radius: min(var(--r-card), 20px);
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 24px 60px -16px rgb(0 0 0 / 0.45);
+      opacity: 0;
+      transform: translateY(-8px) scale(0.98);
+      transform-origin: top;
+      transition: opacity 140ms ease-out, transform 260ms var(--ease-out-firm), display 140ms allow-discrete, overlay 140ms allow-discrete;
+    }
+    select.field:open::picker(select) { opacity: 1; transform: none; }
+    @starting-style { select.field:open::picker(select) { opacity: 0; transform: translateY(-8px) scale(0.98); } }
+    select.field option {
+      min-height: 44px;
+      padding-inline: 0.75rem;
+      border-radius: min(var(--r-ctl), 14px);
+      font-weight: 550;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    select.field option:hover, select.field option:focus-visible { background: var(--surface-2); outline: none; }
+    select.field option:focus-visible { box-shadow: inset 0 0 0 2px var(--accent-text); }
+    select.field option:checked { background: var(--accent); color: var(--accent-ink); }
+    select.field option::checkmark { order: 1; margin-left: auto; }
+  }
+
+  /* ---------- switch ---------- */
+  .switch {
+    appearance: none;
+    position: relative;
+    flex: none;
+    width: 54px;
+    height: 32px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--surface-3);
+    cursor: pointer;
+    transition: background-color 200ms ease-out, border-color 200ms ease-out;
+  }
+  .switch::before {
+    content: "";
+    position: absolute;
+    inset-block: 2.5px;
+    left: 2.5px;
+    width: 24px;
+    border-radius: 999px;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 3px 8px rgb(0 0 0 / 0.18);
+    transition: transform 420ms var(--ease-spring), width 160ms ease-out;
+  }
+  .switch:checked { background: var(--win); border-color: var(--win); }
+  .switch:checked::before { transform: translateX(22px); }
+  /* The thumb stretches under the finger, as on a phone. */
+  .switch:active::before { width: 29px; }
+  .switch:checked:active::before { transform: translateX(17px); }
+
+  /* ---------- number ---------- */
+  input[type="number"] { appearance: textfield; }
+  input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { appearance: none; margin: 0; }
+
+  /* ---------- anything tappable gives way a little ---------- */
+  .press { transition: transform 420ms var(--ease-spring), background-color 160ms ease-out, border-color 160ms ease-out, box-shadow 240ms ease-out; }
+  .press:active { transform: scale(0.97); transition-duration: 80ms; }
+
+  /* ---------- tables ---------- */
+  tbody tr { transition: background-color 140ms ease-out; }
+  tbody tr:hover { background: color-mix(in oklab, var(--accent-text) 8%, transparent); }
+}
+
+/* ---------- scrollbars: a slim pill in the theme's colour ---------- */
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+}
+::-webkit-scrollbar { width: 14px; height: 14px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  min-height: 48px;
+  border: 4px solid transparent;
+  border-radius: 999px;
+  background: var(--line-strong) content-box;
+}
+::-webkit-scrollbar-thumb:hover { border-width: 3px; background-color: var(--accent-text); }
+::-webkit-scrollbar-corner { background: transparent; }
+/* Rows of tabs and chips scroll by touch or wheel; a bar under them only adds noise. */
+[role="tablist"], [aria-label="Rounds"] { scrollbar-width: none; }
+[role="tablist"]::-webkit-scrollbar, [aria-label="Rounds"]::-webkit-scrollbar { display: none; }
+
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .press:active { transform: none; }
+  .switch::before, select.field::picker-icon { transition: none; }
+}

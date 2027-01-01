@@ -25,7 +25,7 @@ export function HomeHero() {
   const { theme } = useAppearance();
   const [picked, setPicked] = useState<ThemeId>();
   usePageTheme(picked);
-  const scene = SCENES.find((s) => s.theme === (picked ?? theme))!;
+  const scene = SCENES.find((s) => s.theme === (picked ?? theme)) ?? SCENES[0]!;
   const sport = sportById(scene.sport);
 
   return (

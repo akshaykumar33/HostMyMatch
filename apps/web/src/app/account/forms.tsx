@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import { createOrganization, inviteMember, type FormState } from "./actions";
 
-const field = "h-11 w-full rounded-md border border-line-strong bg-surface-2 px-3 text-ink outline-none focus:border-accent-text";
+const field = "field";
 
 function Feedback({ state }: { state: FormState }) {
   if (!state) return null;
@@ -13,7 +13,7 @@ function Feedback({ state }: { state: FormState }) {
       {state.ok && <p className="text-win">{state.ok}</p>}
       {state.link && (
         <input readOnly value={state.link} onFocus={(e) => e.currentTarget.select()} aria-label="Invitation link"
-          className="mt-2 w-full rounded-md border border-line-strong bg-surface-3 px-3 py-2 font-mono text-xs text-ink" />
+          className="field mt-2 font-mono text-xs" />
       )}
     </div>
   );
@@ -25,7 +25,7 @@ export function CreateOrgForm() {
     <form action={action} className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
       <label className="grid gap-1.5 text-sm font-semibold">Organization name<input name="name" className={field} placeholder="Riverdale College" /></label>
       <label className="grid gap-1.5 text-sm font-semibold">Address<input name="slug" className={field} placeholder="riverdale-college" /></label>
-      <button disabled={pending} className="chip h-11 bg-accent px-6 text-sm font-bold text-accent-ink disabled:opacity-60">
+      <button disabled={pending} className="btn btn-accent">
         {pending ? "Creating…" : "Create organization"}
       </button>
       <div className="sm:col-span-3"><Feedback state={state} /></div>
@@ -42,7 +42,7 @@ export function InviteForm({ org, roles }: { org: string; roles: string[] }) {
       <label className="grid gap-1.5 text-sm font-semibold">Role
         <select name="role" className={field} defaultValue="scorer">{roles.map((r) => <option key={r} value={r}>{r}</option>)}</select>
       </label>
-      <button disabled={pending} className="h-11 rounded-md border border-line-strong px-5 text-sm font-semibold hover:border-accent-text disabled:opacity-60">
+      <button disabled={pending} className="btn btn-quiet">
         {pending ? "Inviting…" : "Create invite link"}
       </button>
       <div className="sm:col-span-3"><Feedback state={state} /></div>

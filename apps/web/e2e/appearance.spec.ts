@@ -76,3 +76,22 @@ test.describe("reduced motion", () => {
     await expect.poll(() => page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").length)).toBe(0);
   });
 });
+
+test("controls stay real controls: dropdown, switch and number steps", async ({ page }) => {
+  await page.goto("/tournaments/new");
+  const sport = page.getByRole("group", { name: "Sport" });
+  await sport.getByText("Badminton", { exact: true }).click();
+  await page.getByText("Groups then knockout", { exact: true }).click();
+  await page.getByRole("combobox", { name: "Groups" }).selectOption("4");
+  await expect(page.getByRole("combobox", { name: "Groups" })).toHaveValue("4");
+  await page.getByText("Double elimination", { exact: true }).click();
+  const reset = page.getByRole("switch", { name: /Grand final reset/ });
+  const before = await reset.isChecked();
+  await reset.press("Space");
+  expect(await reset.isChecked()).toBe(!before);
+  await page.getByText("Swiss", { exact: true }).click();
+  const rounds = page.getByLabel("Rounds", { exact: true });
+  const n = Number(await rounds.inputValue());
+  await page.getByRole("button", { name: "More rounds" }).click();
+  await expect(rounds).toHaveValue(String(n + 1));
+});

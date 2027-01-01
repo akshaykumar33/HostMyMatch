@@ -1,6 +1,6 @@
-# HostMyMatch design system: one product, five surfaces
+# HostMyMatch design system: one product, many surfaces
 
-- **Status:** v2, 2027-01-01 · **Decision:** [ADR-0009](../adr/0009-theme-system.md) · **Research:** [sport themes](../research/sport-themes-2027-01.md)
+- **Status:** v2.1, 2027-01-02 · **Decision:** [ADR-0009](../adr/0009-theme-system.md) · **Research:** [sport themes](../research/sport-themes-2027-01.md)
 - **Replaces:** v1 "Matchnight" (dark only, 12° angle, Speedline, Volt), kept in git history
 - **Scope:** web app on desktop, tablet and phone
 
@@ -24,6 +24,8 @@ wording and controls never change, and the surface does. The signature is that s
 | Stadium | Football, cricket, basketball and other teams | Floodlit blue | Saira, condensed italic capitals | Rounded | A passing move across the pitch |
 | Arena | Esports | Purple | Big Shoulders capitals | Large | The winner's route through a bracket |
 | Board | Chess, carrom | Walnut | Bricolage Grotesque, sentence case | Small | A knight's route |
+| Cloud | None: a visitor's choice | Morning sky | Fredoka, sentence case | Extra round | Smiling clouds drift |
+| Candy | None: a visitor's choice | Strawberry milk | Baloo 2, sentence case | Extra round | A happy shuttlecock bobs |
 
 Values live in `apps/web/src/app/themes.css`. A tournament or sport page wears its sport's theme. Other pages wear the
 visitor's choice from the Appearance menu, in light, dark or automatic mode.
@@ -58,11 +60,17 @@ and `.score`, which follow the theme. Body is 16 px. Numerals are tabular.
 
 - CSS for entrances and press feedback. Motion (the library) for springs that follow a finger or can be interrupted:
   navigation pill, score roll, draggable sheet, champion moment. React view transitions between pages.
-- One signature movement per theme, played once. Nothing loops except the live dot.
+- One signature movement per theme, played once. Nothing loops except the live dot and the slow float
+  of the Cloud and Candy characters, which stops with reduced motion.
 - With reduced motion, movement is removed and a short fade remains.
 - Translucent glass is for navigation only. It turns solid when the visitor asks for less transparency.
 
 ## 7. Components
+
+**Native controls stay native.** Dropdowns, switches, number fields, text fields and scrollbars are real HTML controls
+dressed in `apps/web/src/app/controls.css`, so keyboard, screen reader and form behaviour come from the browser. The open
+dropdown list follows the theme where `appearance: base-select` exists (Chrome and Edge 135+, Safari 27+); Firefox keeps
+its own list. A `NumberField` needs `<label htmlFor>`: a wrapping label would name its minus button.
 
 Top bar and floating phone tab bar · Appearance menu · PageHero · FieldArt · Photo · SportIcon · SideTag · ScoreField
 (type or tap) · Flip (rolling number) · Bracket (one round at a time on phones) · Scoreboard · StatusChip · buttons
