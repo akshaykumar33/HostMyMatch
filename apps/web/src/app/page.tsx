@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight, CalendarClock, ClipboardCheck, Eye, Flag, Use
 import { SPORTS } from "@hostmymatch/competition-engine";
 import { Photo } from "@/components/photo";
 import { Scoreboard } from "@/components/scoreboard";
-import { sportIcon } from "@/lib/sport-icons";
+import { SportIcon } from "@/lib/sport-icons";
 import type { PhotoKey } from "@/lib/photos";
 import { formatDate, matchMeta, worldCup, worldCupState } from "@/lib/world-cup-2022";
 
@@ -68,7 +68,7 @@ export default function Home() {
               <span className="block text-accent-text">We run the rest.</span>
             </h1>
             <p className="anim-rise mt-6 max-w-[44ch] text-lg text-ink/85" style={{ animationDelay: "120ms" }}>
-              Tournaments, casual games and venue bookings for sixteen sports and every esport. From a college fest to a Friday night cup.
+              Tournaments, casual games and venue bookings for every sport and esport. From a college fest to a Friday night cup.
             </p>
             <div className="anim-rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "200ms" }}>
               <Link href="/tournaments/new" className="chip inline-flex h-14 items-center gap-2 bg-accent px-8 text-lg font-extrabold text-accent-ink hover:brightness-95">
@@ -112,11 +112,10 @@ export default function Home() {
         </div>
         <ul className="mt-4 flex flex-wrap gap-2" aria-label="More sports">
           {SPORTS.filter((s) => !featuredSports.some((f) => f.id === s.id)).map((s) => {
-            const Icon = sportIcon(s.id);
             return (
               <li key={s.id}>
                 <Link href={`/tournaments/new?sport=${s.id}`} className="chip inline-flex h-10 items-center gap-2 bg-surface-2 px-4 text-sm font-semibold text-ink hover:bg-accent hover:text-accent-ink">
-                  <Icon size={16} aria-hidden /> {s.name}
+                  <SportIcon sport={s.id} size={18} /> {s.name}
                 </Link>
               </li>
             );

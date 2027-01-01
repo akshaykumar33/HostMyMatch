@@ -1061,6 +1061,41 @@
         "0009"
       ],
       "notes": "Owner left the logo and theme choices to the agents."
+    },
+    {
+      "id": "P3-009",
+      "title": "Martial arts as separate sports: karate, taekwondo, judo, BJJ and boxing, with drawn sport icons",
+      "phase": 3,
+      "milestone": "M3.1",
+      "priority": "P1",
+      "risk": "T1",
+      "status": "done",
+      "owner": "backend-engineer",
+      "dependsOn": [
+        "P3-008"
+      ],
+      "acceptance": [
+        "Each art has its own result rules, terms and side colours",
+        "Tournaments saved with the old combat id still open",
+        "Gaps in each art's scoring are stated to the organizer"
+      ],
+      "evidence": [
+        "packages/competition-engine/src/sports.ts",
+        "packages/competition-engine/src/sports.test.ts",
+        "cmd: pnpm test:engine -> 58 passed",
+        "cmd: playwright test --workers=4 -> 30 passed, 2 skipped"
+      ],
+      "risks": [
+        "No weight classes, belts, repechage or per-action scoring yet"
+      ],
+      "files": [
+        "packages/competition-engine/src/",
+        "apps/web/src/lib/sport-icons.tsx"
+      ],
+      "adrs": [
+        "0008"
+      ],
+      "notes": "The API accepts the new ids through the engine's list, so no migration was needed."
     }
   ]
 }

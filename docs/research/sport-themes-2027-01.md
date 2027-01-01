@@ -61,8 +61,8 @@ anything marked **unverified** still needs a check.
 | Taekwondo | Red, blue | [MartialMatch](https://martialmatch.com/en/help-center/taekwondo-scoreboard) |
 | Judo | White, blue | [IJF rules](https://78884ca60822a34fb0e6-082b8fd5551e97bc65e327988b444396.ssl.cf3.rackcdn.com/up/2026/01/IJF_Sport_and_Organisation_Rul-1769443746.pdf), [JudoManager](https://help.judomanager.com/portal/en/kb/articles/detail-menu) |
 | Muaythai (WMC) | Red corner, blue corner | [WMC rules 2026](https://wmc.muaythai.sport/wp-content/uploads/2026/09/WMC-Rules-Regulations-2026.pdf) |
-| Boxing | Red corner, blue corner | **Unverified** |
-| BJJ | Green and white on one scoreboard app; the official rule is **unverified** | [IpponBoard](https://www.ipponboard.com/scoreboard) |
+| Boxing | Red corner, blue corner | [World Boxing Competition Rules, March 2026, 13.5.1](https://worldboxing.org/wp-content/uploads/2026/10/World-Boxing-Competition-Rules-March-2026-v5.0.pdf), accessed 2027-01-01 |
+| BJJ | Not fixed by the draw. When both gis match, the first athlete called wears a green and yellow belt | [IBJJF rules, June 2024](https://aajjb.com/wp-content/uploads/2024/10/2024JUN_IBJJF_Rules_EN.pdf), accessed 2027-01-01 |
 
 So side colours belong to the **sport**, not the theme, and Dojo's accent must not be a red or blue that could be
 mistaken for an athlete. Sides always carry a text label too, for colour-blind users.
@@ -162,5 +162,4 @@ The licence does not settle consent of the people shown, so avoid identifiable c
 ## 9. Still open
 
 - Name and logo conflicts: no trademark search has been done (D9 in `.engineering/progress/decisions.md`).
-- Official BJJ and boxing side colours.
 - Whether real players and organisers prefer these themes. Nobody has been interviewed (P1-009).

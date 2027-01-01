@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Check } from "lucide-react";
 import { recommendedSwissRounds, SPORTS, sportById, type SportProfile } from "@hostmymatch/competition-engine";
 import { DEFAULT_SETTINGS, FORMATS, newId, saveTournament, toParticipants, type Format, type Settings, type Tournament } from "@/lib/tournaments";
-import { sportIcon } from "@/lib/sport-icons";
+import { SportIcon } from "@/lib/sport-icons";
 
 const field = "h-11 w-full rounded-md border border-line-strong bg-surface-2 px-3 text-ink outline-none focus:border-accent-text";
 const label = "text-sm font-semibold";
@@ -33,7 +33,7 @@ const TIE_BREAK_NAMES: Record<string, string> = {
 function rulesFor(s: SportProfile): string[] {
   const unit = s.entry.kind === "outcome" ? "Result" : s.entry.unit;
   const lines = [
-    s.entry.kind === "outcome" ? "Enter each game as a win, draw or loss." : `Scores are entered as ${unit.toLowerCase()}.`,
+    s.entry.kind === "outcome" ? `Enter each ${s.terms.match.toLowerCase()} as a ${s.allowsDraw ? "win, draw or loss" : "win or a loss"}.` : `Scores are entered as ${unit.toLowerCase()}.`,
     `${s.terms.table}: win ${s.points.win}${s.allowsDraw ? `, draw ${s.points.draw}` : ""}, loss ${s.points.loss}.`,
     `Ties on points split by ${s.tieBreakers.slice(1).map((t) => TIE_BREAK_NAMES[t] ?? t).join(", then ")}.`,
     s.decider.kind === "shootout" ? `A level knockout ${s.terms.match.toLowerCase()} goes to a ${s.decider.label.toLowerCase()}.` : `A ${s.terms.match.toLowerCase()} cannot end level.`,
@@ -93,13 +93,12 @@ export function CreateTournament() {
         <legend className="headline mb-5 mt-10 text-4xl">Sport</legend>
         <div className="grid grid-cols-4 gap-2 lg:grid-cols-8">
           {SPORTS.map((s) => {
-            const Icon = sportIcon(s.id);
             const on = s.id === sportId;
             return (
               <label key={s.id} className={`relative flex cursor-pointer flex-col items-center gap-2 rounded-lg border px-2 py-4 text-center text-sm font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent-text ${on ? "border-accent-text bg-accent text-accent-ink" : "border-line bg-surface text-ink hover:border-line-strong"}`}>
                 <input type="radio" name="sport" value={s.id} checked={on} onChange={() => pickSport(s)} className="sr-only" />
-                <Icon size={28} strokeWidth={on ? 2.4 : 1.8} aria-hidden />
-                <span className="headline text-lg leading-none">{s.name}</span>
+                <SportIcon sport={s.id} size={30} />
+                <span className="text-sm font-semibold leading-tight">{s.name}</span>
               </label>
             );
           })}

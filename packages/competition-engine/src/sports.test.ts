@@ -17,6 +17,17 @@ describe('sport profiles', () => {
     }
   });
 
+  it('side colours follow each sport, and are two different colours', () => {
+    const sides = (id: string) => sportById(id).sides?.map((x) => x.name);
+    expect(sides('karate')).toEqual(['Red', 'Blue']);
+    expect(sides('judo')).toEqual(['White', 'Blue']);
+    expect(sides('taekwondo')).toEqual(['Blue', 'Red']);
+    expect(sides('boxing')).toEqual(['Red', 'Blue']);
+    expect(sides('bjj')).toBeUndefined(); // set by the athletes' gis, not by the draw
+    expect(sides('badminton')).toBeUndefined();
+    for (const s of SPORTS) if (s.sides) expect(s.sides[0].colour, s.id).not.toBe(s.sides[1].colour);
+  });
+
   it('unknown ids fall back to Other', () => {
     expect(sportById('quidditch').id).toBe('other');
     expect(sportById(undefined).id).toBe('other');
@@ -57,6 +68,28 @@ describe('validateSportResult', () => {
     expect(v('chess', { home: 2, away: 0 }, false)).toThrow(/win, a draw or a loss/);
     expect(v('chess', { home: 1, away: 1 }, true)).toThrow(/armageddon/);
     expect(v('chess', { home: 1, away: 1, penalties: { home: 1, away: 0 } }, true)).not.toThrow();
+  });
+
+  it('karate and BJJ: a level knockout bout needs the officials to decide it', () => {
+    expect(v('karate', { home: 3, away: 1 }, true)).not.toThrow();
+    expect(v('karate', { home: 0, away: 0 }, true)).toThrow(/judges' decision/);
+    expect(v('karate', { home: 0, away: 0, penalties: { home: 3, away: 2 } }, true)).not.toThrow();
+    expect(v('bjj', { home: 2, away: 2 }, true)).toThrow(/referee decision/);
+    expect(v('bjj', { home: 2, away: 2 }, false)).toThrow(/cannot end level/);
+  });
+
+  it('taekwondo is validated as rounds in a best of three', () => {
+    expect(v('taekwondo', { home: 2, away: 1 }, true)).not.toThrow();
+    expect(v('taekwondo', { home: 1, away: 1 }, true)).toThrow(InvalidSportResultError);
+  });
+
+  it('judo and boxing record who won, and never a draw', () => {
+    for (const id of ['judo', 'boxing']) {
+      expect(v(id, { home: 1, away: 0 }, true), id).not.toThrow();
+      expect(v(id, { home: 1, away: 1 }, true), id).toThrow(InvalidSportResultError);
+      expect(v(id, { home: 1, away: 1 }, false), id).toThrow(InvalidSportResultError);
+      expect(v(id, { home: 10, away: 0 }, true), id).toThrow(/win or a loss/);
+    }
   });
 
   it('rejects negative and fractional scores', () => {

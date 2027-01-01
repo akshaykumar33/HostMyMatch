@@ -17,6 +17,10 @@ export const PHOTOS = {
   esports: P("1504450758481-7338eba7524a", "Players competing at an esports event", "https://unsplash.com/s/photos/esports-arena"),
   arena: P("1587095951604-b9d924a3fda0", "An esports arena with stage lighting", "https://unsplash.com/s/photos/esports-arena"),
   action: P("1639843091936-bb5fca7b5684", "Athletes in motion during a game", "https://unsplash.com/s/photos/sports-action"),
+  badminton: P("1793312523837-eb9a2519c7f6", "A badminton player lunging for the shuttle on a green court", "https://unsplash.com/photos/rjWfNR_AC5g"),
+  judo: P("1782849159378-a068078370bf", "Two judo athletes, one in blue and one in white, grappling on a yellow mat", "https://unsplash.com/s/photos/judo"),
+  bjj: P("1659137834052-7360235e9db5", "Two jiu-jitsu athletes in white and blue during a throw in a dark gym", "https://unsplash.com/s/photos/judo"),
+  karate: P("1656653424873-8491cd7bf5f8", "A karate athlete in a white gi and black belt holding a punch", "https://unsplash.com/s/photos/karate"),
 } as const;
 
 export type PhotoKey = keyof typeof PHOTOS;
@@ -26,7 +30,11 @@ export function photoForSport(sport: string | undefined): PhotoKey {
   switch (sport) {
     case "football": case "hockey": case "kabaddi": return "stadium";
     case "cricket": return "cricket";
-    case "tennis": case "badminton": case "padel": case "pickleball": case "table-tennis": return "tennis";
+    case "badminton": return "badminton";
+    case "judo": case "combat": return "judo";
+    case "bjj": return "bjj";
+    case "karate": case "taekwondo": return "karate";
+    case "tennis": case "padel": case "pickleball": case "table-tennis": return "tennis";
     case "esports": return "esports";
     default: return "arena";
   }
