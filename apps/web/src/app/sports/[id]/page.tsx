@@ -4,13 +4,12 @@ import { notFound } from "next/navigation";
 import { ArrowRight, Check } from "lucide-react";
 import { SPORTS } from "@hostmymatch/competition-engine";
 import { PageHero } from "@/components/page-hero";
-import { PageTheme } from "@/components/page-theme";
 import { Photo } from "@/components/photo";
 import { SideTag } from "@/components/side-tag";
 import { photoForSport } from "@/lib/photos";
 import { SportIcon } from "@/lib/sport-icons";
 import { rulesFor } from "@/lib/sport-info";
-import { themeForFamily } from "@/lib/themes";
+import { surfaceForFamily } from "@/lib/themes";
 import { FORMATS } from "@/lib/tournaments";
 
 const find = (id: string) => SPORTS.find((s) => s.id === id && s.id !== "other");
@@ -27,14 +26,13 @@ export async function generateMetadata({ params }: PageProps<"/sports/[id]">): P
 export default async function SportPage({ params }: PageProps<"/sports/[id]">) {
   const sport = find((await params).id);
   if (!sport) notFound();
-  const theme = themeForFamily(sport.family);
+  const surface = surfaceForFamily(sport.family);
   const formats = sport.recommendedFormats.map((id) => FORMATS.find((f) => f.id === id)!);
   const gaps = sport.gaps ?? [];
 
   return (
-    <div data-theme={theme}>
-      <PageTheme theme={theme} />
-      <PageHero theme={theme} title={sport.name}
+    <div>
+      <PageHero surface={surface} title={sport.name}
         above={<SportIcon sport={sport.id} size={52} className="mb-5" />}
         lead={`Run a ${sport.name} event with the right ${sport.terms.table.toLowerCase()}, tie-breaks and results from the first ${sport.terms.match.toLowerCase()}.`}>
         <Link href={`/tournaments/new?sport=${sport.id}`} className="btn btn-lg btn-field">Create a tournament <ArrowRight size={20} aria-hidden /></Link>
@@ -43,7 +41,7 @@ export default async function SportPage({ params }: PageProps<"/sports/[id]">) {
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.2fr_1fr]">
         <div className="grid content-start gap-12">
           <section aria-labelledby="formats">
-            <h2 id="formats" className="headline text-4xl">Formats that suit it</h2>
+            <h2 id="formats" className="headline text-3xl">Formats that suit it</h2>
             <ul className="mt-5 divide-y divide-line border-y border-line">
               {formats.map((f) => (
                 <li key={f.id} className="py-4"><p className="text-lg font-bold">{f.name}</p><p className="text-ink-2">{f.blurb}</p></li>
@@ -51,7 +49,7 @@ export default async function SportPage({ params }: PageProps<"/sports/[id]">) {
             </ul>
           </section>
           <section aria-labelledby="rules">
-            <h2 id="rules" className="headline text-4xl">Rules we apply</h2>
+            <h2 id="rules" className="headline text-3xl">Rules we apply</h2>
             <ul className="mt-5 grid gap-3">
               {rulesFor(sport).map((r) => <li key={r} className="flex gap-3"><Check size={20} className="mt-0.5 shrink-0 text-accent-text" aria-hidden />{r}</li>)}
             </ul>

@@ -1211,6 +1211,78 @@
         "0010"
       ],
       "notes": "First step of the owner's UI brief."
+    },
+    {
+      "id": "P3-013",
+      "title": "Live 3D home page: Three.js on WebGPU with a WebGL fallback, GSAP scrolling",
+      "phase": 3,
+      "milestone": "M3.1",
+      "priority": "P1",
+      "risk": "T1",
+      "status": "done",
+      "owner": "ux-designer",
+      "dependsOn": [
+        "P3-012"
+      ],
+      "acceptance": [
+        "The page is complete before, during and without the 3D scene",
+        "The scene runs without WebGPU, and a drawing replaces it without WebGL",
+        "It can be paused, and reduced motion shows a still picture",
+        "A device that cannot keep up gets fewer pixels, then a still scene"
+      ],
+      "evidence": [
+        "docs/adr/0011-live-3d-home-page.md",
+        "apps/web/src/components/hero3d/scene.ts",
+        "apps/web/e2e/hero3d.spec.ts",
+        "cmd: playwright test --workers=2 -> 54 passed, 2 skipped"
+      ],
+      "risks": [
+        "Not tested on a real phone: frame pace is from a desktop with the CPU slowed four times",
+        "About 400 KB of extra script on the home page, loaded after the page is usable"
+      ],
+      "files": [
+        "apps/web/"
+      ],
+      "adrs": [
+        "0011"
+      ],
+      "notes": "Step 2 of the owner's UI brief."
+    },
+    {
+      "id": "P3-014",
+      "title": "One quiet theme on every page, with lighter headers and smaller headlines",
+      "phase": 3,
+      "milestone": "M3.1",
+      "priority": "P1",
+      "risk": "T1",
+      "status": "done",
+      "owner": "ux-designer",
+      "dependsOn": [
+        "P3-012",
+        "P3-013"
+      ],
+      "acceptance": [
+        "Every page wears the visitor's theme; no page overrides it",
+        "Violet headers are pale in light mode and deep in dark mode, and pass the contrast check",
+        "Sports are told apart by icon and playing surface"
+      ],
+      "evidence": [
+        "docs/adr/0012-one-theme-on-every-page.md",
+        "apps/web/src/app/themes.css",
+        "apps/web/e2e/appearance.spec.ts",
+        "cmd: node scripts/contrast.mjs -> 8 themes, 448 checks, 0 failures",
+        "cmd: playwright test --workers=2 -> 54 passed, 2 skipped"
+      ],
+      "risks": [
+        "Not tested on a real phone or with a screen reader"
+      ],
+      "files": [
+        "apps/web/"
+      ],
+      "adrs": [
+        "0012"
+      ],
+      "notes": "Owner's feedback on step 2: one theme, professional, light, a little cute."
     }
   ]
 }

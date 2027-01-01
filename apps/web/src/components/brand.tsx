@@ -10,9 +10,9 @@ export function Mark({ size = 32 }: { size?: number }) {
   const [cx, cy, r] = MARK_HEAD;
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden className="shrink-0">
-      <rect width="40" height="40" rx="11" fill="var(--field)" />
-      <path d={MARK_PATH} fill="none" stroke="var(--field-ink)" strokeWidth={MARK_STROKE} strokeLinecap="round" />
-      <circle cx={cx} cy={cy} r={r} fill="var(--field-mark)" />
+      <rect width="40" height="40" rx="11" fill="var(--brand, var(--field))" />
+      <path d={MARK_PATH} fill="none" stroke="var(--brand-ink, var(--field-ink))" strokeWidth={MARK_STROKE} strokeLinecap="round" />
+      <circle cx={cx} cy={cy} r={r} fill="var(--brand-mark, var(--field-mark))" />
     </svg>
   );
 }

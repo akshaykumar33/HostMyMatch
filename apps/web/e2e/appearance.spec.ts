@@ -5,7 +5,7 @@ test("a chosen mode and theme apply at once and survive a reload", async ({ page
   const html = page.locator("html");
   await page.getByRole("button", { name: "Appearance" }).click();
   await page.getByText("Light", { exact: true }).click();
-  await page.getByText("Martial arts", { exact: true }).click();
+  await page.getByText("Mat", { exact: true }).click();
   await expect(html).toHaveAttribute("data-mode", "light");
   await expect(html).toHaveAttribute("data-theme", "mat");
   await page.reload();
@@ -13,26 +13,42 @@ test("a chosen mode and theme apply at once and survive a reload", async ({ page
   await expect(html).toHaveAttribute("data-theme", "mat");
 });
 
-test("picking a sport on the home page re-dresses it, and leaving restores the visitor's theme", async ({ page, isMobile }) => {
+test("every page wears the same theme, whatever its sport", async ({ page }) => {
+  const field = () => page.evaluate(() => [document.documentElement.dataset.theme, getComputedStyle(document.documentElement).getPropertyValue("--accent").trim(), document.querySelectorAll("main [data-theme]").length].join(" "));
   await page.goto("/");
-  const html = page.locator("html");
-  await expect(html).toHaveAttribute("data-theme", "violet");
-  // No sport is chosen yet, so every one of them can be picked, the first included.
-  await page.getByRole("group", { name: "See it for your sport" }).getByText("Badminton").click();
-  await expect(html).toHaveAttribute("data-theme", "court");
+  const home = await field();
+  expect(home).toMatch(/^violet #\w{6} 0$/);
   await page.getByRole("group", { name: "See it for your sport" }).getByText("Karate").click();
-  await expect(html).toHaveAttribute("data-theme", "mat");
   await expect(page.getByText("Kumite, final")).toBeVisible();
-  await page.getByRole("navigation", { name: "Main" }).filter({ visible: true }).getByRole("link", { name: "Venues" }).click();
-  await expect(page).toHaveURL(/venues/);
-  await expect(html).toHaveAttribute("data-theme", "violet");
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), isMobile ? "phone" : "desktop").toBe(true);
+  expect(await field()).toBe(home);
+  for (const path of ["/sports/judo", "/sports/football", "/tournaments", "/tournaments/new?sport=chess", "/venues", "/host", "/account", "/c/world-cup-2022", "/c/world-cup-2022/group-c", "/c/world-cup-2022/m/R4M1"]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading").first()).toBeVisible();
+    expect(await field(), path).toBe(home);
+  }
 });
 
-test("a sport page wears its theme and leads to a tournament of that sport", async ({ page }) => {
+test("a sport picked before the page's code has loaded still counts", async ({ page }) => {
+  await page.route("**/*.js", async (route) => { await new Promise((r) => setTimeout(r, 1500)); await route.continue(); });
+  await page.goto("/", { waitUntil: "commit" });
+  await page.getByRole("group", { name: "See it for your sport" }).getByText("Karate").click();
+  await expect(page.getByText("Kumite, final")).toBeVisible({ timeout: 15_000 });
+});
+
+test("a form filled in before the page's code has loaded keeps what was typed", async ({ page }) => {
+  await page.route("**/*.js", async (route) => { await new Promise((r) => setTimeout(r, 2000)); await route.continue(); });
+  await page.goto("/tournaments/new", { waitUntil: "commit" });
+  await page.getByLabel("Tournament name").fill("Early cup");
+  await page.getByText("Double elimination", { exact: true }).click();
+  await page.getByLabel("Teams or players, one per line").fill("Aiko\nBram\nChen");
+  await page.getByRole("button", { name: "Create tournament" }).click({ timeout: 15_000 });
+  await expect(page.getByRole("heading", { level: 1, name: "Early cup" })).toBeVisible();
+  await expect(page.getByText("Any sport or game, Double elimination, 3 entrants")).toBeVisible();
+});
+
+test("a sport page leads to a tournament of that sport", async ({ page }) => {
   await page.goto("/sports/judo");
   await expect(page.getByRole("heading", { level: 1, name: "Judo" })).toBeVisible();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "mat");
   await page.getByRole("main").getByRole("link", { name: "Create a tournament" }).click();
   await expect(page.getByRole("radio", { name: "Judo", exact: true })).toBeChecked();
   await page.goto("/sports/quidditch");
@@ -69,7 +85,7 @@ test("photo panels stay dark in light mode, so their white text stays readable",
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-mode", "light");
   const grounds = await page.locator('article[data-mode="dark"]').evaluateAll((els) => els.map((el) => getComputedStyle(el).getPropertyValue("--ground").trim()));
-  expect(grounds).toEqual(["#07201a", "#111216"]);
+  expect(grounds).toEqual(["#14132b", "#14132b"]);
 });
 
 test.describe("reduced motion", () => {

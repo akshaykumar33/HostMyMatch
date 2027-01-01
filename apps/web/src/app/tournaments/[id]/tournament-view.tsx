@@ -10,8 +10,7 @@ import { FieldArt } from "@/components/field-art";
 import { Flip } from "@/components/flip";
 import { ScoreField } from "@/components/score-field";
 import { SideTag } from "@/components/side-tag";
-import { usePageTheme } from "@/lib/appearance";
-import { themeForFamily } from "@/lib/themes";
+import { surfaceForFamily } from "@/lib/themes";
 import { Bracket } from "@/components/bracket";
 import { StatusChip, statusOf } from "@/components/status-chip";
 import { TeamBadge } from "@/components/team-badge";
@@ -33,19 +32,19 @@ export function TournamentView() {
   const [target, setTarget] = useState<Target | null>(null);
 
   const t = list?.find((x) => x.id === id);
-  usePageTheme(t && themeForFamily(sportOf(t).family)); // a tournament wears its sport's theme
 
   if (list === null) return <p className="px-8 py-10 text-ink-3">Loading tournament…</p>;
   if (!t) {
     return (
       <div className="px-8 py-16">
-        <p className="display text-4xl ">Tournament not found</p>
+        <p className="display text-3xl ">Tournament not found</p>
         <p className="mt-2 text-ink-2">It may have been deleted, or it was created in another browser.</p>
         <Link href="/tournaments" className="mt-6 inline-block font-semibold text-accent-text underline underline-offset-4">Back to tournaments</Link>
       </div>
     );
   }
 
+  const surface = surfaceForFamily(sportOf(t).family);
   const d = derive(t);
   const p = progress(t);
   const champ = champion(t);
@@ -65,19 +64,19 @@ export function TournamentView() {
   return (
     <div>
       <header className="relative isolate overflow-hidden bg-field text-field-ink">
-        <div className="field-fade absolute inset-0 -z-10">
-          <FieldArt className="field-tilt absolute right-[-45%] top-1/2 w-[150%] -translate-y-1/2 sm:right-[-8%] sm:w-[min(52rem,75%)]" />
+        <div className={`${surface ? "surface-art" : "field-fade art-page"} absolute inset-0 -z-10`}>
+          <FieldArt {...(surface ? { theme: surface } : {})} className={`${surface ? "sm:w-[min(46rem,75%)]" : "field-tilt sm:w-[24rem]"} absolute right-[-45%] top-1/2 w-[150%] -translate-y-1/2 sm:right-[2%]`} />
         </div>
         <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6">
           <div className="flex flex-wrap items-center gap-3 text-sm">
             <Link href="/tournaments" className="underline-offset-4 hover:underline">Tournaments</Link>
             <span className="chip inline-flex bg-surface p-1"><StatusChip status={statusOf(p.played, p.total)} /></span>
           </div>
-          <h1 className="headline mt-4 max-w-[16ch] text-5xl sm:text-7xl">{t.name}</h1>
+          <h1 className="headline mt-4 max-w-[20ch] text-4xl sm:text-5xl">{t.name}</h1>
           <p className="mt-3">
             {t.game || "Any sport or game"}, {format.name}{t.settings.bestOf > 1 && t.format !== "roundRobin" && t.format !== "swiss" ? `, best of ${t.settings.bestOf}` : ""}, {t.participants.length} entrants
           </p>
-          <p className="mt-5 flex items-baseline gap-2"><span className="score text-5xl"><Flip value={p.played} /></span> <span>of {p.total} matches played</span></p>
+          <p className="mt-5 flex items-baseline gap-2"><span className="score text-4xl"><Flip value={p.played} /></span> <span>of {p.total} matches played</span></p>
           <div aria-hidden className="mt-3 h-1.5 w-56 max-w-full overflow-hidden rounded-full bg-field-ink/25">
             <div className="h-full origin-left rounded-full bg-field-ink transition-transform duration-500 ease-[var(--ease-out-firm)]" style={{ transform: `scaleX(${pct / 100})` }} />
           </div>
@@ -147,7 +146,7 @@ function Overview({ t, champ, onReport, onOpen }: { t: Tournament; champ: Partic
     <div className="grid gap-10">
       {champ && <ChampionMoment team={champ} />}
       <section aria-labelledby="up-next">
-        <h2 id="up-next" className="headline text-4xl">Up next</h2>
+        <h2 id="up-next" className="headline text-3xl">Up next</h2>
         {next ? <NextMatch t={t} label={next.label} target={next.target} onReport={onReport} />
           : <p className="mt-3 text-ink-2">{champ ? "Every match is played." : "Nothing to play right now."}</p>}
         {rest.length > 0 && (
@@ -170,7 +169,7 @@ function NextMatch({ t, label, target, onReport }: { t: Tournament; label: strin
   const name = (p: Participant, i: 0 | 1) => (
     <div className={`min-w-0 ${i ? "md:text-right" : ""}`}>
       {sides && <span className="text-ink-2"><SideTag side={sides[i]} /></span>}
-      <p className="headline truncate pr-1 text-4xl !leading-tight sm:text-5xl">{p.name}</p>
+      <p className="headline truncate pr-1 text-3xl !leading-tight sm:text-5xl">{p.name}</p>
     </div>
   );
   return (
@@ -192,7 +191,7 @@ function ChampionMoment({ team }: { team: Participant }) {
       <div className="field-fade absolute inset-0 -z-10"><FieldArt className="field-tilt absolute -right-[12%] top-1/2 w-[min(50rem,110%)] -translate-y-1/2" /></div>
       <p className="text-lg font-semibold">Champion</p>
       <m.p initial={{ y: 48, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 210, damping: 20, delay: 0.16 }}
-        className="headline mt-2 text-6xl sm:text-8xl">{team.name}</m.p>
+        className="headline mt-2 text-5xl sm:text-7xl">{team.name}</m.p>
     </m.section>
   );
 }

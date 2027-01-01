@@ -7,7 +7,7 @@ import { useTournaments } from "@/lib/use-tournaments";
 import { sportById } from "@hostmymatch/competition-engine";
 import { FieldArt } from "@/components/field-art";
 import { SportIcon } from "@/lib/sport-icons";
-import { themeForFamily } from "@/lib/themes";
+import { surfaceForFamily } from "@/lib/themes";
 import { StatusChip, statusOf } from "@/components/status-chip";
 
 export function TournamentList() {
@@ -18,7 +18,7 @@ export function TournamentList() {
   if (list.length === 0) {
     return (
       <div className="mt-10 rounded-card border border-dashed border-line-strong px-6 py-14 text-center">
-        <p className="headline text-4xl">No tournaments yet</p>
+        <p className="headline text-3xl">No tournaments yet</p>
         <p className="mx-auto mt-3 max-w-[44ch] text-ink-2">
           Pick a sport and a format, add your teams or players, and you get a bracket or table to run your event from.
         </p>
@@ -35,13 +35,13 @@ export function TournamentList() {
         const p = progress(t);
         const champ = champion(t);
         const format = FORMATS.find((f) => f.id === t.format)?.name ?? t.format;
-        const theme = themeForFamily(sportById(t.sport).family);
+        const surface = surfaceForFamily(sportById(t.sport).family);
         const pct = p.total ? Math.round((p.played / p.total) * 100) : 0;
         return (
-          <li key={t.id} data-theme={theme}>
+          <li key={t.id}>
             <Link href={`/tournaments/${t.id}`} className="card card-hover group grid overflow-hidden text-ink sm:grid-cols-[180px_minmax(0,1fr)_auto] sm:items-center">
               <span className="relative isolate flex h-16 items-center overflow-hidden bg-field px-5 text-field-ink sm:h-full sm:min-h-32 sm:justify-center">
-                <FieldArt {...(theme ? { theme } : {})} className="absolute -right-1/4 top-1/2 -z-10 w-[150%] -translate-y-1/2 opacity-25" />
+                <FieldArt {...(surface ? { theme: surface } : {})} className="absolute -right-1/4 top-1/2 -z-10 w-[150%] -translate-y-1/2 opacity-25" />
                 <SportIcon sport={t.sport} size={44} />
               </span>
               <span className="min-w-0 px-5 py-4">

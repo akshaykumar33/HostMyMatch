@@ -1,13 +1,13 @@
 # HostMyMatch design system: one product, many surfaces
 
-- **Status:** v2.2, 2027-01-02 · **Decisions:** [ADR-0009](../adr/0009-theme-system.md), [ADR-0010](../adr/0010-violet-house-look.md) · **Research:** [sport themes](../research/sport-themes-2027-01.md)
+- **Status:** v3.0, 2027-01-02 · **Decisions:** [ADR-0009](../adr/0009-theme-system.md), [ADR-0010](../adr/0010-violet-house-look.md), [ADR-0011](../adr/0011-live-3d-home-page.md), [ADR-0012](../adr/0012-one-theme-on-every-page.md) · **Research:** [sport themes](../research/sport-themes-2027-01.md)
 - **Replaces:** v1 "Matchnight" (dark only, 12° angle, Speedline, Volt), kept in git history
 - **Scope:** web app on desktop, tablet and phone
 
 ## 1. The idea
 
-Every sport is played on a surface with its own lines and colours. HostMyMatch is the same tool on each one, so layout,
-wording and controls never change, and the surface does. The signature is that surface, drawn to real scale.
+One product, one look. HostMyMatch is calm and professional: pale headers, white cards, violet only where you act. A
+little cuteness keeps it friendly. Sports differ by icon and by a faint drawing of their playing surface, to real scale.
 
 ## 2. Brand
 
@@ -18,19 +18,22 @@ wording and controls never change, and the surface does. The signature is that s
 
 ## 3. Themes
 
-| Theme | Sports | Field | Headline font | Corners | Signature movement |
+| Theme | Inspired by | Field | Headline font | Corners | Signature movement |
 |---|---|---|---|---|---|
-| Violet (default) | None: every general page | Violet `#5145E8` | Manrope, sentence case | 14 / 24 px | A trophy, shuttle and ball float slowly |
+| Violet (default) | The house look | Pale lavender, deep indigo in dark mode | Manrope, sentence case | 14 / 24 px | A trophy, shuttle and ball float slowly |
 | Court | Badminton, tennis, table tennis, pickleball, padel | Court green | Anybody, wide italic capitals | 6 / 10 px | A shuttle leaves fast and drops slow |
 | Mat | Karate, taekwondo, judo, BJJ, boxing | Fresh tatami | Familjen Grotesk, sentence case | Square | Two athletes step to their marks |
 | Stadium | Football, cricket, basketball and other teams | Floodlit blue | Saira, condensed italic capitals | Rounded | A passing move across the pitch |
 | Arena | Esports | Purple | Big Shoulders capitals | Large | The winner's route through a bracket |
 | Board | Chess, carrom | Walnut | Bricolage Grotesque, sentence case | Small | A knight's route |
-| Cloud | None: a visitor's choice | Morning sky | Fredoka, sentence case | Extra round | Smiling clouds drift |
-| Candy | None: a visitor's choice | Strawberry milk | Baloo 2, sentence case | Extra round | A happy shuttlecock bobs |
+| Cloud | Playful | Morning sky | Fredoka, sentence case | Extra round | Smiling clouds drift |
+| Candy | Playful | Strawberry milk | Baloo 2, sentence case | Extra round | A happy shuttlecock bobs |
 
-Values live in `apps/web/src/app/themes.css`. A tournament or sport page wears its sport's theme. Other pages wear the
-visitor's choice from the Appearance menu, in light, dark or automatic mode.
+Values live in `apps/web/src/app/themes.css`. The visitor's theme covers every page, in
+light, dark or automatic mode. No page overrides it (ADR-0012).
+
+**Cuteness has a budget:** one live scene on the home page, one small drawing in general page headers, none in forms,
+tables or brackets.
 
 **Two rules that are easy to break:**
 
@@ -56,14 +59,17 @@ A photo with text on it carries `data-mode="dark"`, so it stays dark in light mo
 ## 5. Type
 
 Inter for the interface, one headline font per theme. Headlines, names and scores use `.headline`, `.display`
-and `.score`, which follow the theme. Body is 16 px. Numerals are tabular.
+and `.score`, which follow the theme. Page titles are 36 to 60 px and section titles 30 px; only the home page goes larger. Body is 16 px. Numerals are tabular.
 
 ## 6. Motion
 
 - CSS for entrances and press feedback. Motion (the library) for springs that follow a finger or can be interrupted:
   navigation pill, score roll, draggable sheet, champion moment. React view transitions between pages.
-- One signature movement per theme, played once. Nothing loops except the live dot and the slow float
+- One signature movement per theme, played once. Nothing loops except the live dot, the home page's 3D scene and the slow float
   of the Violet, Cloud and Candy pictures, which stops with reduced motion.
+- The home page opens with a live 3D scene (`apps/web/src/components/hero3d/`). No other page uses 3D. Keep clouds and
+  gloves away from the sentence and the buttons. A pause button stops it.
+- GSAP is for movement tied to scrolling, only on the home page. It never changes how far the page scrolls.
 - With reduced motion, movement is removed and a short fade remains.
 - Translucent glass is for navigation only. It turns solid when the visitor asks for less transparency.
 

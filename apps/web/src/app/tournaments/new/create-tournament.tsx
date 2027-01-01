@@ -1,13 +1,11 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { Check } from "lucide-react";
 import { recommendedSwissRounds, sportById, type SportProfile } from "@hostmymatch/competition-engine";
 import { DEFAULT_SETTINGS, FORMATS, newId, saveTournament, toParticipants, type Format, type Settings, type Tournament } from "@/lib/tournaments";
-import { usePageTheme } from "@/lib/appearance";
 import { rulesFor, SPORTS_BY_FOCUS } from "@/lib/sport-info";
-import { themeForFamily } from "@/lib/themes";
 import { FormatGlyph } from "@/components/format-glyph";
 import { NumberField } from "@/components/number-field";
 import { SportIcon } from "@/lib/sport-icons";
@@ -30,6 +28,8 @@ function validate(name: string, names: string[], format: Format, s: Settings): s
   return null;
 }
 
+const never = () => () => {};
+
 export function CreateTournament() {
   const router = useRouter();
   const ids = useId();
@@ -41,7 +41,6 @@ export function CreateTournament() {
   const [entrants, setEntrants] = useState("");
   const [error, setError] = useState<string | null>(null);
   const sport = sportById(sportId);
-  usePageTheme(themeForFamily(sport.family)); // the page changes into the sport you pick
   const names = entrants.split("\n").map((s) => s.trim()).filter(Boolean);
   const set = <K extends keyof Settings>(k: K, v: Settings[K]) => { setSettings((s) => ({ ...s, [k]: v })); setError(null); };
 
@@ -61,6 +60,22 @@ export function CreateTournament() {
     return () => cancelAnimationFrame(frame);
   }, []);
 
+  // On a slow phone people can start filling the form in before this code has loaded. Take over what
+  // is already there, and keep the button off until then, so nothing they typed is lost.
+  const ready = useSyncExternalStore(never, () => true, () => false);
+  const adopt = useCallback((form: HTMLFormElement | null) => {
+    if (!form) return;
+    const early = new FormData(form);
+    const text = (k: string) => String(early.get(k) ?? "");
+    const s = SPORTS_BY_FOCUS.find((x) => x.id === text("sport"));
+    if (s && s.id !== "other") pickSport(s);
+    const f = FORMATS.find((x) => x.id === text("format"));
+    if (f && f.id !== "single") setFormat(f.id);
+    if (text("name")) setName(text("name"));
+    if (text("game")) setGame(text("game"));
+    if (text("entrants")) setEntrants(text("entrants").replace(/\r\n/g, "\n"));
+  }, []);
+
   function submit(e: React.FormEvent) {
     e.preventDefault();
     const problem = validate(name, names, format, settings);
@@ -77,10 +92,10 @@ export function CreateTournament() {
   const showBestOf = (format === "single" || format === "double" || format === "groups") && sport.bestOf.length > 1;
 
   return (
-    <form onSubmit={submit} noValidate className="mt-8 grid gap-12">
+    <form ref={adopt} onSubmit={submit} noValidate className="mt-8 grid gap-12">
       {/* ---------- sport ---------- */}
       <fieldset>
-        <legend className="headline mb-5 mt-10 text-4xl">Sport</legend>
+        <legend className="headline mb-5 mt-10 text-3xl">Sport</legend>
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-7">
           {SPORTS_BY_FOCUS.map((s) => {
             const on = s.id === sportId;
@@ -97,20 +112,20 @@ export function CreateTournament() {
 
       {/* ---------- basics ---------- */}
       <section aria-labelledby={`${ids}-basics`} className="grid gap-4 sm:grid-cols-2">
-        <h2 id={`${ids}-basics`} className="headline col-span-full text-4xl">Basics</h2>
+        <h2 id={`${ids}-basics`} className="headline col-span-full text-3xl">Basics</h2>
         <label className="grid gap-2"><span className={label}>Tournament name</span>
-          <input className={field} value={name} onChange={(e) => { setName(e.target.value); setError(null); }} placeholder={`e.g. Sunday ${sport.id === "other" ? "League" : sport.name} Cup`} />
+          <input name="name" className={field} value={name} onChange={(e) => { setName(e.target.value); setError(null); }} placeholder={`e.g. Sunday ${sport.id === "other" ? "League" : sport.name} Cup`} />
         </label>
         {(sport.id === "other" || sport.id === "esports") && (
           <label className="grid gap-2"><span className={label}>{sport.id === "esports" ? "Game title" : "Sport or game"}</span>
-            <input className={field} value={game} onChange={(e) => setGame(e.target.value)} placeholder={sport.id === "esports" ? "e.g. Valorant, EA SPORTS FC, BGMI" : "e.g. Kho kho, Darts, Quiz"} />
+            <input name="game" className={field} value={game} onChange={(e) => setGame(e.target.value)} placeholder={sport.id === "esports" ? "e.g. Valorant, EA SPORTS FC, BGMI" : "e.g. Kho kho, Darts, Quiz"} />
           </label>
         )}
       </section>
 
       {/* ---------- format ---------- */}
       <fieldset className="grid gap-4">
-        <legend className="headline mb-5 text-4xl">Format</legend>
+        <legend className="headline mb-5 text-3xl">Format</legend>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {FORMATS.map((f) => {
             const recommended = sport.recommendedFormats.includes(f.id);
@@ -186,10 +201,10 @@ export function CreateTournament() {
 
       {/* ---------- entrants ---------- */}
       <section aria-labelledby={`${ids}-entrants`} className="grid gap-3">
-        <h2 id={`${ids}-entrants`} className="headline text-4xl">Teams or players</h2>
+        <h2 id={`${ids}-entrants`} className="headline text-3xl">Teams or players</h2>
         <label className="grid gap-2">
           <span className="text-sm text-ink-2">One per line, strongest first if you want seeding.</span>
-          <textarea rows={6} className="field py-3 leading-7" value={entrants} onChange={(e) => { setEntrants(e.target.value); setError(null); }} aria-label="Teams or players, one per line" />
+          <textarea name="entrants" rows={6} className="field py-3 leading-7" value={entrants} onChange={(e) => { setEntrants(e.target.value); setError(null); }} aria-label="Teams or players, one per line" />
         </label>
         {names.length > 0 && (
           <ol aria-label="Entrants so far" className="flex flex-wrap gap-2">
@@ -200,7 +215,7 @@ export function CreateTournament() {
       </section>
 
       <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" className="btn btn-lg btn-accent">Create tournament</button>
+        <button type="submit" disabled={!ready} className="btn btn-lg btn-accent">Create tournament</button>
         <p aria-live="polite" className="text-sm font-semibold text-danger">{error}</p>
       </div>
     </form>

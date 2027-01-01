@@ -1,8 +1,8 @@
 # HostMyMatch status
 
 - **Current phase:** 3 — Foundation (database, tenancy, sign-in and organizations merged; prototype redesigned)
-- **Current milestone:** owner's UI brief, step 1 of 6 done: violet house look (ADR-0010). Before it, the visual revamp (ADR-0009): five sport themes plus Cloud and Candy, themed form controls, martial arts split, flagship screens, in review as stacked PRs → next: connect the web app to the tournaments API
-- **Last updated:** 2027-01-02 · **Branch:** `feat/web-violet-brand`; PRs #12–#23 merged, #24 and #25 open on github.com/akshaykumar33/HostMyMatch (public)
+- **Current milestone:** owner's UI brief, step 2 of 6 done: live 3D home page (ADR-0011) and one quiet theme on every page (ADR-0012) → next: explore page and real Paris 2024 badminton results
+- **Last updated:** 2027-01-02 · **Branch:** `feat/web-3d-hero`; PRs #12–#24 merged, #25, #26 and this one open on github.com/akshaykumar33/HostMyMatch (public)
 - **Blockers:** GitGuardian incidents 44296649/44296650 to mark as false positives; P0-010 (AWS keys) is owner-only; remaining decisions in [decisions.md](decisions.md)
 - **Cloud spend:** estimated $0 · actual $0 (no resources created)
 

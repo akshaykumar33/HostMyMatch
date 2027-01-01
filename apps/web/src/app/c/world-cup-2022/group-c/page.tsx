@@ -13,21 +13,21 @@ export default function GroupCPage() {
   return (
     <div>
       <section className="relative overflow-hidden bg-field text-field-ink">
-        <div className="relative z-10 mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6 sm:pb-24 sm:pt-14">
+        <div className="relative z-10 mx-auto max-w-6xl px-4 pb-14 pt-8 sm:px-6 sm:pb-16 sm:pt-10">
           <nav aria-label="Breadcrumb" className="text-sm text-field-ink">
             <Link href="/" className="hover:underline">Home</Link> <span aria-hidden>/</span>{" "}
             <Link href="/c/world-cup-2022" className="hover:underline">World Cup 2022</Link> <span aria-hidden>/</span> Group C
           </nav>
-          <h1 className="anim-rise display mt-4 text-[clamp(3rem,9vw,7.5rem)] font-black">Group C</h1>
+          <h1 className="anim-rise headline mt-4 text-4xl sm:text-5xl lg:text-6xl">Group C</h1>
           <p className="anim-rise mt-3 max-w-[52ch] text-lg text-field-ink" style={{ animationDelay: "120ms" }}>
             The group where Saudi Arabia beat Argentina, and Poland edged Mexico on goal difference to reach the knockouts.
           </p>
         </div>
-        <TeamRibbon teams={groupC.participants} className="absolute inset-x-0 bottom-0 h-8 sm:h-12" />
+        <TeamRibbon teams={groupC.participants} className="absolute inset-x-0 bottom-0 h-3 sm:h-4" />
       </section>
 
       <section aria-labelledby="table-heading" className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <h2 id="table-heading" className="display text-4xl font-black">Table</h2>
+        <h2 id="table-heading" className="display text-3xl font-black">Table</h2>
         <div className="mt-5 overflow-x-auto">
           <table className="w-full border-collapse text-left sm:min-w-[560px]">
             <caption className="sr-only">Group C final standings, top {QUALIFY} qualify</caption>
@@ -85,7 +85,7 @@ export default function GroupCPage() {
       </section>
 
       <section aria-labelledby="results-heading" className="mx-auto max-w-6xl px-4 pb-12 sm:px-6">
-        <h2 id="results-heading" className="display text-4xl font-black">Results</h2>
+        <h2 id="results-heading" className="display text-3xl font-black">Results</h2>
         <ul className="mt-4 grid gap-2 sm:grid-cols-2">
           {groupC.results.map((r) => {
             const home = groupTeam(r.home) ?? null;
