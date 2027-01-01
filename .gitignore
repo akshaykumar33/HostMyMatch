@@ -31,6 +31,9 @@ credentials
 .terraform/
 .claude/settings.local.json
 
+# Example accounts made by pnpm demo:up (holds a local password)
+infrastructure/local/.demo/
+
 # OS and editor
 .DS_Store
 Thumbs.db

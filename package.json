@@ -15,6 +15,11 @@
     "web:dev": "pnpm --filter @hostmymatch/web dev",
     "web:build": "pnpm --filter @hostmymatch/web build",
     "web:e2e": "pnpm --filter @hostmymatch/web exec playwright test",
-    "verify": "pnpm check:ci && pnpm test:engineering && pnpm test:engine && pnpm --filter @hostmymatch/competition-engine typecheck && pnpm --filter @hostmymatch/web lint && pnpm web:build"
+    "demo:up": "node infrastructure/local/demo.mjs",
+    "verify": "pnpm check:ci && pnpm test:engineering && pnpm test:engine && pnpm --filter @hostmymatch/demo-data test && pnpm --filter @hostmymatch/competition-engine typecheck && pnpm --filter @hostmymatch/web lint && pnpm web:build"
+  },
+  "devDependencies": {
+    "@hostmymatch/db": "workspace:*",
+    "@hostmymatch/demo-data": "workspace:*"
   }
 }

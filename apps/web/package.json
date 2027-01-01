@@ -13,6 +13,7 @@
   "dependencies": {
     "@hostmymatch/authorization": "workspace:*",
     "@hostmymatch/competition-engine": "workspace:*",
+    "@hostmymatch/demo-data": "workspace:*",
     "gsap": "3.15.1",
     "jose": "6.3.1",
     "lucide-react": "1.96.0",

@@ -2,6 +2,7 @@
 # Profiles keep the machine light: `docker compose --profile lite up -d` starts only PostgreSQL.
 #   lite      PostgreSQL
 #   standard  + Keycloak (sign-in) on http://localhost:8180
+#   demo      the same with example accounts; started by `pnpm demo:up`, which creates them first
 # No passwords: PostgreSQL trusts connections, which is safe only because the port is bound to
 # 127.0.0.1 (this machine). Never use trust authentication anywhere reachable from a network.
 
@@ -10,7 +11,7 @@ name: hostmymatch
 services:
   postgres:
     image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
-    profiles: [lite, standard]
+    profiles: [lite, standard, demo]
     environment:
       POSTGRES_DB: hostmymatch
       POSTGRES_USER: ${POSTGRES_SUPERUSER:-hmm_admin}
@@ -40,6 +41,13 @@ services:
       interval: 5s
       timeout: 5s
       retries: 60
+
+  # Same service with the example accounts imported. Use one of the two at a time: they share a port.
+  keycloak-demo:
+    extends: keycloak
+    profiles: !override [demo]
+    volumes: !override
+      - ./.demo/keycloak:/opt/keycloak/data/import:ro
 
 volumes:
   pgdata:

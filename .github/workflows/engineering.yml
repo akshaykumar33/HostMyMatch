@@ -45,6 +45,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Engine tests (includes the real World Cup replay)
         run: pnpm test:engine
+      - name: Example data plays out under every sport's rules
+        run: pnpm --filter @hostmymatch/demo-data test
       - name: Engine typecheck
         run: pnpm --filter @hostmymatch/competition-engine typecheck
       - name: Web lint
@@ -80,7 +82,7 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Migrate and prove tenant isolation (13 tests)
+      - name: Migrate and prove tenant isolation and example data (16 tests)
         run: pnpm --filter @hostmymatch/db test
       - name: Permission matrix (44 tests)
         run: pnpm --filter @hostmymatch/authorization test
