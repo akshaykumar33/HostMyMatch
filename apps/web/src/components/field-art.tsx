@@ -124,7 +124,7 @@ function Candy() {
   );
 }
 
-/** The trophy everyone is here for, with a shuttle and a glove's worth of sport in orbit. Replaced by a live 3D scene later. */
+/** The trophy everyone is here for, with a shuttle and a glove's worth of sport in orbit. The home page shows it when the live 3D scene cannot run. */
 function Violet() {
   // Unique per copy: a gradient inside a hidden copy of this drawing would paint nothing.
   const id = useId();

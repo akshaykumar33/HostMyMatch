@@ -1,6 +1,6 @@
 # HostMyMatch design system: one product, many surfaces
 
-- **Status:** v2.2, 2027-01-02 · **Decisions:** [ADR-0009](../adr/0009-theme-system.md), [ADR-0010](../adr/0010-violet-house-look.md) · **Research:** [sport themes](../research/sport-themes-2027-01.md)
+- **Status:** v2.3, 2027-01-02 · **Decisions:** [ADR-0009](../adr/0009-theme-system.md), [ADR-0010](../adr/0010-violet-house-look.md), [ADR-0011](../adr/0011-live-3d-home-page.md) · **Research:** [sport themes](../research/sport-themes-2027-01.md)
 - **Replaces:** v1 "Matchnight" (dark only, 12° angle, Speedline, Volt), kept in git history
 - **Scope:** web app on desktop, tablet and phone
 
@@ -62,8 +62,11 @@ and `.score`, which follow the theme. Body is 16 px. Numerals are tabular.
 
 - CSS for entrances and press feedback. Motion (the library) for springs that follow a finger or can be interrupted:
   navigation pill, score roll, draggable sheet, champion moment. React view transitions between pages.
-- One signature movement per theme, played once. Nothing loops except the live dot and the slow float
+- One signature movement per theme, played once. Nothing loops except the live dot, the home page's 3D scene and the slow float
   of the Violet, Cloud and Candy pictures, which stops with reduced motion.
+- The home page opens with a live 3D scene (`apps/web/src/components/hero3d/`). No other page uses 3D. Keep clouds and
+  gloves away from the sentence and the buttons. A pause button stops it.
+- GSAP is for movement tied to scrolling, only on the home page. It never changes how far the page scrolls.
 - With reduced motion, movement is removed and a short fade remains.
 - Translucent glass is for navigation only. It turns solid when the visitor asks for less transparency.
 

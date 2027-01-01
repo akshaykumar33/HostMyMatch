@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { HomeHero } from "@/components/home-hero";
+import { Reveal } from "@/components/reveal";
 import { Photo } from "@/components/photo";
 import { Scoreboard } from "@/components/scoreboard";
 import { SportIcon } from "@/lib/sport-icons";
@@ -26,6 +27,7 @@ export default function Home() {
   return (
     <>
       <HomeHero />
+      <Reveal />
 
       {/* ---------- the two sports we lead with, each in its own theme ---------- */}
       <section aria-label="Badminton and martial arts" className="grid lg:grid-cols-2">
@@ -59,7 +61,7 @@ export default function Home() {
         <h2 id="sports-title" className="headline text-5xl sm:text-6xl">Pick your sport</h2>
         <ul className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
           {sports.map((s) => (
-            <li key={s.id} data-theme={themeForFamily(s.family)}>
+            <li key={s.id} data-reveal data-theme={themeForFamily(s.family)}>
               <Link href={`/sports/${s.id}`} className="card-hover press group flex h-full min-h-32 flex-col justify-between gap-5 rounded-card border border-transparent bg-field p-4 text-field-ink">
                 <SportIcon sport={s.id} size={36} className="transition-transform duration-300 ease-[var(--ease-spring)] group-hover:-translate-y-1 motion-reduce:transform-none" />
                 <span className="headline text-2xl">{s.name}</span>
@@ -81,7 +83,7 @@ export default function Home() {
           <h2 id="host-title" className="headline text-5xl sm:text-6xl">What you can host</h2>
           <ul className="divide-y divide-line border-y border-line">
             {offers.map((o) => (
-              <li key={o.title}>
+              <li key={o.title} data-reveal>
                 <Link href={o.href} className="group grid gap-1 py-6 sm:grid-cols-[13rem_1fr_auto] sm:items-baseline sm:gap-6">
                   <span className="text-2xl font-bold group-hover:text-accent-text">{o.title}</span>
                   <span className="text-ink-2">{o.text}</span>

@@ -15,3 +15,4 @@ Only the owner moves an ADR to `accepted`. Accepted ADRs are superseded, never r
 | [0008](0008-sport-profiles.md) | Sport profiles as data over one sport-agnostic engine | accepted | 2026-12-26 |
 | [0009](0009-theme-system.md) | Theme packs as CSS custom properties | accepted | 2027-01-01 |
 | [0010](0010-violet-house-look.md) | A violet house look, with sport themes kept for sport pages | accepted | 2027-01-02 |
+| [0011](0011-live-3d-home-page.md) | Three.js and GSAP for a live 3D home page | accepted | 2027-01-02 |
