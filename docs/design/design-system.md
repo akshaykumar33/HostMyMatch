@@ -1,78 +1,74 @@
-# HostMyMatch design system: "Matchnight"
+# HostMyMatch design system: one product, five surfaces
 
-- **Status:** v1, 2026-12-26 · **Owner agent:** ux-designer · **Scope:** web app (desktop, tablet, phone), later mobile apps
-- **Product scope it serves (D10):** tournaments for organizers, casual match hosting, venue booking, for every
-  sport and esport, and every role: player, captain, organizer, scorer, venue manager, fan.
+- **Status:** v2, 2027-01-01 · **Decision:** [ADR-0009](../adr/0009-theme-system.md) · **Research:** [sport themes](../research/sport-themes-2027-01.md)
+- **Replaces:** v1 "Matchnight" (dark only, 12° angle, Speedline, Volt), kept in git history
+- **Scope:** web app on desktop, tablet and phone
 
-## 1. What the research says
+## 1. The idea
 
-| Source | Lesson we take |
-|---|---|
-| EA SPORTS rebrand (Further) | One **signature device** (their "tunnel") unifies many sports; the typeface derives from it; a toolkit spans UI, motion and sound |
-| EA SPORTS FC (Uncommon) | A strict **angle grid** (60°); a palette drawn from the stadium (Boot Black, Chalk White, Pitch Green, Turnstile Grey) |
-| ESPN identity (2026) | **One owned colour, one owned angle** (7°), a speedline, motion as a core principle |
-| Apple Sports | **Compact, heavy variable-width numerals** for scores; dense but readable grids; quiet segmented controls |
-| Riot app | Multi-game in one interface; **four card sizes** so big moments read big |
-| Instant eSports | Tab navigation; explicit **Live / Upcoming / Final** states; at-a-glance on top, depth below |
-
-Our previous versions failed because each changed colours without **owning** anything. Matchnight owns three things:
-the **12° angle**, the **Speedline** device, and **Volt** as the colour of action.
+Every sport is played on a surface with its own lines and colours. HostMyMatch is the same tool on each one, so layout,
+wording and controls never change, and the surface does. The signature is that surface, drawn to real scale.
 
 ## 2. Brand
 
-- **Name:** HostMyMatch. **Monogram:** an "H" built from two facing brackets, the shape of a match.
-- **The 12° angle:** every slab, chip, tab indicator and crest edge is cut at 12°. It reads as motion and as a bracket line.
-- **The Speedline:** three parallel bars at 12°, Blue → Volt, used as the brand mark's tail, section openers, live
-  indicators and loading. It is the one decorative element; nothing else decorates.
-- **Voice:** short, direct, sporty, never hype. "Report score", "Join match", "Book slot". Sentence case.
+- **Mark:** an H drawn as a court from above: two sidelines, the net, and one player on each side. Source:
+  `apps/web/src/components/brand.tsx`. Icon files come from it with `node scripts/icons.mjs`.
+- **Voice:** short, direct, sentence case. "Enter the result", "Create tournament". No release codes on screen.
 
-## 3. Colour
+## 3. Themes
 
-| Token | Hex | Use |
-|---|---|---|
-| `night` | `#090B10` | Page ground |
-| `steel` | `#11151D` | Raised surfaces, cards |
-| `concrete` | `#1A202B` | Inputs, hover, nested |
-| `terrace` | `#262E3C` | Borders that must be seen, pressed |
-| `line` | `#1F2633` | Hairlines |
-| `chalk` | `#F3F5F0` | Primary text (15.9:1 on night) |
-| `mist` | `#A9B1C1` | Secondary text (8.3:1) |
-| `fog` | `#7C8597` | Tertiary text (5.0:1, smallest allowed) |
-| `blue` | `#3D5BFF` | Brand, primary actions, selection |
-| `volt` | `#D4FF3A` | Action and moment: live, winner, primary CTA on dark (ink text on volt 15:1) |
-| `live` | `#FF3B30` | Live dot only |
-| `win` / `upcoming` / `final` | `#2FD17A` / `#5B7CFF` / `#7C8597` | Match states (with labels, never colour alone) |
-| `danger` | `#FF5C5C` | Destructive and errors |
+| Theme | Sports | Field | Headline font | Corners | Signature movement |
+|---|---|---|---|---|---|
+| Court | Badminton, tennis, table tennis, pickleball, padel | Court green | Anybody, wide italic capitals | 6 / 10 px | A shuttle leaves fast and drops slow |
+| Mat | Karate, taekwondo, judo, BJJ, boxing | Fresh tatami | Familjen Grotesk, sentence case | Square | Two athletes step to their marks |
+| Stadium | Football, cricket, basketball and other teams | Floodlit blue | Saira, condensed italic capitals | Rounded | A passing move across the pitch |
+| Arena | Esports | Purple | Big Shoulders capitals | Large | The winner's route through a bracket |
+| Board | Chess, carrom | Walnut | Bricolage Grotesque, sentence case | Small | A knight's route |
 
-Team and venue identities bring their own colours; the system stays neutral so every sport and club fits.
-Light theme ships later as a full token set, not an inversion.
+Values live in `apps/web/src/app/themes.css`. A tournament or sport page wears its sport's theme. Other pages wear the
+visitor's choice from the Appearance menu, in light, dark or automatic mode.
 
-## 4. Type
+**Two rules that are easy to break:**
 
-- **Saira** (variable: width 50–125, weight 100–900): display, headings, numerals. Scores at width 62, weight 800.
-  Headlines at width 75, weight 800. Wide, light labels are not used.
-- **Inter Tight**: interface and body. 16 px body, 14 px dense UI, 13 px metadata minimum.
-- Scale (1.25): 13 · 14 · 16 · 20 · 25 · 31 · 39 · 49 · 61 · 76. Display tracking −1 %, body 0.
-- Numerals are always tabular.
+- **Athlete colours are not theme colours.** Karate is red and blue, judo white and blue. They come from the sport profile,
+  always appear with their name, and never change with a theme.
+- **No costume.** No brush lettering, rising suns or belt colours as decoration. Belts state a rank; they are not an accent.
 
-## 5. Shape, space, depth, motion
+## 4. Tokens
 
-- 4 px grid. Card padding 16 / 20 / 24 by size. Section spacing 48–80.
-- Radius: 6 px on controls, 10 px on cards, with the 12° cut on hero slabs and chips only.
-- Depth by surface lift (night → steel → concrete), never heavy shadows. Focus ring: 2 px Volt, 2 px offset.
-- Motion: 180 ms ease-out for UI; one orchestrated hero entrance per page (Speedline sweep); live dot pulse.
-  All motion stops under `prefers-reduced-motion`.
+Components use only these names, never raw colours:
 
-## 6. Components
+| Group | Tokens |
+|---|---|
+| Ground | `ground`, `surface`, `surface-2`, `surface-3`, `line`, `line-strong` |
+| Text | `ink`, `ink-2`, `ink-3` |
+| Action | `accent`, `accent-ink` (text on it), `accent-text` (accent used as text) |
+| Field | `field`, `field-ink`, `field-mark` |
+| State | `win`, `upcoming`, `danger`, `final`, always with a word |
+| Shape | `rounded-ctl`, `rounded-card` |
 
-App shell (top bar desktop, **bottom tab bar on phones**) · Speedline · Logo · Button (volt, blue, ghost, danger;
-sm/md/lg; loading, disabled) · Icon button · Chip and status pill · Segmented control (Live / Upcoming / Results) ·
-Tabs · Card in **four sizes** (hero, feature, standard, compact) · Match card · Tournament card · Casual-match card ·
-Venue card · Team crest · Score display · Bracket · Standings table · Stat bar · Stepper (wizards) · Form field with
-label, hint and error · Select · Toggle · Dialog and bottom sheet · Toast · Empty state · Skeleton · Avatar stack ·
-Role badge.
+A photo with text on it carries `data-mode="dark"`, so it stays dark in light mode.
 
-## 7. Information architecture and flows by role
+## 5. Type
+
+Instrument Sans for the interface, one headline font per theme. Headlines, names and scores use `.headline`, `.display`
+and `.score`, which follow the theme. Body is 16 px. Numerals are tabular.
+
+## 6. Motion
+
+- CSS for entrances and press feedback. Motion (the library) for springs that follow a finger or can be interrupted:
+  navigation pill, score roll, draggable sheet, champion moment. React view transitions between pages.
+- One signature movement per theme, played once. Nothing loops except the live dot.
+- With reduced motion, movement is removed and a short fade remains.
+- Translucent glass is for navigation only. It turns solid when the visitor asks for less transparency.
+
+## 7. Components
+
+Top bar and floating phone tab bar · Appearance menu · PageHero · FieldArt · Photo · SportIcon · SideTag · ScoreField
+(type or tap) · Flip (rolling number) · Bracket (one round at a time on phones) · Scoreboard · StatusChip · buttons
+(`btn-accent`, `btn-quiet`, `btn-field`, `btn-danger`) · report sheet.
+
+## 8. Information architecture and flows by role
 
 | Area | Who | Primary flow |
 |---|---|---|
@@ -87,7 +83,7 @@ Navigation (phone bottom bar): **Home · Play · Host · Venues · Account**. De
 Every screen designs: loading (skeleton), empty (with the next action), error (what happened and how to fix),
 permission denied, offline, and the populated state.
 
-## 8. Quality bar ("done" for UI)
+## 9. Quality bar ("done" for UI)
 
-Checked at 360, 768, 1280 and 1920 px · keyboard-only · contrast verified · reduced motion · no horizontal page
-scroll · real or clearly fictional placeholder content, never fake statistics presented as real.
+Checked at 360, 768, 1280 and 1920 px · light and dark · keyboard · `node scripts/contrast.mjs` passes · reduced motion ·
+no horizontal page scroll · invented content is labelled "Example", real results name their source.

@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Venues" };
 export default function VenuesPage() {
   return (
     <>
-    <PageHero title="Venues" lead="Venue booking arrives in release R6. Here is what it will do, so you know what to expect." />
+    <PageHero title="Venues" lead="You cannot book a venue here yet. This is what booking will do." />
     <div className="mx-auto max-w-5xl px-4 pb-16 sm:px-6">
       <ul className="mt-10 grid gap-4 sm:grid-cols-3">
         {[

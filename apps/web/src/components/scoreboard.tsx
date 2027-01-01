@@ -3,7 +3,7 @@ import { readableOn } from "./team-badge";
 
 /**
  * The broadcast scoreline: each side is a slab in its own team colour, the score sits on the
- * cobalt centre, and the winner's name carries the signal-yellow underline.
+ * field-coloured centre, and the winner's name is underlined.
  */
 export function Scoreboard({ match, size = "lg" }: { match: KnockoutMatch; size?: "md" | "lg" }) {
   if (!match.result || !match.home || !match.away) return null;
@@ -14,8 +14,8 @@ export function Scoreboard({ match, size = "lg" }: { match: KnockoutMatch; size?
       className={`anim-wipe flex min-w-0 items-center ${align === "right" ? "justify-end text-right" : ""} px-3 sm:px-6`}
       style={{ background: team.color, color: readableOn(team.color ?? "#5f6480"), animationDelay: `${delay}ms` }}
     >
-      <span className={`display min-w-0 truncate py-3 leading-[1.3] font-black ${big ? "text-3xl sm:text-6xl" : "text-2xl sm:text-4xl"}`}>
-        <span className={winner?.id === team.id ? "border-b-[6px] border-accent-text pb-1" : "opacity-80"}>
+      <span className={`display min-w-0 truncate py-3 leading-[1.3] font-black ${big ? "text-3xl sm:text-6xl" : "text-2xl sm:text-5xl"}`}>
+        <span className={winner?.id === team.id ? "border-b-[6px] border-current pb-1" : "opacity-80"}>
           <span className="sm:hidden">{team.code ?? team.name}</span>
           <span className="hidden sm:inline">{team.name}</span>
         </span>

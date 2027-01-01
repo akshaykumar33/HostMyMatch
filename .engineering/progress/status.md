@@ -1,8 +1,8 @@
 # HostMyMatch status
 
 - **Current phase:** 3 — Foundation (database, tenancy, sign-in and organizations merged; prototype redesigned)
-- **Current milestone:** sport profiles (ADR-0008) and cinematic redesign merged → next: R2d, tournaments in the API and database
-- **Last updated:** 2026-12-26 · **Branch:** `main`, PRs #12–#19 merged on github.com/akshaykumar33/HostMyMatch (public)
+- **Current milestone:** visual revamp (ADR-0009): five sport themes, martial arts split, flagship screens, in review as stacked PRs → next: connect the web app to the tournaments API
+- **Last updated:** 2027-01-01 · **Branch:** `feat/web-flagship-screens`; PRs #12–#20 merged on github.com/akshaykumar33/HostMyMatch (public)
 - **Blockers:** GitGuardian incidents 44296649/44296650 to mark as false positives; P0-010 (AWS keys) is owner-only; remaining decisions in [decisions.md](decisions.md)
 - **Cloud spend:** estimated $0 · actual $0 (no resources created)
 

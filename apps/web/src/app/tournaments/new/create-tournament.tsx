@@ -3,11 +3,14 @@
 import { useEffect, useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check } from "lucide-react";
-import { recommendedSwissRounds, SPORTS, sportById, type SportProfile } from "@hostmymatch/competition-engine";
+import { recommendedSwissRounds, sportById, type SportProfile } from "@hostmymatch/competition-engine";
 import { DEFAULT_SETTINGS, FORMATS, newId, saveTournament, toParticipants, type Format, type Settings, type Tournament } from "@/lib/tournaments";
+import { usePageTheme } from "@/lib/appearance";
+import { rulesFor, SPORTS_BY_FOCUS } from "@/lib/sport-info";
+import { themeForFamily } from "@/lib/themes";
 import { SportIcon } from "@/lib/sport-icons";
 
-const field = "h-11 w-full rounded-md border border-line-strong bg-surface-2 px-3 text-ink outline-none focus:border-accent-text";
+const field = "field";
 const label = "text-sm font-semibold";
 
 function validate(name: string, names: string[], format: Format, s: Settings): string | null {
@@ -25,22 +28,6 @@ function validate(name: string, names: string[], format: Format, s: Settings): s
   return null;
 }
 
-const TIE_BREAK_NAMES: Record<string, string> = {
-  scoreDifference: "difference", scoreFor: "scored", headToHeadPoints: "head-to-head", headToHeadScoreDifference: "head-to-head difference",
-};
-
-/** The rules card: what this sport's profile will do, in plain words. */
-function rulesFor(s: SportProfile): string[] {
-  const unit = s.entry.kind === "outcome" ? "Result" : s.entry.unit;
-  const lines = [
-    s.entry.kind === "outcome" ? `Enter each ${s.terms.match.toLowerCase()} as a ${s.allowsDraw ? "win, draw or loss" : "win or a loss"}.` : `Scores are entered as ${unit.toLowerCase()}.`,
-    `${s.terms.table}: win ${s.points.win}${s.allowsDraw ? `, draw ${s.points.draw}` : ""}, loss ${s.points.loss}.`,
-    `Ties on points split by ${s.tieBreakers.slice(1).map((t) => TIE_BREAK_NAMES[t] ?? t).join(", then ")}.`,
-    s.decider.kind === "shootout" ? `A level knockout ${s.terms.match.toLowerCase()} goes to a ${s.decider.label.toLowerCase()}.` : `A ${s.terms.match.toLowerCase()} cannot end level.`,
-  ];
-  return [...lines, ...(s.gaps ?? [])];
-}
-
 export function CreateTournament() {
   const router = useRouter();
   const ids = useId();
@@ -52,6 +39,7 @@ export function CreateTournament() {
   const [entrants, setEntrants] = useState("");
   const [error, setError] = useState<string | null>(null);
   const sport = sportById(sportId);
+  usePageTheme(themeForFamily(sport.family)); // the page changes into the sport you pick
   const names = entrants.split("\n").map((s) => s.trim()).filter(Boolean);
   const set = <K extends keyof Settings>(k: K, v: Settings[K]) => { setSettings((s) => ({ ...s, [k]: v })); setError(null); };
 
@@ -65,7 +53,7 @@ export function CreateTournament() {
   // A sport can arrive from a link (/tournaments/new?sport=cricket); unknown values are ignored.
   useEffect(() => {
     const wanted = new URLSearchParams(window.location.search).get("sport");
-    const s = SPORTS.find((x) => x.id === wanted);
+    const s = SPORTS_BY_FOCUS.find((x) => x.id === wanted);
     if (!s) return;
     const frame = requestAnimationFrame(() => pickSport(s));
     return () => cancelAnimationFrame(frame);
@@ -91,8 +79,8 @@ export function CreateTournament() {
       {/* ---------- sport ---------- */}
       <fieldset>
         <legend className="headline mb-5 mt-10 text-4xl">Sport</legend>
-        <div className="grid grid-cols-4 gap-2 lg:grid-cols-8">
-          {SPORTS.map((s) => {
+        <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-7">
+          {SPORTS_BY_FOCUS.map((s) => {
             const on = s.id === sportId;
             return (
               <label key={s.id} className={`relative flex cursor-pointer flex-col items-center gap-2 rounded-lg border px-2 py-4 text-center text-sm font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent-text ${on ? "border-accent-text bg-accent text-accent-ink" : "border-line bg-surface text-ink hover:border-line-strong"}`}>
@@ -129,7 +117,7 @@ export function CreateTournament() {
                 <input type="radio" name="format" value={f.id} checked={format === f.id} onChange={() => { setFormat(f.id); setError(null); }} className="sr-only" />
                 <span className="flex flex-wrap items-center gap-2 font-semibold">
                   <span>{f.name}</span>
-                  {recommended && sport.id !== "other" && <span className="chip bg-surface-3 px-2 py-0.5 text-[11px] font-bold text-accent-text">Popular in {sport.name.toLowerCase()}</span>}
+                  {recommended && sport.id !== "other" && <span className="chip bg-surface-3 px-2 py-0.5 text-[11px] font-bold text-accent-text">Suits {sport.name.toLowerCase()}</span>}
                 </span>
                 <span className="text-sm text-ink-2">{f.blurb}</span>
                 <span className="mt-1 text-xs text-ink-3">Good for: {f.good}</span>
@@ -188,7 +176,7 @@ export function CreateTournament() {
         <section aria-labelledby={`${ids}-rules`} className="relative overflow-hidden rounded-xl border border-line bg-surface p-5">
           <h2 id={`${ids}-rules`} className="display relative text-2xl">{sport.name} rules we apply</h2>
           <ul className="relative mt-3 grid gap-1.5 pr-16 text-sm text-ink-2">
-            {rulesFor(sport).map((r) => <li key={r} className="flex gap-2"><Check size={16} className="mt-0.5 shrink-0 text-accent-text" aria-hidden />{r}</li>)}
+            {[...rulesFor(sport), ...(sport.gaps ?? [])].map((r) => <li key={r} className="flex gap-2"><Check size={16} className="mt-0.5 shrink-0 text-accent-text" aria-hidden />{r}</li>)}
           </ul>
         </section>
       )}
@@ -198,13 +186,13 @@ export function CreateTournament() {
         <h2 id={`${ids}-entrants`} className="headline text-4xl">Teams or players</h2>
         <label className="grid gap-2">
           <span className="text-sm text-ink-2">One per line, strongest first if you want seeding.</span>
-          <textarea rows={8} className="rounded-md border border-line-strong bg-surface-2 px-3 py-2 text-base leading-7 text-ink outline-none focus:border-accent-text" value={entrants} onChange={(e) => { setEntrants(e.target.value); setError(null); }} aria-label="Teams or players, one per line" />
+          <textarea rows={8} className="field py-2 leading-7" value={entrants} onChange={(e) => { setEntrants(e.target.value); setError(null); }} aria-label="Teams or players, one per line" />
         </label>
         <p className="tabular text-sm text-ink-3">{names.length} entrant{names.length === 1 ? "" : "s"}</p>
       </section>
 
       <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" className="chip h-12 bg-accent px-8 font-bold text-accent-ink hover:brightness-95">Create tournament</button>
+        <button type="submit" className="btn btn-lg btn-accent">Create tournament</button>
         <p aria-live="polite" className="text-sm font-semibold text-danger">{error}</p>
       </div>
     </form>

@@ -1,0 +1,78 @@
+import { expect, test } from "@playwright/test";
+
+test("a chosen mode and theme apply at once and survive a reload", async ({ page }) => {
+  await page.goto("/host");
+  const html = page.locator("html");
+  await page.getByRole("button", { name: "Appearance" }).click();
+  await page.getByText("Light", { exact: true }).click();
+  await page.getByText("Martial arts", { exact: true }).click();
+  await expect(html).toHaveAttribute("data-mode", "light");
+  await expect(html).toHaveAttribute("data-theme", "mat");
+  await page.reload();
+  await expect(html).toHaveAttribute("data-mode", "light");
+  await expect(html).toHaveAttribute("data-theme", "mat");
+});
+
+test("picking a sport on the home page re-dresses it, and leaving restores the visitor's theme", async ({ page, isMobile }) => {
+  await page.goto("/");
+  const html = page.locator("html");
+  await expect(html).toHaveAttribute("data-theme", "court");
+  await page.getByRole("group", { name: "See it for your sport" }).getByText("Karate").click();
+  await expect(html).toHaveAttribute("data-theme", "mat");
+  await expect(page.getByText("Kumite, final")).toBeVisible();
+  await page.getByRole("navigation", { name: "Main" }).filter({ visible: true }).getByRole("link", { name: "Venues" }).click();
+  await expect(page).toHaveURL(/venues/);
+  await expect(html).toHaveAttribute("data-theme", "court");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), isMobile ? "phone" : "desktop").toBe(true);
+});
+
+test("a sport page wears its theme and leads to a tournament of that sport", async ({ page }) => {
+  await page.goto("/sports/judo");
+  await expect(page.getByRole("heading", { level: 1, name: "Judo" })).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "mat");
+  await page.getByRole("main").getByRole("link", { name: "Create a tournament" }).click();
+  await expect(page.getByRole("radio", { name: "Judo", exact: true })).toBeChecked();
+  await page.goto("/sports/quidditch");
+  await expect(page.getByText("This page could not be found.")).toBeVisible();
+});
+
+test("scores can be tapped up, and the next round of the bracket is one tap away on a phone", async ({ page, isMobile }) => {
+  await page.goto("/tournaments/new?sport=karate");
+  await expect(page.getByRole("radio", { name: "Karate", exact: true })).toBeChecked();
+  await page.getByText("Single elimination", { exact: true }).click();
+  await page.getByLabel("Tournament name").fill("Kumite open");
+  await page.getByLabel("Teams or players, one per line").fill("Aiko\nBram\nChen\nDara");
+  await page.getByRole("button", { name: "Create tournament" }).click();
+  await page.getByRole("button", { name: /^Report / }).first().click();
+  const d = page.getByRole("dialog");
+  await expect(d.getByText("Red", { exact: true })).toBeVisible();
+  const add = d.getByRole("button", { name: /^Add one to / });
+  await add.nth(0).click();
+  await add.nth(0).click();
+  await expect(d.getByRole("textbox").nth(0)).toHaveValue("2");
+  await add.nth(1).click();
+  await d.getByRole("button", { name: "Save result" }).click();
+  await expect(d).toBeHidden();
+  await page.getByRole("tab", { name: "Bracket" }).click();
+  if (!isMobile) return;
+  const final = page.getByRole("group", { name: "Rounds" }).getByRole("button", { name: "Final", exact: true });
+  await final.click();
+  await expect(final).toHaveAttribute("aria-current", "true");
+  await expect(page.getByRole("region", { name: "Final", exact: true })).toBeInViewport();
+});
+
+test("photo panels stay dark in light mode, so their white text stays readable", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-mode", "light");
+  const grounds = await page.locator('article[data-mode="dark"]').evaluateAll((els) => els.map((el) => getComputedStyle(el).getPropertyValue("--ground").trim()));
+  expect(grounds).toEqual(["#07201a", "#111216"]);
+});
+
+test.describe("reduced motion", () => {
+  test.use({ contextOptions: { reducedMotion: "reduce" } });
+  test("nothing keeps moving", async ({ page }) => {
+    await page.goto("/");
+    await expect.poll(() => page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").length)).toBe(0);
+  });
+});

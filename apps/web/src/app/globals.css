@@ -127,6 +127,7 @@
 
 /* ---------- motion ---------- */
 @keyframes rise { from { transform: translateY(14px); opacity: 0; } }
+@keyframes advance { from { transform: translateX(-16px); opacity: 0; } }
 @keyframes wipe-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes draw-x { from { transform: scaleX(0); } }
 @keyframes draw-y { from { transform: scaleY(0); } }
@@ -134,6 +135,7 @@
 @keyframes pulse { 50% { opacity: 0.35; } }
 
 .anim-rise { animation: rise 520ms var(--ease-out-firm) both; }
+.anim-advance { animation: advance 420ms var(--ease-out-firm) both; }
 .anim-wipe { animation: wipe-in 620ms var(--ease-out-firm) both; }
 .anim-ribbon { animation: ribbon 900ms var(--ease-out-firm) both; }
 .draw-x { transform-origin: left center; animation: draw-x 240ms ease-out both; }
@@ -143,7 +145,7 @@
 /* Reduced motion keeps a short fade so a change is still noticed, and removes all movement. */
 @keyframes fade-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .anim-rise, .anim-wipe, .anim-ribbon { animation: fade-in 160ms ease-out both !important; }
+  .anim-rise, .anim-advance, .anim-wipe, .anim-ribbon { animation: fade-in 160ms ease-out both !important; }
   .draw-x, .draw-y, .live-dot { animation: none !important; }
   .btn:active { transform: none; }
 }
@@ -190,3 +192,12 @@
 [data-theme="mat"] .btn-field { color: #ffffff; }
 .btn-field-quiet { border: 1px solid currentColor; }
 .bg-field :focus-visible { outline-color: var(--field-ink); }
+
+/* Page changes: the old page leaves fast, the new one rises in. Navigation bars hold still. */
+::view-transition-old(.page) { animation: fade-out 110ms ease-in both; }
+::view-transition-new(.page) { animation: fade-in 260ms ease-out 60ms both, page-rise 320ms var(--ease-out-firm) 60ms both; }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes page-rise { from { transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.page), ::view-transition-new(.page) { animation-name: none; }
+}

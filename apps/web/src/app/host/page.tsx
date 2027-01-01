@@ -22,8 +22,8 @@ export default function HostPage() {
         </Link>
 
         {[
-          { icon: Users, title: "A casual match", text: "Post a game, fill the spots, find an opponent team, split the cost.", when: "Coming in R5" },
-          { icon: MapPin, title: "At a venue", text: "Book a turf or court slot and host your match there.", when: "Coming in R6" },
+          { icon: Users, title: "A casual match", text: "Post a game, fill the spots, find an opponent team, split the cost.", when: "Coming later" },
+          { icon: MapPin, title: "At a venue", text: "Book a hall, court or turf slot and host your match there.", when: "Coming later" },
         ].map(({ icon: Icon, title, text, when }) => (
           <div key={title} aria-disabled className="card grid gap-4 p-6 opacity-80 sm:grid-cols-[auto_1fr_auto] sm:items-center">
             <span className="grid size-14 place-items-center rounded-xl bg-surface-2 text-ink-2"><Icon size={28} aria-hidden /></span>

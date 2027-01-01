@@ -1,5 +1,7 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { roundName, type KnockoutMatch, type KnockoutState, type Participant } from "@hostmymatch/competition-engine";
+import { RoundScroller } from "./round-scroller";
 import { TeamBadge, readableOn } from "./team-badge";
 
 // Each round shares the same column height and splits it equally between its matches, so a
@@ -31,22 +33,24 @@ export function Bracket({ state, hrefFor, onSelect, selectedId, still = false, s
   const delay = (r: number, extra = 0) => (still ? undefined : { animationDelay: `${r * STEP + extra}ms` });
   const anim = (cls: string) => (still ? "" : cls);
 
+  const labels = state.rounds.map((_, r) => roundLabel(r + 1, total));
+
   return (
-    <div className="overflow-x-auto pb-3" role="region" aria-label="Bracket" tabIndex={0}>
+    <RoundScroller labels={showChampion ? [...labels, "Champion"] : labels}>
       <div className="flex min-w-max">
         {state.rounds.map((round, r) => (
-          <section key={r} aria-label={roundLabel(r + 1, total)} className="flex w-[252px] flex-col">
-            <h3 className="display mb-3 px-4 text-xl font-extrabold text-ink-2">{roundLabel(r + 1, total)}</h3>
-            <ol className="flex flex-col" style={{ height }}>
+          <section key={r} data-round aria-label={labels[r]} className="flex w-[calc(100vw-4rem)] snap-start flex-col md:w-[252px]">
+            <h3 className="display mb-3 px-1 text-xl md:px-4 font-extrabold text-ink-2">{labels[r]}</h3>
+            <ol className="flex flex-col md:h-(--h)" style={{ "--h": `${height}px` } as CSSProperties}>
               {pairs(round).map((pair, p) => (
-                <li key={p} className="relative flex flex-1 flex-col">
+                <li key={p} className="relative flex flex-col md:flex-1">
                   {pair.map((m) => (
-                    <div key={m.id} className="relative flex flex-1 items-center px-4">
+                    <div key={m.id} className="relative flex items-center px-1 py-1.5 md:flex-1 md:px-4 md:py-0">
                       {connectors && r > 0 && (
-                        <span aria-hidden className={`absolute left-0 top-1/2 h-0.5 w-4 bg-line-strong ${anim("draw-x")}`} style={delay(r, -80)} />
+                        <span aria-hidden className={`hidden md:block absolute left-0 top-1/2 h-0.5 w-4 bg-line-strong ${anim("draw-x")}`} style={delay(r, -80)} />
                       )}
                       {connectors && r < total - 1 && (
-                        <span aria-hidden className={`absolute right-0 top-1/2 h-0.5 w-4 bg-line-strong ${anim("draw-x")}`} style={delay(r, 180)} />
+                        <span aria-hidden className={`hidden md:block absolute right-0 top-1/2 h-0.5 w-4 bg-line-strong ${anim("draw-x")}`} style={delay(r, 180)} />
                       )}
                       <div className={`w-full ${anim("anim-rise")}`} style={delay(r)}>
                         <MatchCell match={m} href={hrefFor?.(m)} onSelect={onSelect} selected={selectedId === m.id} />
@@ -54,7 +58,7 @@ export function Bracket({ state, hrefFor, onSelect, selectedId, still = false, s
                     </div>
                   ))}
                   {connectors && r < total - 1 && pair.length === 2 && (
-                    <span aria-hidden className={`absolute bottom-1/4 right-0 top-1/4 w-0.5 bg-line-strong ${anim("draw-y")}`} style={delay(r, 260)} />
+                    <span aria-hidden className={`hidden md:block absolute bottom-1/4 right-0 top-1/4 w-0.5 bg-line-strong ${anim("draw-y")}`} style={delay(r, 260)} />
                   )}
                 </li>
               ))}
@@ -62,10 +66,10 @@ export function Bracket({ state, hrefFor, onSelect, selectedId, still = false, s
           </section>
         ))}
         {showChampion && (
-        <section aria-label="Champion" className="flex w-[220px] flex-col">
-          <h3 className="display mb-3 px-4 text-xl font-extrabold text-ink-2">Champion</h3>
-          <div className="relative flex items-center px-4" style={{ height }}>
-            <span aria-hidden className={`absolute left-0 top-1/2 h-0.5 w-4 bg-line-strong ${anim("draw-x")}`} style={delay(total, -80)} />
+        <section data-round aria-label="Champion" className="flex w-[calc(100vw-2rem)] snap-start flex-col md:w-[220px]">
+          <h3 className="display mb-3 px-1 text-xl md:px-4 font-extrabold text-ink-2">Champion</h3>
+          <div className="relative flex items-center px-1 md:h-(--h) md:px-4" style={{ "--h": `${height}px` } as CSSProperties}>
+            <span aria-hidden className={`hidden md:block absolute left-0 top-1/2 h-0.5 w-4 bg-line-strong ${anim("draw-x")}`} style={delay(total, -80)} />
             <div className={`w-full ${anim("anim-wipe")}`} style={delay(total)}>
               <Champion team={state.champion} />
             </div>
@@ -73,7 +77,7 @@ export function Bracket({ state, hrefFor, onSelect, selectedId, still = false, s
         </section>
         )}
       </div>
-    </div>
+    </RoundScroller>
   );
 }
 
@@ -159,15 +163,15 @@ function Row({ match, side }: { match: KnockoutMatch; side: "home" | "away" }) {
   const pens = match.result?.penalties?.[side];
   const color = team?.color ?? "var(--line-strong)";
   return (
-    <div className={`flex h-9 items-center gap-2.5 pr-0 ${complete && !won ? "text-ink-3" : "text-ink"}`}>
+    <div className={`flex h-12 items-center md:h-9 gap-2.5 pr-0 ${complete && !won ? "text-ink-3" : "text-ink"}`}>
       <span aria-hidden className="h-full w-1.5 shrink-0" style={{ background: color }} />
       <TeamBadge team={team} />
-      <span className={`min-w-0 flex-1 truncate text-[15px] ${won ? "font-bold" : ""}`}>
+      <span key={team?.id ?? "open"} className={`anim-advance min-w-0 flex-1 truncate text-[15px] ${won ? "font-bold" : ""}`}>
         {team?.name ?? (match.status === "bye" ? "Bye" : "To be decided")}
       </span>
       {pens !== undefined && <span className="tabular text-xs text-ink-3">({pens})</span>}
       <span
-        className={`display tabular grid h-full w-9 place-items-center text-xl font-black ${won ? "" : ""}`}
+        className={`display tabular grid h-full w-12 place-items-center md:w-9 text-xl font-black`}
         style={won ? { background: color, color: readableOn(team?.color ?? "#5f6480") } : undefined}
       >
         {score ?? ""}
