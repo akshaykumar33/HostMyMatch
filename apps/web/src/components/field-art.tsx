@@ -131,7 +131,7 @@ function Violet() {
   return (
     <svg viewBox="0 0 130 84">
       <defs>
-        <radialGradient id={`${id}orb`} cx="0.35" cy="0.3"><stop stopColor="#a99bff" /><stop offset="1" stopColor="#5f52ee" /></radialGradient>
+        <radialGradient id={`${id}orb`} cx="0.35" cy="0.3"><stop stopColor="#dcd5ff" /><stop offset="1" stopColor="#a99bff" /></radialGradient>
         <linearGradient id={`${id}gold`} x1="0" x2="1"><stop stopColor="#ffd98a" /><stop offset="0.45" stopColor="#ffb938" /><stop offset="1" stopColor="#e58a1c" /></linearGradient>
       </defs>
       <circle cx="70" cy="42" r="35" fill={`url(#${id}orb)`} />
@@ -147,7 +147,7 @@ function Violet() {
       </g>
       <g className="art-float" style={{ animationDelay: "-1.8s" }}>
         <g transform="translate(24 30) rotate(-32)">
-          <path d="M-9 -15Q-6 -18 -3 -15Q0 -18 3 -15Q6 -18 9 -15L4.5 4H-4.5Z" fill="#ffffff" /><path d="M-3 -15L-1.5 4M3 -15L1.5 4M-6.8 -6H6.8" stroke="#a99bff" strokeWidth="0.7" />
+          <path d="M-9 -15Q-6 -18 -3 -15Q0 -18 3 -15Q6 -18 9 -15L4.5 4H-4.5Z" fill="#ffffff" stroke="#a99bff" strokeWidth="0.6" /><path d="M-3 -15L-1.5 4M3 -15L1.5 4M-6.8 -6H6.8" stroke="#a99bff" strokeWidth="0.7" />
           <path d="M-5 3.5H5V6A5 5 0 0 1-5 6Z" fill="#fff3d0" /><path d="M-5 3.5H5" stroke="#79dcc0" strokeWidth="1.6" />
         </g>
       </g>

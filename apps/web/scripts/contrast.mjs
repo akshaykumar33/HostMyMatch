@@ -25,9 +25,11 @@ const need = (label, fg, bg, min) => {
 
 for (const theme of themes) {
   const t = vars(block(`[data-theme="${theme}"] {`));
-  need(`${theme} field text`, t["field-ink"], t.field, 4.5);
-  need(`${theme} field mark`, t["field-mark"], t.field, 3);
   for (const [p, mode] of [["l", "light"], ["d", "dark"]]) {
+    // A theme has one field colour, or one per mode.
+    const field = (name) => t[`${p}-${name}`] ?? t[name];
+    need(`${theme} ${mode} field text`, field("field-ink"), field("field"), 4.5);
+    need(`${theme} ${mode} field mark`, field("field-mark"), field("field"), 3);
     const status = vars(block(`[data-mode="${mode}"], `));
     for (const bg of ["ground", "surface", "surface-2"]) {
       for (const fg of ["ink", "ink-2", "ink-3", "accent-text"]) need(`${theme} ${mode} ${fg} on ${bg}`, t[`${p}-${fg}`], t[`${p}-${bg}`], 4.5);

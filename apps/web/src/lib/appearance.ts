@@ -1,16 +1,14 @@
 "use client";
 
-import { useLayoutEffect, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import { DEFAULT_THEME, MODE_KEY, THEME_KEY, isTheme, type Mode, type ThemeId } from "./themes";
 
-// The visitor's choice (mode and theme) is stored in this browser. A page about one sport can override
-// the theme while it is open; the override never touches the saved choice.
+// The visitor's choice (mode and theme) is stored in this browser and applies to every page (ADR-0012).
 
 interface Appearance { mode: Mode; theme: ThemeId }
 
 const SERVER: Appearance = { mode: "system", theme: DEFAULT_THEME };
 const listeners = new Set<() => void>();
-const overrides: ThemeId[] = [];
 let saved: Appearance | undefined;
 
 const get = (key: string) => { try { return localStorage.getItem(key); } catch { return null; } };
@@ -28,7 +26,7 @@ function apply() {
   const { mode, theme } = snapshot();
   const root = document.documentElement;
   root.dataset.mode = mode === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : mode;
-  root.dataset.theme = overrides.at(-1) ?? theme;
+  root.dataset.theme = theme;
   const ground = getComputedStyle(root).getPropertyValue("--ground").trim();
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", ground);
 }
@@ -61,16 +59,3 @@ export function setAppearance(change: Partial<Appearance>) {
 }
 
 export const useAppearance = () => useSyncExternalStore(subscribe, snapshot, () => SERVER);
-
-/** Dresses the whole page, navigation included, in a sport's theme while the caller is mounted. */
-export function usePageTheme(theme: ThemeId | undefined) {
-  useLayoutEffect(() => {
-    if (!theme) return;
-    overrides.push(theme);
-    apply();
-    return () => {
-      overrides.splice(overrides.lastIndexOf(theme), 1);
-      apply();
-    };
-  }, [theme]);
-}

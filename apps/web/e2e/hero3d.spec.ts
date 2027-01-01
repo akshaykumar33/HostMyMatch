@@ -53,9 +53,10 @@ test.describe("reduced motion", () => {
     await page.goto("/");
     await expect(scene(page)).toHaveAttribute("data-scene", /^(webgpu|webgl)$/, { timeout: 20_000 });
     await page.waitForTimeout(1000);
-    const first = await scene(page).screenshot();
+    // The visible screen: the scene is taller than a phone, and a shot of all of it would scroll the page.
+    const first = await page.screenshot();
     await page.waitForTimeout(700);
-    expect((await scene(page).screenshot()).equals(first)).toBe(true);
+    expect((await page.screenshot()).equals(first)).toBe(true);
     const hidden = await page.locator("[data-reveal]").evaluateAll((els) => els.filter((el) => getComputedStyle(el).opacity !== "1").length);
     expect(hidden).toBe(0);
   });

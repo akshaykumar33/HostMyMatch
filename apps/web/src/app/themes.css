@@ -1,6 +1,6 @@
 /*
   Theme packs (ADR-0009). Each theme states its light (--l-*) and dark (--d-*) values once; the mode blocks
-  at the end choose between them. Any element can carry data-theme (wear another sport) or
+  at the end choose between them. The page's theme sits on <html>; only the theme picker's tiles carry their own. Any element can carry
   data-mode="dark" (a photo or floodlit scene that stays dark in light mode).
   Contrast is checked by scripts/contrast.mjs.
 */
@@ -32,9 +32,15 @@
   --l-accent: #5145e8;
   --l-accent-ink: #ffffff;
   --l-accent-text: #5145e8;
-  --field: #5145e8;
-  --field-ink: #ffffff;
-  --field-mark: #79dcc0;
+  --brand: #5145e8;
+  --brand-ink: #ffffff;
+  --brand-mark: #79dcc0;
+  --d-field: #211f48;
+  --d-field-ink: #f5f3ff;
+  --d-field-mark: #79dcc0;
+  --l-field: #eae6ff;
+  --l-field-ink: #202044;
+  --l-field-mark: #0f6f55;
   --display-font: var(--font-violet);
   --display-style: normal;
   --display-case: none;
@@ -45,7 +51,7 @@
   --r-ctl: 14px;
   --r-card: 24px;
   --tilt: none;
-  --wash: radial-gradient(52rem 24rem at 96% 30%, color-mix(in oklab, var(--field) 13%, transparent), transparent 70%), radial-gradient(56rem 26rem at 0% 100%, color-mix(in oklab, var(--field) 15%, transparent), transparent 70%);
+  --wash: radial-gradient(52rem 24rem at 96% 30%, color-mix(in oklab, var(--accent) 7%, transparent), transparent 70%), radial-gradient(56rem 26rem at 0% 100%, color-mix(in oklab, var(--accent) 8%, transparent), transparent 70%);
   --show-violet: block;
   --show-court: none;
   --show-mat: none;
@@ -58,6 +64,9 @@
 
 /* Deep court green, shuttle white, line yellow. */
 [data-theme="court"] {
+  --brand: var(--field);
+  --brand-ink: var(--field-ink);
+  --brand-mark: var(--field-mark);
   --hero-fit: 0.68;
   --d-ground: #07201a;
   --d-surface: #0c2b23;
@@ -107,6 +116,9 @@
 
 /* Ink, undyed cloth, fresh tatami. */
 [data-theme="mat"] {
+  --brand: var(--field);
+  --brand-ink: var(--field-ink);
+  --brand-mark: var(--field-mark);
   --hero-fit: 1.02;
   --d-ground: #111216;
   --d-surface: #1a1c21;
@@ -156,6 +168,9 @@
 
 /* Floodlit night, pitch-side blue, volt. */
 [data-theme="stadium"] {
+  --brand: var(--field);
+  --brand-ink: var(--field-ink);
+  --brand-mark: var(--field-mark);
   --hero-fit: 1;
   --d-ground: #090c17;
   --d-surface: #12172a;
@@ -205,6 +220,9 @@
 
 /* Dark hall, plum stage, hot light. */
 [data-theme="arena"] {
+  --brand: var(--field);
+  --brand-ink: var(--field-ink);
+  --brand-mark: var(--field-mark);
   --hero-fit: 1.12;
   --d-ground: #150d19;
   --d-surface: #201526;
@@ -254,6 +272,9 @@
 
 /* Walnut and maple. */
 [data-theme="board"] {
+  --brand: var(--field);
+  --brand-ink: var(--field-ink);
+  --brand-mark: var(--field-mark);
   --hero-fit: 1;
   --d-ground: #18110d;
   --d-surface: #241a14;
@@ -303,6 +324,9 @@
 
 /* Clear morning sky, soft cloud, one pink kite. */
 [data-theme="cloud"] {
+  --brand: var(--field);
+  --brand-ink: var(--field-ink);
+  --brand-mark: var(--field-mark);
   --hero-fit: 1;
   --d-ground: #0e1a2e;
   --d-surface: #15243d;
@@ -354,6 +378,9 @@
 
 /* Strawberry milk, grape and berry. */
 [data-theme="candy"] {
+  --brand: var(--field);
+  --brand-ink: var(--field-ink);
+  --brand-mark: var(--field-mark);
   --hero-fit: 1.04;
   --d-ground: #240f1c;
   --d-surface: #331829;
@@ -445,10 +472,14 @@
   --final: #a7afba;
 }
 
+/* Violet's headers are quiet: pale lavender in light mode, deep indigo in dark (ADR-0012). Other themes have one field. */
+[data-mode="light"][data-theme="violet"], [data-mode="light"] [data-theme="violet"] { --field: var(--l-field); --field-ink: var(--l-field-ink); --field-mark: var(--l-field-mark); }
+[data-mode="dark"][data-theme="violet"], [data-mode="dark"] [data-theme="violet"] { --field: var(--d-field); --field-ink: var(--d-field-ink); --field-mark: var(--d-field-mark); }
+
 :where([data-theme]) { --tilt: perspective(1100px) rotateX(50deg) rotateZ(-24deg); --wash: none; }
 
 /* A playing surface runs behind the content. A picture with characters or a trophy needs clear space instead. */
-:root, [data-theme="violet"], [data-theme="cloud"], [data-theme="candy"] { --art-w: 19rem; --art-right: -4.5rem; --art-top: 6.75rem; --art-w-lg: 46rem; --art-right-lg: -3%; --art-top-lg: 24%; --page-art-w: 33rem; --page-art-right: 0%; --art-fade: none; --art-opacity: 1; --page-art-sm: 0.22; --art-hero-sm: 1; --art-hero-fade: none; }
+:root, [data-theme="violet"], [data-theme="cloud"], [data-theme="candy"] { --art-w: 19rem; --art-right: -4.5rem; --art-top: 6.75rem; --art-w-lg: 46rem; --art-right-lg: -3%; --art-top-lg: 24%; --page-art-w: 24rem; --page-art-right: 4%; --art-fade: none; --art-opacity: 1; --page-art-sm: 0.22; --art-hero-sm: 1; --art-hero-fade: none; }
 [data-theme="court"], [data-theme="mat"], [data-theme="stadium"], [data-theme="arena"], [data-theme="board"] { --art-w: 165%; --art-right: -50%; --art-top: 34%; --art-w-lg: min(74rem, 92%); --art-right-lg: -12%; --art-top-lg: 46%; --page-art-w: min(58rem, 80%); --page-art-right: -10%; --art-fade: linear-gradient(to right, transparent 42%, #000 74%); --art-opacity: 0.8; --page-art-sm: 0.45; --art-hero-sm: 0.45; --art-hero-fade: linear-gradient(200deg, #000 18%, transparent 52%); }
 
 /* Competitor colours belong to the sport's rules, not to a theme, so they never change with it. */

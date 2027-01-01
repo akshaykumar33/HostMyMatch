@@ -6,7 +6,6 @@ import { Photo } from "@/components/photo";
 import { Scoreboard } from "@/components/scoreboard";
 import { SportIcon } from "@/lib/sport-icons";
 import { SPORTS_BY_FOCUS } from "@/lib/sport-info";
-import { themeForFamily } from "@/lib/themes";
 import { formatDate, matchMeta, worldCup, worldCupState } from "@/lib/world-cup-2022";
 
 const martialArts = SPORTS_BY_FOCUS.filter((s) => s.family === "combat" && s.id !== "combat");
@@ -29,12 +28,12 @@ export default function Home() {
       <HomeHero />
       <Reveal />
 
-      {/* ---------- the two sports we lead with, each in its own theme ---------- */}
+      {/* ---------- the two sports we lead with, side by side ---------- */}
       <section aria-label="Badminton and martial arts" className="grid lg:grid-cols-2">
-        <article data-theme="court" data-mode="dark" className="relative isolate flex min-h-[34rem] items-end overflow-hidden bg-ground">
+        <article data-mode="dark" className="relative isolate flex min-h-[26rem] items-end overflow-hidden bg-ground">
           <Photo photo="badminton" fade="bottom" sizes="(min-width:1024px) 50vw, 100vw" className="-z-10" />
           <div className="p-6 sm:p-10">
-            <h2 className="headline text-6xl sm:text-7xl">Badminton</h2>
+            <h2 className="headline text-4xl sm:text-5xl">Badminton</h2>
             <p className="mt-3 max-w-[40ch] text-lg">Singles, doubles and club nights. Enter games won and the draw moves itself on.</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/tournaments/new?sport=badminton" className="btn btn-accent">Create a badminton draw</Link>
@@ -42,10 +41,10 @@ export default function Home() {
             </div>
           </div>
         </article>
-        <article data-theme="mat" data-mode="dark" className="relative isolate flex min-h-[34rem] items-end overflow-hidden bg-ground">
+        <article data-mode="dark" className="relative isolate flex min-h-[26rem] items-end overflow-hidden bg-ground">
           <Photo photo="judo" fade="bottom" sizes="(min-width:1024px) 50vw, 100vw" className="-z-10" />
           <div className="p-6 sm:p-10">
-            <h2 className="headline text-6xl sm:text-7xl">Martial arts</h2>
+            <h2 className="headline text-4xl sm:text-5xl">Martial arts</h2>
             <p className="mt-3 max-w-[40ch] text-lg">Five arts, five rule sets. Red and blue, white and blue: every athlete on the right side.</p>
             <ul className="mt-6 flex flex-wrap gap-2">
               {martialArts.map((s) => (
@@ -56,22 +55,22 @@ export default function Home() {
         </article>
       </section>
 
-      {/* ---------- every sport, in its own colours ---------- */}
-      <section aria-labelledby="sports-title" className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-        <h2 id="sports-title" className="headline text-5xl sm:text-6xl">Pick your sport</h2>
+      {/* ---------- every sport ---------- */}
+      <section aria-labelledby="sports-title" className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+        <h2 id="sports-title" className="headline text-3xl sm:text-4xl">Pick your sport</h2>
         <ul className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
           {sports.map((s) => (
-            <li key={s.id} data-reveal data-theme={themeForFamily(s.family)}>
-              <Link href={`/sports/${s.id}`} className="card-hover press group flex h-full min-h-32 flex-col justify-between gap-5 rounded-card border border-transparent bg-field p-4 text-field-ink">
-                <SportIcon sport={s.id} size={36} className="transition-transform duration-300 ease-[var(--ease-spring)] group-hover:-translate-y-1 motion-reduce:transform-none" />
-                <span className="headline text-2xl">{s.name}</span>
+            <li key={s.id} data-reveal>
+              <Link href={`/sports/${s.id}`} className="card card-hover press group flex h-full min-h-28 flex-col justify-between gap-4 p-4 text-ink">
+                <SportIcon sport={s.id} size={32} className="text-accent-text transition-transform duration-300 ease-[var(--ease-spring)] group-hover:-translate-y-1 motion-reduce:transform-none" />
+                <span className="text-lg font-bold">{s.name}</span>
               </Link>
             </li>
           ))}
           <li>
-            <Link href="/tournaments/new" className="group flex h-full min-h-32 flex-col justify-between gap-5 rounded-card border border-line-strong p-4">
-              <SportIcon sport="other" size={36} />
-              <span className="headline text-2xl">Any other game</span>
+            <Link href="/tournaments/new" className="group flex h-full min-h-28 flex-col justify-between gap-4 rounded-card border border-dashed border-line-strong p-4">
+              <SportIcon sport="other" size={32} className="text-accent-text" />
+              <span className="text-lg font-bold">Any other game</span>
             </Link>
           </li>
         </ul>
@@ -79,8 +78,8 @@ export default function Home() {
 
       {/* ---------- what you can host ---------- */}
       <section aria-labelledby="host-title" className="border-y border-line bg-surface">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.6fr]">
-          <h2 id="host-title" className="headline text-5xl sm:text-6xl">What you can host</h2>
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_1.6fr]">
+          <h2 id="host-title" className="headline text-3xl sm:text-4xl">What you can host</h2>
           <ul className="divide-y divide-line border-y border-line">
             {offers.map((o) => (
               <li key={o.title} data-reveal>
@@ -96,9 +95,9 @@ export default function Home() {
       </section>
 
       {/* ---------- real results ---------- */}
-      <section data-theme="stadium" aria-labelledby="real-title" className="bg-ground text-ink">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-          <h2 id="real-title" className="headline text-5xl sm:text-6xl">Real results, replayed</h2>
+      <section aria-labelledby="real-title" className="bg-ground text-ink">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+          <h2 id="real-title" className="headline text-3xl sm:text-4xl">Real results, replayed</h2>
           {final && finalMeta && (
             <>
               <Link href={`/c/${worldCup.slug}/m/R4M1`} aria-label="Argentina 3, France 3, Argentina won 4–2 on penalties. Open the final" className="mt-8 block overflow-hidden rounded-card">

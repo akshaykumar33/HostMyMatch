@@ -5,9 +5,7 @@ import { useRouter } from "next/navigation";
 import { Check } from "lucide-react";
 import { recommendedSwissRounds, sportById, type SportProfile } from "@hostmymatch/competition-engine";
 import { DEFAULT_SETTINGS, FORMATS, newId, saveTournament, toParticipants, type Format, type Settings, type Tournament } from "@/lib/tournaments";
-import { usePageTheme } from "@/lib/appearance";
 import { rulesFor, SPORTS_BY_FOCUS } from "@/lib/sport-info";
-import { themeForFamily } from "@/lib/themes";
 import { FormatGlyph } from "@/components/format-glyph";
 import { NumberField } from "@/components/number-field";
 import { SportIcon } from "@/lib/sport-icons";
@@ -41,7 +39,6 @@ export function CreateTournament() {
   const [entrants, setEntrants] = useState("");
   const [error, setError] = useState<string | null>(null);
   const sport = sportById(sportId);
-  usePageTheme(themeForFamily(sport.family)); // the page changes into the sport you pick
   const names = entrants.split("\n").map((s) => s.trim()).filter(Boolean);
   const set = <K extends keyof Settings>(k: K, v: Settings[K]) => { setSettings((s) => ({ ...s, [k]: v })); setError(null); };
 
@@ -80,7 +77,7 @@ export function CreateTournament() {
     <form onSubmit={submit} noValidate className="mt-8 grid gap-12">
       {/* ---------- sport ---------- */}
       <fieldset>
-        <legend className="headline mb-5 mt-10 text-4xl">Sport</legend>
+        <legend className="headline mb-5 mt-10 text-3xl">Sport</legend>
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-7">
           {SPORTS_BY_FOCUS.map((s) => {
             const on = s.id === sportId;
@@ -97,7 +94,7 @@ export function CreateTournament() {
 
       {/* ---------- basics ---------- */}
       <section aria-labelledby={`${ids}-basics`} className="grid gap-4 sm:grid-cols-2">
-        <h2 id={`${ids}-basics`} className="headline col-span-full text-4xl">Basics</h2>
+        <h2 id={`${ids}-basics`} className="headline col-span-full text-3xl">Basics</h2>
         <label className="grid gap-2"><span className={label}>Tournament name</span>
           <input className={field} value={name} onChange={(e) => { setName(e.target.value); setError(null); }} placeholder={`e.g. Sunday ${sport.id === "other" ? "League" : sport.name} Cup`} />
         </label>
@@ -110,7 +107,7 @@ export function CreateTournament() {
 
       {/* ---------- format ---------- */}
       <fieldset className="grid gap-4">
-        <legend className="headline mb-5 text-4xl">Format</legend>
+        <legend className="headline mb-5 text-3xl">Format</legend>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {FORMATS.map((f) => {
             const recommended = sport.recommendedFormats.includes(f.id);
@@ -186,7 +183,7 @@ export function CreateTournament() {
 
       {/* ---------- entrants ---------- */}
       <section aria-labelledby={`${ids}-entrants`} className="grid gap-3">
-        <h2 id={`${ids}-entrants`} className="headline text-4xl">Teams or players</h2>
+        <h2 id={`${ids}-entrants`} className="headline text-3xl">Teams or players</h2>
         <label className="grid gap-2">
           <span className="text-sm text-ink-2">One per line, strongest first if you want seeding.</span>
           <textarea rows={6} className="field py-3 leading-7" value={entrants} onChange={(e) => { setEntrants(e.target.value); setError(null); }} aria-label="Teams or players, one per line" />

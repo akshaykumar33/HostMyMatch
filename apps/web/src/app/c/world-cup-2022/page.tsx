@@ -18,17 +18,17 @@ export default function WorldCupPage() {
   return (
     <div>
       <section className="relative overflow-hidden bg-field text-field-ink">
-        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6 sm:pb-24 sm:pt-14">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-14 pt-8 sm:px-6 sm:pb-16 sm:pt-10">
           <nav aria-label="Breadcrumb" className="text-sm text-field-ink">
             <Link href="/" className="hover:underline">Home</Link> <span aria-hidden>/</span> World Cup 2022
           </nav>
-          <h1 className="anim-rise display mt-4 text-[clamp(3rem,9vw,7.5rem)] font-black">{worldCup.name}</h1>
+          <h1 className="anim-rise headline mt-4 text-4xl sm:text-5xl lg:text-6xl">{worldCup.name}</h1>
           <p className="anim-rise mt-3 text-lg text-field-ink" style={{ animationDelay: "120ms" }}>
             Knockout stage in Qatar, 16 teams, 3 to 18 December 2022.{" "}
             <span className="chip ml-1 inline-block bg-accent px-3 py-0.5 text-sm font-bold text-accent-ink">Finished</span>
           </p>
         </div>
-        <TeamRibbon teams={field} className="absolute inset-x-0 bottom-0 h-8 sm:h-12" />
+        <TeamRibbon teams={field} className="absolute inset-x-0 bottom-0 h-3 sm:h-4" />
       </section>
 
       {final && finalMeta && (

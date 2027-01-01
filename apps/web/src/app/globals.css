@@ -174,14 +174,13 @@
   .field-fade.art-hero { opacity: var(--art-hero-sm); mask-image: var(--art-hero-fade); }
   .field-fade.art-page { opacity: var(--page-art-sm); }
 }
-/* The opening words fill the width. Wider headline fonts get a smaller share, so no word ever breaks. */
-.hero-words { font-size: calc(20vw * var(--hero-fit)); line-height: 0.9; text-wrap: nowrap; overflow-wrap: normal; }
-.hero-line { display: block; }
-.hero-light { background: radial-gradient(60% 50% at 62% 38%, color-mix(in oklab, var(--field-ink) 26%, transparent), transparent 70%), linear-gradient(to top, color-mix(in oklab, var(--field-ink) 20%, transparent), transparent 40%); }
-@media (width < 64rem) { .hero-words .hero-line:first-child > * { display: block; width: fit-content; } }
-@media (width >= 64rem) { .hero-words { font-size: calc(min(14.5vw, 30svh) * var(--hero-fit)); } }
-/* The example sport's playing surface, whatever theme the page wears. */
-.surface-art { opacity: 0.55; mask-image: linear-gradient(to right, transparent 30%, #000 75%); }
+/* Wider headline fonts get a smaller share, so no word ever breaks. */
+.hero-words { font-size: calc(clamp(3rem, 15.5vw, 6.5rem) * var(--hero-fit)); line-height: 0.95; text-wrap: nowrap; overflow-wrap: normal; }
+.hero-words > span { display: block; }
+@media (width >= 64rem) { .hero-words { font-size: calc(clamp(4rem, min(7vw, 15svh), 7.5rem) * var(--hero-fit)); } }
+/* A sport's playing surface, drawn faintly behind a header in the page's own colours. */
+.surface-art { opacity: 0.26; mask-image: linear-gradient(to right, transparent 38%, #000 78%); }
+@media (width < 40rem) { .surface-art { opacity: 0.14; } }
 .surface-art > * { transform: perspective(1100px) rotateX(50deg) rotateZ(-24deg); }
 /* Seen from a seat in the stand. */
 .field-tilt { transform: var(--tilt); transform-origin: center; }
@@ -201,6 +200,7 @@
 /* Buttons that sit on the field colour. */
 .btn-field { background: var(--field-ink); color: var(--field); }
 [data-theme="mat"] .btn-field { color: #ffffff; }
+[data-theme="violet"] .btn-field { background: var(--accent); color: var(--accent-ink); }
 .btn-field-quiet { border: 1px solid currentColor; }
 .bg-field :focus-visible { outline-color: var(--field-ink); }
 

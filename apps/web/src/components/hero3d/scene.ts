@@ -16,8 +16,8 @@ const FOV = 35;
 // Cloud places: [x, y] as a share of half the view, z in units, size. Phones use their own, shorter list.
 // None may sit behind the sentence or the buttons: white text on a white cloud cannot be read.
 type Place = readonly [x: number, y: number, z: number, size: number];
-const WIDE: readonly Place[] = [[-0.72, -0.62, 0.5, 0.95], [0.1, -1.1, 1.5, 1.15], [0.62, -1.02, 0.8, 1.2], [-0.35, -1.12, 2, 1], [1.02, -0.9, 1.6, 1.1], [-1.06, -1.05, 1.8, 1.1], [-1.3, 0.1, -4, 0.8]];
-const TALL: readonly Place[] = [[0.5, -0.66, 0.5, 0.5], [-0.3, -1.03, 1.5, 0.66], [0.55, -1.06, 0.8, 0.7], [-1, -0.95, 2, 0.6], [1.1, -0.95, 1.6, 0.6], [0.1, -1.1, 2, 0.6]];
+const WIDE: readonly Place[] = [[0.4, -0.66, 0, 0.98], [0.86, 0, -3, 0.5], [0.14, 0.5, -4, 0.42]];
+const TALL: readonly Place[] = [[-0.08, -0.66, 0, 0.44], [-0.95, -0.3, -3, 0.28]];
 
 export interface HeroScene { backend: "webgpu" | "webgl"; pause: (on: boolean) => void; dispose: () => void }
 
@@ -50,12 +50,12 @@ export async function startHero(canvas: HTMLCanvasElement, hero: HTMLElement): P
   const clouds = WIDE.map((_, i) => cloud(mist, i === 0));
   scene.add(shuttle, cup, fists, ...clouds);
 
-  const confetti = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 12, 10), new THREE.MeshStandardNodeMaterial({ roughness: 0.4 }), 70);
+  const confetti = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 12, 10), new THREE.MeshStandardNodeMaterial({ roughness: 0.4 }), 14);
   const dot = new THREE.Object3D();
   const shades = ["#ffffff", "#ff786f", "#79dcc0", "#ffb938", "#a99bff"].map((s) => new THREE.Color(s));
   const seeded = (n: number) => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
   for (let i = 0; i < confetti.count; i++) {
-    dot.position.set((seeded(i + 1) - 0.5) * 18, (seeded(i + 200) - 0.5) * 11, -1 - seeded(i + 400) * 6);
+    dot.position.set((seeded(i + 1) - 0.5) * 7 + 4, (seeded(i + 200) - 0.5) * 7, -1 - seeded(i + 400) * 6);
     dot.scale.setScalar(0.4 + seeded(i + 600) * 1.1);
     dot.updateMatrix();
     confetti.setMatrixAt(i, dot.matrix);
@@ -85,8 +85,9 @@ export async function startHero(canvas: HTMLCanvasElement, hero: HTMLElement): P
     const read = (name: string) => css.getPropertyValue(name).trim();
     const violet = document.documentElement.dataset.theme === "violet";
     colors.tip.value.set(violet ? "#ff786f" : read("--field-mark"));
-    colors.band.value.set(read("--field-mark"));
-    colors.cloudShade.value.set(read("--field")).lerp(new THREE.Color("#ffffff"), 0.45);
+    colors.band.value.set(violet ? "#79dcc0" : read("--field-mark"));
+    if (violet) colors.cloudShade.value.set("#a99bff").lerp(new THREE.Color("#ffffff"), 0.15);
+    else colors.cloudShade.value.set(read("--field")).lerp(new THREE.Color("#ffffff"), 0.45);
     draw(performance.now());
   }
 
@@ -104,9 +105,9 @@ export async function startHero(canvas: HTMLCanvasElement, hero: HTMLElement): P
     camera.position.set(eased.x * 0.5, eased.y * 0.3 - p * 0.6, DEPTH - p * 2.2);
     camera.lookAt(0, -p * 0.4, 0);
 
-    const size = tall ? Math.min(0.62, halfW * 0.31) : Math.min(0.9, halfW * 0.135);
-    const [sx, sy] = tall ? [0.52, 0.56] : [0.52, 0.4];
-    // Scrolling sends it up and away across the headline, nose first, as a clear would fly.
+    const size = tall ? Math.min(0.32, halfW * 0.18) : Math.min(0.66, halfW * 0.095);
+    const [sx, sy] = tall ? [0.62, -0.2] : [0.64, 0.44];
+    // Scrolling sends it up and away, as a clear would fly.
     shuttle.position.set((sx + p * 0.5) * halfW, (sy + Math.sin(p * Math.PI * 0.6) * 0.7) * halfH + Math.sin(t * 0.9) * 0.1, 2 + p * 2.5);
     shuttle.rotation.set(0.42 + Math.sin(t * 0.7) * 0.05 - p * 0.5, 0.15, -0.95 + Math.sin(t * 0.5) * 0.05 - p * 1.3);
     shuttle.scale.setScalar(size);
@@ -128,11 +129,11 @@ export async function startHero(canvas: HTMLCanvasElement, hero: HTMLElement): P
         cup.rotation.y = Math.sin(t * 0.45) * 0.45;
       }
     });
-    const [gx, gy, gs] = tall ? [-0.5, -0.6, Math.min(0.42, halfW * 0.17)] : [-0.1, -0.42, Math.min(0.62, halfW * 0.09)];
-    // A slow one-two: the pair rocks as if warming up. On phones it sinks as you scroll, clear of the buttons above it.
-    fists.position.set(gx * halfW - p * 0.8, gy * halfH + Math.sin(t * 1.1) * 0.07 + p * (tall ? -2 : 1.2), 1);
+    // A slow one-two: the pair rocks as if warming up. Phones leave it out, to keep the small screen calm.
+    fists.visible = !tall;
+    fists.position.set(0.7 * halfW - p * 0.8, -0.5 * halfH + Math.sin(t * 1.1) * 0.07 + p * 1.2, 1);
     fists.rotation.set(0, Math.sin(t * 0.8) * 0.3, Math.sin(t * 1.1) * 0.06 - p * 0.5);
-    fists.scale.setScalar(gs);
+    fists.scale.setScalar(Math.min(0.46, halfW * 0.065));
     confetti.rotation.z = t * 0.01;
     confetti.position.y = Math.sin(t * 0.2) * 0.2 + p * 1.5;
     renderer.render(scene, camera);
@@ -167,7 +168,7 @@ export async function startHero(canvas: HTMLCanvasElement, hero: HTMLElement): P
   const sized = new ResizeObserver(resize);
   sized.observe(hero);
   const themed = new MutationObserver(dress);
-  themed.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+  themed.observe(document.documentElement, { attributeFilter: ["data-theme", "data-mode"] });
   const onPointer = (e: PointerEvent) => {
     if (e.pointerType !== "mouse") return;
     pointer.x = (e.clientX / innerWidth) * 2 - 1;
@@ -178,10 +179,8 @@ export async function startHero(canvas: HTMLCanvasElement, hero: HTMLElement): P
 
   const media = gsap.matchMedia();
   media.add("(prefers-reduced-motion: no-preference)", () => {
-    const words = hero.querySelectorAll("[data-drift]");
     gsap.timeline({ scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.6 } })
-      .to(flight, { progress: 1, ease: "none", duration: 1 }, 0)
-      .to(words, { xPercent: (i) => [-14, 10, 18][i] ?? 0, ease: "none", duration: 1 }, 0);
+      .to(flight, { progress: 1, ease: "none", duration: 1 }, 0);
     return () => { flight.progress = 0; };
   });
 

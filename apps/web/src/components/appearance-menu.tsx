@@ -40,7 +40,7 @@ export function AppearanceMenu() {
         </fieldset>
         <fieldset className="mt-5">
           <legend className="text-sm font-semibold">Theme</legend>
-          <p className="text-sm text-ink-3">Sport pages and tournaments wear their own.</p>
+          <p className="text-sm text-ink-3">Used on every page.</p>
           <div className="mt-3 grid grid-cols-2 gap-2">
             {THEMES.map((t) => (
               <label key={t.id} className="press relative grid gap-2 rounded-2xl border-2 border-transparent p-1.5 hover:bg-surface-2 has-[:checked]:border-accent-text has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent-text">
