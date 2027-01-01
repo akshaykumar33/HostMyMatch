@@ -17,15 +17,15 @@ export default function WorldCupPage() {
 
   return (
     <div>
-      <section className="relative overflow-hidden bg-cobalt text-white">
+      <section className="relative overflow-hidden bg-field text-field-ink">
         <div className="relative z-10 mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6 sm:pb-24 sm:pt-14">
-          <nav aria-label="Breadcrumb" className="text-sm text-white/75">
-            <Link href="/" className="hover:text-white">Home</Link> <span aria-hidden>/</span> World Cup 2022
+          <nav aria-label="Breadcrumb" className="text-sm text-field-ink">
+            <Link href="/" className="hover:underline">Home</Link> <span aria-hidden>/</span> World Cup 2022
           </nav>
           <h1 className="anim-rise display mt-4 text-[clamp(3rem,9vw,7.5rem)] font-black">{worldCup.name}</h1>
-          <p className="anim-rise mt-3 text-lg text-white/85" style={{ animationDelay: "120ms" }}>
+          <p className="anim-rise mt-3 text-lg text-field-ink" style={{ animationDelay: "120ms" }}>
             Knockout stage in Qatar, 16 teams, 3 to 18 December 2022.{" "}
-            <span className="chip ml-1 inline-block bg-signal px-3 py-0.5 text-sm font-bold text-[#14162b]">Finished</span>
+            <span className="chip ml-1 inline-block bg-accent px-3 py-0.5 text-sm font-bold text-accent-ink">Finished</span>
           </p>
         </div>
         <TeamRibbon teams={field} className="absolute inset-x-0 bottom-0 h-8 sm:h-12" />
@@ -48,7 +48,7 @@ export default function WorldCupPage() {
           <h2 id="bracket-heading" className="display text-3xl font-black">Bracket</h2>
           <p className="text-sm text-ink-3">
             Shoot-out scores in brackets. Select a match for the details. How teams got here:{" "}
-            <Link href={`/c/${worldCup.slug}/group-c`} className="font-semibold text-cobalt underline underline-offset-4 dark:text-brand">Group C table</Link>
+            <Link href={`/c/${worldCup.slug}/group-c`} className="font-semibold text-accent-text underline underline-offset-4">Group C table</Link>
           </p>
         </div>
         <Bracket state={worldCupState} hrefFor={(m) => `/c/${worldCup.slug}/m/${m.id}`} />

@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
 import { Home, MapPin, PlusCircle, Trophy, UserRound, type LucideIcon } from "lucide-react";
+import * as m from "motion/react-m";
+import { AppearanceMenu } from "./appearance-menu";
 import { Logo } from "./brand";
 
 // The five areas of the product (design system §7). Same order on desktop and phone.
@@ -25,31 +27,31 @@ function TopBarLive() {
 }
 function TopBarView({ path }: { path: string }) {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-night/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6">
-        <Link href="/" aria-label="HostMyMatch home"><Logo /></Link>
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
-          {items.map(({ href, label, icon: Icon, match }) => {
+    <header className="glass sticky top-0 z-40 border-b border-line" style={{ viewTransitionName: "top-bar" }}>
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+        <Link href="/" aria-label="HostMyMatch home" className="py-1"><Logo /></Link>
+        <nav aria-label="Main" className="hidden items-center md:flex">
+          {items.map(({ href, label, match }) => {
             const active = match(path);
             return (
               <Link key={href} href={href} aria-current={active ? "page" : undefined}
-                className={`relative flex h-16 items-center gap-2 px-4 text-[15px] font-medium transition-colors ${active ? "text-chalk" : "text-mist hover:text-chalk"}`}>
-                <Icon size={18} strokeWidth={2} aria-hidden />
-                {label}
-                {active && <span aria-hidden className="absolute inset-x-3 bottom-0 h-[3px] bg-volt" style={{ transform: "skewX(-12deg)" }} />}
+                className={`relative flex h-11 items-center px-4 text-[15px] font-semibold transition-colors ${active ? "text-ink" : "text-ink-2 hover:text-ink"}`}>
+                {active && <m.span layoutId="top-pill" aria-hidden className="absolute inset-0 rounded-full bg-surface-3" />}
+                <span className="relative">{label}</span>
               </Link>
             );
           })}
         </nav>
-        <Link href="/tournaments/new" className="chip hidden h-10 items-center bg-volt px-5 text-sm font-bold text-night hover:brightness-95 md:inline-flex">
-          Host a tournament
-        </Link>
+        <div className="flex items-center gap-1">
+          <AppearanceMenu />
+          <Link href="/tournaments/new" className="btn btn-accent hidden text-sm lg:inline-flex">Create tournament</Link>
+        </div>
       </div>
     </header>
   );
 }
 
-/** Phone navigation: a bottom tab bar, thumb-reachable, with labels (never icons alone). */
+/** Phone navigation: a floating tab bar, thumb-reachable, with labels (never icons alone). */
 export function BottomBar() {
   return <Suspense fallback={<BottomBarView path="" />}><BottomBarLive /></Suspense>;
 }
@@ -58,16 +60,18 @@ function BottomBarLive() {
 }
 function BottomBarView({ path }: { path: string }) {
   return (
-    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-night/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
+    <nav aria-label="Main" style={{ viewTransitionName: "tab-bar" }}
+      className="glass fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 rounded-full border border-line p-1 shadow-xl md:hidden">
       <ul className="grid grid-cols-5">
         {items.map(({ href, label, icon: Icon, match }) => {
           const active = match(path);
           return (
             <li key={href}>
               <Link href={href} aria-current={active ? "page" : undefined}
-                className={`flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-medium ${active ? "text-volt" : "text-mist"}`}>
-                <Icon size={22} strokeWidth={active ? 2.4 : 2} aria-hidden />
-                {label}
+                className={`relative flex h-14 flex-col items-center justify-center gap-0.5 text-xs font-semibold ${active ? "text-accent-text" : "text-ink-2"}`}>
+                {active && <m.span layoutId="tab-pill" aria-hidden className="absolute inset-0 rounded-full bg-surface-3" />}
+                <Icon size={22} strokeWidth={active ? 2.4 : 2} aria-hidden className="relative" />
+                <span className="relative">{label}</span>
               </Link>
             </li>
           );

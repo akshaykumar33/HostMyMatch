@@ -34,7 +34,7 @@ export function TournamentView() {
       <div className="px-8 py-16">
         <p className="display text-4xl font-black">Tournament not found</p>
         <p className="mt-2 text-ink-2">It may have been deleted, or it was created in another browser.</p>
-        <Link href="/tournaments" className="mt-6 inline-block font-semibold text-signal underline underline-offset-4">Back to tournaments</Link>
+        <Link href="/tournaments" className="mt-6 inline-block font-semibold text-accent-text underline underline-offset-4">Back to tournaments</Link>
       </div>
     );
   }
@@ -48,13 +48,12 @@ export function TournamentView() {
 
   return (
     <div>
-      <header className="relative isolate overflow-hidden border-b border-line bg-surface">
+      <header data-mode="dark" className="relative isolate overflow-hidden border-b border-line bg-surface text-ink">
         <Photo photo={photoForSport(t.sport)} fade="left" priority />
         <TeamRibbon teams={t.participants.slice(0, 24)} className="absolute inset-x-0 top-0 h-1.5 opacity-90" />
-        <div aria-hidden className="absolute -right-16 top-0 hidden h-full w-[30%] bg-blue/85 mix-blend-multiply md:block" style={{ transform: "skewX(-12deg)" }} />
         <div className="absolute right-8 top-1/2 hidden -translate-y-1/2 text-right md:block lg:right-16">
           <p className="score text-7xl text-white lg:text-8xl">{p.played}<span className="text-white/45">/{p.total}</span></p>
-          <p className="kicker text-white/80">matches played</p>
+          <p className="text-white/80">matches played</p>
         </div>
         <div className="relative mx-auto max-w-7xl px-4 pb-0 pt-8 sm:px-8 md:pr-[34%]">
           <div className="flex flex-wrap items-center gap-3 text-sm text-ink-3">
@@ -67,13 +66,13 @@ export function TournamentView() {
             {t.game || "Any sport or game"}, {format.name}{t.settings.bestOf > 1 && t.format !== "roundRobin" && t.format !== "swiss" ? `, best of ${t.settings.bestOf}` : ""}, {t.participants.length} entrants
           </p>
           <div className="mt-4 flex items-center gap-3">
-            <div aria-hidden className="h-1.5 w-48 overflow-hidden rounded bg-surface-3"><div className="h-full bg-signal" style={{ width: `${pct}%` }} /></div>
+            <div aria-hidden className="h-1.5 w-48 overflow-hidden rounded bg-surface-3"><div className="h-full bg-accent" style={{ width: `${pct}%` }} /></div>
             <span className="tabular text-sm text-ink-3">{p.played} of {p.total} matches played</span>
           </div>
           <div role="tablist" aria-label="Tournament sections" className="mt-6 flex gap-1 overflow-x-auto">
             {TABS.map((x) => (
               <button key={x} role="tab" aria-selected={tab === x} onClick={() => setTab(x)}
-                className={`whitespace-nowrap border-b-2 px-4 py-3 text-sm font-semibold ${tab === x ? "border-signal text-ink" : "border-transparent text-ink-3 hover:text-ink"}`}>
+                className={`whitespace-nowrap border-b-2 px-4 py-3 text-sm font-semibold ${tab === x ? "border-accent-text text-ink" : "border-transparent text-ink-3 hover:text-ink"}`}>
                 {tabLabel(x)}
               </button>
             ))}
@@ -141,10 +140,10 @@ function Overview({ t, champ, onReport, onOpen }: { t: Tournament; champ: Partic
             {open.slice(0, 8).map((m, i) => <MatchRow key={i} label={m.label} target={m.target} onReport={onReport} />)}
           </ul>
         )}
-        {open.length > 8 && <button onClick={() => onOpen("Matches")} className="mt-3 text-sm font-semibold text-signal underline underline-offset-4">See all {open.length} matches to play</button>}
+        {open.length > 8 && <button onClick={() => onOpen("Matches")} className="mt-3 text-sm font-semibold text-accent-text underline underline-offset-4">See all {open.length} matches to play</button>}
       </section>
       <aside className="grid content-start gap-4">
-        <div className={`slab p-5 ${champ ? "bg-signal text-[#14162b]" : "bg-surface"}`}>
+        <div className={`slab p-5 ${champ ? "bg-accent text-accent-ink" : "bg-surface"}`}>
           <p className="text-sm font-semibold">{champ ? "Champion" : "Champion"}</p>
           {champ ? (
             <div className="mt-2 flex items-center gap-3"><TeamBadge team={champ} size="md" /><span className="display text-4xl font-black">{champ.name}</span></div>
@@ -164,11 +163,11 @@ function Overview({ t, champ, onReport, onOpen }: { t: Tournament; champ: Partic
 function MatchRow({ label, target, onReport }: { label: string; target: Target; onReport: (x: Target) => void }) {
   return (
     <li className="flex flex-wrap items-center gap-3 px-4 py-3">
-      <span className="w-full text-xs font-semibold text-[#9db5ff] sm:w-40">{label}</span>
+      <span className="w-full text-xs font-semibold text-upcoming sm:w-40">{label}</span>
       <span className="flex min-w-0 flex-1 items-center gap-2"><TeamBadge team={target.home} /><span className="truncate font-medium">{target.home.name}</span></span>
       <span className="text-ink-3">v</span>
       <span className="flex min-w-0 flex-1 items-center gap-2"><TeamBadge team={target.away} /><span className="truncate font-medium">{target.away.name}</span></span>
-      <button onClick={() => onReport(target)} className="chip h-9 bg-signal px-4 text-sm font-bold text-[#14162b] hover:brightness-95" aria-label={`Report ${target.home.name} versus ${target.away.name}`}>
+      <button onClick={() => onReport(target)} className="chip h-9 bg-accent px-4 text-sm font-bold text-accent-ink hover:brightness-95" aria-label={`Report ${target.home.name} versus ${target.away.name}`}>
         Report
       </button>
     </li>
@@ -249,7 +248,7 @@ function Table({ rows, qualify = 0, extra }: { rows: Row[]; qualify?: number; ex
           {rows.map((r) => (
             <tr key={r.participant.id} className="border-t border-line">
               <td className="relative px-3 py-2.5">
-                {r.position <= qualify && <span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-live" />}
+                {r.position <= qualify && <span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-win" />}
                 <span className="tabular font-semibold">{r.position}</span>
               </td>
               <th scope="row" className="py-2.5 font-normal"><span className="flex items-center gap-2"><TeamBadge team={r.participant} /><span className="font-medium">{r.participant.name}</span></span></th>
@@ -289,7 +288,7 @@ function League({ t, table, fixtures, onReport, compact = false, qualify = 0 }: 
                       className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm hover:bg-surface-2"
                       aria-label={res ? `${f.home.name} ${hs}, ${f.away.name} ${as}. Edit result` : `Report ${f.home.name} versus ${f.away.name}`}>
                       <span className="min-w-0 flex-1 truncate text-right">{f.home.name}</span>
-                      <span className={`tabular w-14 text-center font-bold ${res ? "" : "text-[#9db5ff]"}`}>{res ? `${hs} - ${as}` : "Report"}</span>
+                      <span className={`tabular w-14 text-center font-bold ${res ? "" : "text-upcoming"}`}>{res ? `${hs} - ${as}` : "Report"}</span>
                       <span className="min-w-0 flex-1 truncate">{f.away.name}</span>
                     </button>
                   </li>
@@ -322,7 +321,7 @@ function Swiss({ t, d, onReport }: { t: Tournament; d: Extract<ReturnType<typeof
                   <span className="min-w-0 flex-1 truncate text-right">{pr.home.name}</span>
                   {pr.away ? (
                     res ? <span className="tabular w-20 text-center font-bold">{res.homePoints === 0.5 ? "½ - ½" : `${res.homePoints} - ${1 - res.homePoints}`}</span>
-                      : <button onClick={() => onReport({ kind: "swiss", home: pr.home, away: pr.away! })} className="w-20 text-center font-bold text-[#9db5ff] hover:underline" aria-label={`Report ${pr.home.name} versus ${pr.away.name}`}>Report</button>
+                      : <button onClick={() => onReport({ kind: "swiss", home: pr.home, away: pr.away! })} className="w-20 text-center font-bold text-upcoming hover:underline" aria-label={`Report ${pr.home.name} versus ${pr.away.name}`}>Report</button>
                   ) : <span className="w-20 text-center text-ink-3">bye</span>}
                   <span className="min-w-0 flex-1 truncate">{pr.away?.name ?? "Rests, scores 1"}</span>
                 </li>
@@ -355,16 +354,16 @@ function DangerZone({ t }: { t: Tournament }) {
   const router = useRouter();
   const [confirming, setConfirming] = useState(false);
   return (
-    <div className="mt-10 rounded-lg border border-attention/40 p-4">
+    <div className="mt-10 rounded-lg border border-danger/40 p-4">
       <p className="font-semibold">Delete this tournament</p>
       <p className="text-sm text-ink-3">Removes it and every result from this browser. This cannot be undone.</p>
       {confirming ? (
         <div className="mt-3 flex gap-2">
-          <button onClick={() => { deleteTournament(t.id); router.push("/tournaments"); }} className="h-10 rounded-md bg-attention px-4 text-sm font-bold text-white">Delete {t.name}</button>
+          <button onClick={() => { deleteTournament(t.id); router.push("/tournaments"); }} className="h-10 rounded-md bg-danger px-4 text-sm font-bold text-ground">Delete {t.name}</button>
           <button onClick={() => setConfirming(false)} className="h-10 rounded-md border border-line-strong px-4 text-sm">Keep it</button>
         </div>
       ) : (
-        <button onClick={() => setConfirming(true)} className="mt-3 h-10 rounded-md border border-attention/60 px-4 text-sm font-semibold text-[#ff9a9a]">Delete tournament</button>
+        <button onClick={() => setConfirming(true)} className="mt-3 h-10 rounded-md border border-danger/60 px-4 text-sm font-semibold text-danger">Delete tournament</button>
       )}
     </div>
   );
@@ -433,7 +432,7 @@ function ReportDialog({ t, target, onClose }: { t: Tournament; target: Target; o
     });
   }
 
-  const input = "tabular h-14 w-20 rounded-md border border-line-strong bg-surface-2 text-center text-2xl font-bold text-ink outline-none focus:border-signal";
+  const input = "tabular h-14 w-20 rounded-md border border-line-strong bg-surface-2 text-center text-2xl font-bold text-ink outline-none focus:border-accent-text";
 
   return (
     <dialog ref={ref} onClose={onClose} aria-labelledby={`${ids}-t`} className="m-auto w-[min(32rem,calc(100vw-2rem))] rounded-xl border border-line-strong bg-surface p-0 text-ink backdrop:bg-black/70">
@@ -455,7 +454,7 @@ function ReportDialog({ t, target, onClose }: { t: Tournament; target: Target; o
                   const on = home === String(h) && away === String(a);
                   return (
                     <button key={text} type="button" aria-pressed={on} onClick={() => { setHome(String(h)); setAway(String(a)); setError(null); }}
-                      className={`min-h-12 rounded-md px-2 text-sm font-semibold ${on ? "bg-volt text-night" : "bg-surface-2 hover:bg-surface-3"}`}>{text}</button>
+                      className={`min-h-12 rounded-md px-2 text-sm font-semibold ${on ? "bg-accent text-accent-ink" : "bg-surface-2 hover:bg-surface-3"}`}>{text}</button>
                   );
                 })}
               </div>
@@ -474,14 +473,14 @@ function ReportDialog({ t, target, onClose }: { t: Tournament; target: Target; o
                 <label className="grid gap-1 text-center text-sm">{target.away.name}<input inputMode="numeric" value={penAway} onChange={(e) => setPenAway(e.target.value)} className={input} /></label>
               </fieldset>
             )}
-            <p aria-live="polite" className="min-h-5 text-center text-sm font-semibold text-attention">{error}</p>
+            <p aria-live="polite" className="min-h-5 text-center text-sm font-semibold text-danger">{error}</p>
             <div className="flex justify-end gap-2">
               <button type="button" onClick={() => ref.current?.close()} className="h-11 rounded-md border border-line-strong px-4 text-sm">Cancel</button>
-              <button type="submit" className="chip h-11 bg-signal px-6 text-sm font-bold text-[#14162b]">Save result</button>
+              <button type="submit" className="chip h-11 bg-accent px-6 text-sm font-bold text-accent-ink">Save result</button>
             </div>
           </form>
         )}
-        {target.kind === "swiss" && <p aria-live="polite" className="mt-3 min-h-5 text-sm font-semibold text-attention">{error}</p>}
+        {target.kind === "swiss" && <p aria-live="polite" className="mt-3 min-h-5 text-sm font-semibold text-danger">{error}</p>}
       </div>
     </dialog>
   );

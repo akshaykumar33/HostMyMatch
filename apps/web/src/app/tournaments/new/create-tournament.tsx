@@ -7,7 +7,7 @@ import { recommendedSwissRounds, SPORTS, sportById, type SportProfile } from "@h
 import { DEFAULT_SETTINGS, FORMATS, newId, saveTournament, toParticipants, type Format, type Settings, type Tournament } from "@/lib/tournaments";
 import { sportIcon } from "@/lib/sport-icons";
 
-const field = "h-11 w-full rounded-md border border-line-strong bg-surface-2 px-3 text-ink outline-none focus:border-signal";
+const field = "h-11 w-full rounded-md border border-line-strong bg-surface-2 px-3 text-ink outline-none focus:border-accent-text";
 const label = "text-sm font-semibold";
 
 function validate(name: string, names: string[], format: Format, s: Settings): string | null {
@@ -96,7 +96,7 @@ export function CreateTournament() {
             const Icon = sportIcon(s.id);
             const on = s.id === sportId;
             return (
-              <label key={s.id} className={`relative flex cursor-pointer flex-col items-center gap-2 rounded-lg border px-2 py-4 text-center text-sm font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-volt ${on ? "border-volt bg-volt text-night" : "border-line bg-surface text-chalk hover:border-line-strong"}`}>
+              <label key={s.id} className={`relative flex cursor-pointer flex-col items-center gap-2 rounded-lg border px-2 py-4 text-center text-sm font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent-text ${on ? "border-accent-text bg-accent text-accent-ink" : "border-line bg-surface text-ink hover:border-line-strong"}`}>
                 <input type="radio" name="sport" value={s.id} checked={on} onChange={() => pickSport(s)} className="sr-only" />
                 <Icon size={28} strokeWidth={on ? 2.4 : 1.8} aria-hidden />
                 <span className="headline text-lg leading-none">{s.name}</span>
@@ -126,15 +126,15 @@ export function CreateTournament() {
           {FORMATS.map((f) => {
             const recommended = sport.recommendedFormats.includes(f.id);
             return (
-              <label key={f.id} className={`relative grid cursor-pointer gap-1 rounded-lg border p-4 pr-9 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-volt ${format === f.id ? "border-volt bg-surface-2" : "border-line bg-surface hover:border-line-strong"}`}>
+              <label key={f.id} className={`relative grid cursor-pointer gap-1 rounded-lg border p-4 pr-9 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent-text ${format === f.id ? "border-accent-text bg-surface-2" : "border-line bg-surface hover:border-line-strong"}`}>
                 <input type="radio" name="format" value={f.id} checked={format === f.id} onChange={() => { setFormat(f.id); setError(null); }} className="sr-only" />
                 <span className="flex flex-wrap items-center gap-2 font-semibold">
                   <span>{f.name}</span>
-                  {recommended && sport.id !== "other" && <span className="chip bg-terrace px-2 py-0.5 text-[11px] font-bold text-volt">Popular in {sport.name.toLowerCase()}</span>}
+                  {recommended && sport.id !== "other" && <span className="chip bg-surface-3 px-2 py-0.5 text-[11px] font-bold text-accent-text">Popular in {sport.name.toLowerCase()}</span>}
                 </span>
                 <span className="text-sm text-ink-2">{f.blurb}</span>
                 <span className="mt-1 text-xs text-ink-3">Good for: {f.good}</span>
-                {format === f.id && <Check size={18} aria-hidden className="absolute right-3 top-3 text-volt" />}
+                {format === f.id && <Check size={18} aria-hidden className="absolute right-3 top-3 text-accent-text" />}
               </label>
             );
           })}
@@ -151,7 +151,7 @@ export function CreateTournament() {
             </label>
           )}
           {format === "double" && (
-            <label className="flex items-center gap-3 sm:mt-7"><input type="checkbox" checked={settings.grandFinalReset} onChange={(e) => set("grandFinalReset", e.target.checked)} className="size-5 accent-[var(--volt)]" />
+            <label className="flex items-center gap-3 sm:mt-7"><input type="checkbox" checked={settings.grandFinalReset} onChange={(e) => set("grandFinalReset", e.target.checked)} className="size-5 accent-[var(--accent)]" />
               <span className="text-sm">Grand final reset if the losers-bracket side wins</span>
             </label>
           )}
@@ -168,7 +168,7 @@ export function CreateTournament() {
             </label>
           </>)}
           {format === "roundRobin" && sport.id === "other" && (
-            <label className="flex items-center gap-3"><input type="checkbox" checked={settings.pointsForDraw} onChange={(e) => set("pointsForDraw", e.target.checked)} className="size-5 accent-[var(--volt)]" />
+            <label className="flex items-center gap-3"><input type="checkbox" checked={settings.pointsForDraw} onChange={(e) => set("pointsForDraw", e.target.checked)} className="size-5 accent-[var(--accent)]" />
               <span className="text-sm">Allow draws (3 points for a win, 1 for a draw)</span>
             </label>
           )}
@@ -186,11 +186,10 @@ export function CreateTournament() {
 
       {/* ---------- rules card ---------- */}
       {sport.id !== "other" && (
-        <section aria-labelledby={`${ids}-rules`} className="relative overflow-hidden rounded-xl border border-line bg-steel p-5">
-          <div aria-hidden className="absolute -right-10 top-0 h-full w-24 bg-blue/70" style={{ transform: "skewX(-12deg)" }} />
+        <section aria-labelledby={`${ids}-rules`} className="relative overflow-hidden rounded-xl border border-line bg-surface p-5">
           <h2 id={`${ids}-rules`} className="display relative text-2xl">{sport.name} rules we apply</h2>
-          <ul className="relative mt-3 grid gap-1.5 pr-16 text-sm text-mist">
-            {rulesFor(sport).map((r) => <li key={r} className="flex gap-2"><Check size={16} className="mt-0.5 shrink-0 text-volt" aria-hidden />{r}</li>)}
+          <ul className="relative mt-3 grid gap-1.5 pr-16 text-sm text-ink-2">
+            {rulesFor(sport).map((r) => <li key={r} className="flex gap-2"><Check size={16} className="mt-0.5 shrink-0 text-accent-text" aria-hidden />{r}</li>)}
           </ul>
         </section>
       )}
@@ -200,14 +199,14 @@ export function CreateTournament() {
         <h2 id={`${ids}-entrants`} className="headline text-4xl">Teams or players</h2>
         <label className="grid gap-2">
           <span className="text-sm text-ink-2">One per line, strongest first if you want seeding.</span>
-          <textarea rows={8} className="rounded-md border border-line-strong bg-surface-2 px-3 py-2 text-base leading-7 text-ink outline-none focus:border-signal" value={entrants} onChange={(e) => { setEntrants(e.target.value); setError(null); }} aria-label="Teams or players, one per line" />
+          <textarea rows={8} className="rounded-md border border-line-strong bg-surface-2 px-3 py-2 text-base leading-7 text-ink outline-none focus:border-accent-text" value={entrants} onChange={(e) => { setEntrants(e.target.value); setError(null); }} aria-label="Teams or players, one per line" />
         </label>
         <p className="tabular text-sm text-ink-3">{names.length} entrant{names.length === 1 ? "" : "s"}</p>
       </section>
 
       <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" className="chip h-12 bg-volt px-8 font-bold text-night hover:brightness-95">Create tournament</button>
-        <p aria-live="polite" className="text-sm font-semibold text-attention">{error}</p>
+        <button type="submit" className="chip h-12 bg-accent px-8 font-bold text-accent-ink hover:brightness-95">Create tournament</button>
+        <p aria-live="polite" className="text-sm font-semibold text-danger">{error}</p>
       </div>
     </form>
   );

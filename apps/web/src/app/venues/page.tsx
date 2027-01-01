@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Venues" };
 export default function VenuesPage() {
   return (
     <>
-    <PageHero photo="cricket" title="Venues" lead="Venue booking arrives in release R6. Here is what it will do, so you know what to expect." />
+    <PageHero title="Venues" lead="Venue booking arrives in release R6. Here is what it will do, so you know what to expect." />
     <div className="mx-auto max-w-5xl px-4 pb-16 sm:px-6">
       <ul className="mt-10 grid gap-4 sm:grid-cols-3">
         {[
@@ -17,16 +17,16 @@ export default function VenuesPage() {
           { icon: Wallet, title: "Split the cost", text: "Everyone in the match pays their share." },
         ].map(({ icon: Icon, title, text }) => (
           <li key={title} className="card p-6">
-            <Icon size={24} className="text-volt" aria-hidden />
+            <Icon size={24} className="text-accent-text" aria-hidden />
             <h2 className="mt-4 text-lg font-semibold">{title}</h2>
-            <p className="mt-1 text-sm text-mist">{text}</p>
+            <p className="mt-1 text-sm text-ink-2">{text}</p>
           </li>
         ))}
       </ul>
       <div className="mt-10 rounded-xl border border-dashed border-line-strong p-6">
         <p className="font-semibold">Run a venue?</p>
-        <p className="mt-1 text-mist">Meanwhile you can already host tournaments at your venue.</p>
-        <Link href="/tournaments/new" className="chip mt-4 inline-flex h-11 items-center bg-volt px-6 text-sm font-bold text-night">Host a tournament</Link>
+        <p className="mt-1 text-ink-2">Meanwhile you can already host tournaments at your venue.</p>
+        <Link href="/tournaments/new" className="chip mt-4 inline-flex h-11 items-center bg-accent px-6 text-sm font-bold text-accent-ink">Host a tournament</Link>
       </div>
     </div>
     </>
