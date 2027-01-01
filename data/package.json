@@ -4,13 +4,16 @@
   "private": true,
   "description": "PostgreSQL schema, migrations and tenancy tests for HostMyMatch.",
   "type": "module",
+  "exports": { "./migrate": "./migrate.mjs", "./seed-demo": "./seed-demo.mjs" },
   "scripts": {
     "db:up": "docker compose -f ../infrastructure/local/compose.yaml --profile lite up -d --wait",
     "db:down": "docker compose -f ../infrastructure/local/compose.yaml --profile lite down",
     "migrate": "node migrate.mjs",
-    "test": "vitest run"
+    "seed:demo": "node seed-demo.mjs",
+    "test": "vitest run --no-file-parallelism"
   },
   "dependencies": {
+    "@hostmymatch/demo-data": "workspace:*",
     "pg": "8.23.1"
   },
   "devDependencies": {

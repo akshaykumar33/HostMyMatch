@@ -1,0 +1,11 @@
+{
+  "name": "@hostmymatch/demo-data",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Invented example tournaments, clubs and people. Scores are played out through the competition engine.",
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "test": "vitest run", "typecheck": "tsc --noEmit" },
+  "dependencies": { "@hostmymatch/competition-engine": "workspace:*" },
+  "devDependencies": { "typescript": "5.9.3", "vitest": "5.1.2" }
+}

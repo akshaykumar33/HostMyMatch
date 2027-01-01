@@ -1,0 +1,81 @@
+// Fills a local database with the invented clubs, people and tournaments of @hostmymatch/demo-data.
+// Runs as hmm_app, the API's own role, acting as the right person each time, so row-level security
+// checks every row just as it does for real use. Safe to run again: a club that exists is left alone.
+import { pathToFileURL } from "node:url";
+import pg from "pg";
+import { CLUBS, PEOPLE, TOURNAMENTS, play } from "@hostmymatch/demo-data";
+import { connections, migrate } from "./migrate.mjs";
+
+const PALETTE = ["#4f7dff", "#ff5c5c", "#2fbf71", "#b86bff", "#ff9f1c", "#18c2c9", "#ff4fa3", "#9aa7bd"];
+const code = (name, i) => name.replace(/[^\p{L}\p{N}]/gu, "").slice(0, 3).toUpperCase() || `T${i + 1}`;
+
+/** Example accounts must never reach a shared database. */
+export function assertLocal(host) {
+  if (!["127.0.0.1", "localhost", "::1"].includes(host)) throw new Error(`Example data is for this computer only, not ${host}`);
+}
+
+export async function seedDemo({ log = console.log } = {}) {
+  assertLocal(connections.app.host);
+  await migrate({ log });
+  const db = new pg.Client(connections.app);
+  await db.connect();
+  const actAs = (user, tenant = "") => db.query("SELECT set_config('app.user_id', $1, true), set_config('app.tenant_id', $2, true)", [user, tenant]);
+  const added = { clubs: 0, tournaments: 0, results: 0 };
+  try {
+    const users = new Map();
+    for (const p of PEOPLE) {
+      users.set(p.email, (await db.query("SELECT ensure_user($1, $2, $3) AS id", [p.id, p.email, `${p.first} ${p.last}`])).rows[0].id);
+    }
+    for (const club of CLUBS) {
+      const who = (role) => users.get(club.members.find((m) => m.role === role).email);
+      await db.query("BEGIN"); // a club arrives whole or not at all
+      try {
+        await actAs(who("owner"));
+        const mine = (await db.query("SELECT slug FROM my_organizations()")).rows;
+        if (mine.some((o) => o.slug === club.slug)) { await db.query("COMMIT"); log(`${club.name}: already there`); continue; }
+        const org = (await db.query("SELECT create_organization($1, $2) AS id", [club.name, club.slug])).rows[0].id;
+        await actAs(who("owner"), org);
+        for (const m of club.members.filter((x) => x.role !== "owner")) {
+          await db.query("INSERT INTO memberships (tenant_id, user_id, role) VALUES ($1, $2, $3)", [org, users.get(m.email), m.role]);
+        }
+        let results = 0;
+        for (const spec of club.tournaments.map((id) => TOURNAMENTS.find((t) => t.id === id))) {
+          await actAs(who("organizer"), org);
+          const settings = { ...(spec.bestOf ? { bestOf: spec.bestOf } : {}), ...(spec.groupCount ? { groupCount: spec.groupCount, qualifyPerGroup: 2 } : {}), ...(spec.swissRounds ? { swissRounds: spec.swissRounds } : {}) };
+          const id = (await db.query(
+            "INSERT INTO tournaments (tenant_id, name, game, format, sport, settings, created_by, created_at) VALUES ($1, $2, $3, $4, $5, $6, $7, now() - make_interval(days => $8)) RETURNING id",
+            [org, spec.name, spec.game, spec.format, spec.sport, settings, who("organizer"), spec.daysAgo])).rows[0].id;
+          const entrants = [];
+          for (const [i, name] of spec.entrants.entries()) {
+            const row = { name, code: code(name, i), color: PALETTE[i % PALETTE.length] };
+            entrants.push({ ...row, id: (await db.query(
+              "INSERT INTO entrants (tenant_id, tournament_id, seed, name, code, color) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id",
+              [org, id, i + 1, row.name, row.code, row.color])).rows[0].id });
+          }
+          // The API records results for these formats today; groups and Swiss wait for it to support them.
+          if (!["single", "double", "roundRobin"].includes(spec.format)) continue;
+          const played = play(spec, entrants);
+          await actAs(who("scorer"), org);
+          const rows = [...Object.entries(played.results), ...played.leagueResults.map((r) => [`${r.home}:${r.away}`, { home: r.homeScore, away: r.awayScore }])];
+          for (const [key, payload] of rows) {
+            await db.query("INSERT INTO results (tenant_id, tournament_id, match_key, payload, reported_by) VALUES ($1, $2, $3, $4, $5)", [org, id, key, payload, who("scorer")]);
+          }
+          results += rows.length;
+        }
+        await db.query("COMMIT");
+        added.clubs++; added.tournaments += club.tournaments.length; added.results += results;
+        log(`${club.name}: ${club.members.length} people, ${club.tournaments.length} tournaments, ${results} results`);
+      } catch (e) {
+        await db.query("ROLLBACK");
+        throw e;
+      }
+    }
+  } finally {
+    await db.end();
+  }
+  return added;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  seedDemo().catch((e) => { console.error(e.message); process.exit(1); });
+}

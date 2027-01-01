@@ -6,7 +6,14 @@ settings:
 
 importers:
 
-  .: {}
+  .:
+    devDependencies:
+      '@hostmymatch/db':
+        specifier: workspace:*
+        version: link:data
+      '@hostmymatch/demo-data':
+        specifier: workspace:*
+        version: link:packages/demo-data
 
   apps/web:
     dependencies:
@@ -16,6 +23,9 @@ importers:
       '@hostmymatch/competition-engine':
         specifier: workspace:*
         version: link:../../packages/competition-engine
+      '@hostmymatch/demo-data':
+        specifier: workspace:*
+        version: link:../../packages/demo-data
       gsap:
         specifier: 3.15.1
         version: 3.15.1
@@ -77,6 +87,9 @@ importers:
 
   data:
     dependencies:
+      '@hostmymatch/demo-data':
+        specifier: workspace:*
+        version: link:../packages/demo-data
       pg:
         specifier: 8.23.1
         version: 8.23.1
@@ -105,6 +118,19 @@ importers:
       fast-check:
         specifier: 5.0.1
         version: 5.0.1
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@24.19.5)(vite@8.4.4(@types/node@24.19.5)(jiti@2.7.0))
+
+  packages/demo-data:
+    dependencies:
+      '@hostmymatch/competition-engine':
+        specifier: workspace:*
+        version: link:../competition-engine
+    devDependencies:
       typescript:
         specifier: 5.9.3
         version: 5.9.3
