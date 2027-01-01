@@ -53,7 +53,7 @@ export function HeroCanvas() {
       <div aria-hidden data-scene={state} className="pointer-events-none absolute inset-0 z-10">
         {state === "none"
           ? <FieldArt theme="violet" className="absolute bottom-0 right-0 w-[min(34rem,80%)] opacity-60" />
-          : <canvas ref={ref} className={`size-full transition-opacity duration-700 ${state === "waiting" ? "opacity-0" : "opacity-100"}`} />}
+          : <canvas ref={ref} className={`size-full transition-opacity duration-700 motion-reduce:transition-none ${state === "waiting" ? "opacity-0" : "opacity-100"}`} />}
       </div>
       {(state === "webgpu" || state === "webgl") && (
         <button
