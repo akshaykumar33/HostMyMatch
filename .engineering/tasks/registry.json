@@ -992,6 +992,37 @@
         "0008"
       ],
       "notes": "Owner approved in chat 2026-12-26."
+    },
+    {
+      "id": "P3-007",
+      "title": "Sport themes research: badminton, martial arts, Apple interaction guidance, fonts and tools",
+      "phase": 3,
+      "milestone": "M3.1",
+      "priority": "P1",
+      "risk": "T0",
+      "status": "done",
+      "owner": "ux-designer",
+      "dependsOn": [
+        "P3-006"
+      ],
+      "acceptance": [
+        "Cited findings on badminton and martial arts visual culture, Apple guidance and animation tools",
+        "Current badminton scoring law checked",
+        "Font licences verified; unverified claims labelled",
+        "Brief for the logo and theme options"
+      ],
+      "evidence": [
+        "docs/research/sport-themes-2027-01.md"
+      ],
+      "risks": [
+        "Mostly read through search excerpts, not full pages",
+        "No user has reviewed the theme directions"
+      ],
+      "files": [
+        "docs/research/"
+      ],
+      "adrs": [],
+      "notes": "Step 1 of the sport themes revamp. Next: visual options for the owner to pick."
     }
   ]
 }
