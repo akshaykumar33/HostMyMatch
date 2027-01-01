@@ -35,6 +35,17 @@ test("a sport picked before the page's code has loaded still counts", async ({ p
   await expect(page.getByText("Kumite, final")).toBeVisible({ timeout: 15_000 });
 });
 
+test("a form filled in before the page's code has loaded keeps what was typed", async ({ page }) => {
+  await page.route("**/*.js", async (route) => { await new Promise((r) => setTimeout(r, 2000)); await route.continue(); });
+  await page.goto("/tournaments/new", { waitUntil: "commit" });
+  await page.getByLabel("Tournament name").fill("Early cup");
+  await page.getByText("Double elimination", { exact: true }).click();
+  await page.getByLabel("Teams or players, one per line").fill("Aiko\nBram\nChen");
+  await page.getByRole("button", { name: "Create tournament" }).click({ timeout: 15_000 });
+  await expect(page.getByRole("heading", { level: 1, name: "Early cup" })).toBeVisible();
+  await expect(page.getByText("Any sport or game, Double elimination, 3 entrants")).toBeVisible();
+});
+
 test("a sport page leads to a tournament of that sport", async ({ page }) => {
   await page.goto("/sports/judo");
   await expect(page.getByRole("heading", { level: 1, name: "Judo" })).toBeVisible();
