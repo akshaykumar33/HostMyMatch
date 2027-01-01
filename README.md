@@ -32,6 +32,16 @@ node scripts/engineering/check.mjs      # validate registries and regenerate the
 Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before opening a pull request and
 [`SECURITY.md`](SECURITY.md) before reporting a vulnerability.
 
+## Try it with example data
+
+Needs Docker and Node 24. Everything stays on this computer.
+
+1. `pnpm install`, then `pnpm demo:up`. It starts the database and the sign-in service, fills them with invented clubs, people and tournaments, and prints the password for the example accounts.
+2. `pnpm --filter @hostmymatch/core-api start` runs the API on port 4100.
+3. `pnpm web:build`, then `pnpm --filter @hostmymatch/web start -p 3100`. Open http://localhost:3100/account and sign in as `owner@example.test`, `admin@example.test`, `organizer@example.test` or `scorer@example.test`.
+
+For port 3200 instead, set `APP_URL=http://localhost:3200` and start with `-p 3200`. All 20 accounts are listed in `infrastructure/local/.demo/logins.md`, which git ignores. The Tournaments page has its own "Load examples" button and needs no account.
+
 ## Cost policy
 
 Cloud spend is authorized at **zero**. Everything runs locally until the owner approves a written
