@@ -28,6 +28,13 @@ test("every page wears the same theme, whatever its sport", async ({ page }) => 
   }
 });
 
+test("a sport picked before the page's code has loaded still counts", async ({ page }) => {
+  await page.route("**/*.js", async (route) => { await new Promise((r) => setTimeout(r, 1500)); await route.continue(); });
+  await page.goto("/", { waitUntil: "commit" });
+  await page.getByRole("group", { name: "See it for your sport" }).getByText("Karate").click();
+  await expect(page.getByText("Kumite, final")).toBeVisible({ timeout: 15_000 });
+});
+
 test("a sport page leads to a tournament of that sport", async ({ page }) => {
   await page.goto("/sports/judo");
   await expect(page.getByRole("heading", { level: 1, name: "Judo" })).toBeVisible();

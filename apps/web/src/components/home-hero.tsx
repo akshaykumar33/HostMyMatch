@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { sportById } from "@hostmymatch/competition-engine";
 import { FieldArt } from "@/components/field-art";
@@ -23,6 +23,11 @@ const SCENES: { theme: ThemeId; sport: string; event: string; state: string; row
 /** The opening screen, and an example match for the sport you pick. */
 export function HomeHero() {
   const [picked, setPicked] = useState<ThemeId>(SCENES[0]!.theme);
+  // On a slow phone a sport can be picked before this code has loaded: take over the choice already made.
+  const adopt = useCallback((el: HTMLFieldSetElement | null) => {
+    const early = el?.querySelector<HTMLInputElement>("input:checked")?.value;
+    if (early) setPicked(early as ThemeId);
+  }, []);
   const scene = SCENES.find((s) => s.theme === picked) ?? SCENES[0]!;
   const sport = sportById(scene.sport);
 
@@ -54,12 +59,12 @@ export function HomeHero() {
           <div className="min-w-0">
             <h2 id="try-title" className="headline text-3xl sm:text-4xl">Every sport keeps its own rules</h2>
             <p className="mt-4 max-w-[40ch] text-lg">Pick one to see how a match is scored.</p>
-            <fieldset className="mt-7">
+            <fieldset ref={adopt} className="mt-7">
               <legend className="chip mb-2 bg-field px-2 py-0.5 text-sm font-semibold">See it for your sport</legend>
               <div className="flex flex-wrap gap-2">
                 {SCENES.map((s) => (
                   <label key={s.theme} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-current bg-field px-3.5 text-sm font-semibold transition-colors has-[:checked]:bg-field-ink has-[:checked]:text-field has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-field-ink">
-                    <input type="radio" name="scene" checked={picked === s.theme} onChange={() => setPicked(s.theme)} className="sr-only" />
+                    <input type="radio" name="scene" value={s.theme} checked={picked === s.theme} onChange={() => setPicked(s.theme)} className="sr-only" />
                     <SportIcon sport={s.sport} size={18} /> {sportById(s.sport).name}
                   </label>
                 ))}
