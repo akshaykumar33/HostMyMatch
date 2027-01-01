@@ -16,7 +16,7 @@ import { StatusChip, statusOf } from "@/components/status-chip";
 import { ExampleChip } from "@/components/example-chip";
 import { isExample } from "@/lib/examples";
 import { TeamBadge } from "@/components/team-badge";
-import { FORMATS, champion, checkSeries, deleteTournament, derive, progress, updateTournament, type Tournament, sportOf } from "@/lib/tournaments";
+import { FORMATS, champion, checkSeries, deleteTournament, derive, leagueLength, progress, updateTournament, type Tournament, sportOf } from "@/lib/tournaments";
 import { useTournaments } from "@/lib/use-tournaments";
 
 type Target =
@@ -77,7 +77,7 @@ export function TournamentView() {
           </div>
           <h1 className="headline mt-4 max-w-[20ch] text-4xl sm:text-5xl">{t.name}</h1>
           <p className="mt-3">
-            {t.game || "Any sport or game"}, {format.name}{t.settings.bestOf > 1 && t.format !== "roundRobin" && t.format !== "swiss" ? `, best of ${t.settings.bestOf}` : ""}, {t.participants.length} entrants
+            {t.game || "Any sport or game"}, {format.name}{t.settings.bestOf > 1 && t.format !== "swiss" && (t.format !== "roundRobin" || leagueLength(t) > 1) ? `, best of ${t.settings.bestOf}` : ""}, {t.participants.length} entrants
           </p>
           <p className="mt-5 flex items-baseline gap-2"><span className="score text-4xl"><Flip value={p.played} /></span> <span>of {p.total} matches played</span></p>
           <div aria-hidden className="mt-3 h-1.5 w-56 max-w-full overflow-hidden rounded-full bg-field-ink/25">
@@ -491,6 +491,7 @@ function ReportDialog({ t, target, onClose }: { t: Tournament; target: Target; o
         ) : (
           <form onSubmit={submit} noValidate className="mt-5 grid gap-4">
             {series && target.kind === "ko" && <p className="text-sm text-ink-2">Best of {t.settings.bestOf}: enter {unit.toLowerCase()} won.</p>}
+            {target.kind === "league" && leagueLength(t) > 1 && <p className="text-sm text-ink-2">Best of {leagueLength(t)}: enter {unit.toLowerCase()} won.</p>}
             {!series && t.settings.bestOf > 1 && target.kind === "ko" && <p className="text-sm text-ink-2">Best of {t.settings.bestOf}: enter games won.</p>}
             {outcome ? (
               <div role="group" aria-label="Result" className="grid auto-cols-fr grid-flow-col gap-2">

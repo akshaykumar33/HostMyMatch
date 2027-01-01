@@ -89,7 +89,7 @@ export function CreateTournament() {
     router.push(`/tournaments/${t.id}`);
   }
 
-  const showBestOf = (format === "single" || format === "double" || format === "groups") && sport.bestOf.length > 1;
+  const showBestOf = (format === "single" || format === "double" || format === "groups" || (format === "roundRobin" && !sport.bestOf.includes(1))) && sport.bestOf.length > 1;
 
   return (
     <form ref={adopt} onSubmit={submit} noValidate className="mt-8 grid gap-12">

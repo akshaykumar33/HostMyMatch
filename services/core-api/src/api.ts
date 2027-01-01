@@ -26,6 +26,7 @@ import {
   standings,
   SPORTS,
   sportById,
+  leagueBestOf,
   validateSportResult,
   InvalidSportResultError,
   type MatchResult,
@@ -232,7 +233,10 @@ function validate(t: Loaded, matchKey: string, result: MatchResult) {
     const bestOf = Number(t.settings.bestOf ?? 1);
     const knockout = t.format === "single" || t.format === "double";
     // The sport's rules first (draws, deciders, sets), then the format's structure.
-    if (t.sport) validateSportResult(sportById(t.sport), result, { knockout, bestOf: knockout ? bestOf : 1 });
+    if (t.sport) {
+      const sport = sportById(t.sport);
+      validateSportResult(sport, result, { knockout, bestOf: knockout ? bestOf : leagueBestOf(sport, bestOf) });
+    }
     else if (knockout && bestOf > 1) assertBestOf(result, bestOf);
     if (t.format === "single") resolveKnockout(drawFromSeeds(t.entrants), byKey);
     else if (t.format === "double") resolveDoubleElimination(drawFromSeeds(t.entrants), byKey, { grandFinalReset: t.settings.grandFinalReset !== false });
