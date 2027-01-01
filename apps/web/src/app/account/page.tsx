@@ -4,11 +4,13 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { can, canGrant, isRole, type Role } from "@hostmymatch/authorization";
 import { ApiError, api, getSession, hasExpiredSession } from "@/lib/auth";
+import { FORMATS, type Format } from "@/lib/tournaments";
 import { CreateOrgForm, InviteForm } from "./forms";
 
 export const metadata: Metadata = { title: "Account" };
 
 type Me = { user: { id: string; email: string; name: string }; organizations: { id: string; name: string; slug: string; role: Role }[] };
+type OrgTournament = { id: string; name: string; game: string; format: Format };
 type Member = { id: string; name: string; email: string; role: Role };
 
 export default function AccountPage(props: PageProps<"/account">) {
@@ -47,9 +49,10 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
     return <p role="alert" className="font-semibold text-danger">The HostMyMatch API is not reachable. Start it with: pnpm --filter @hostmymatch/core-api start</p>;
   }
 
-  const members = await Promise.all(
-    me.organizations.map((o) => (can(o.role, "member.list") ? api<Member[]>(`/orgs/${o.id}/members`).catch(() => []) : Promise.resolve([]))),
-  );
+  const [members, tournaments] = await Promise.all([
+    Promise.all(me.organizations.map((o) => (can(o.role, "member.list") ? api<Member[]>(`/orgs/${o.id}/members`).catch(() => []) : Promise.resolve([])))),
+    Promise.all(me.organizations.map((o) => (can(o.role, "tournament.read") ? api<OrgTournament[]>(`/orgs/${o.id}/tournaments`).catch(() => null) : Promise.resolve([])))),
+  ]);
 
   return (
     <div className="grid gap-10">
@@ -74,8 +77,23 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
                 <h3 className="text-xl font-semibold">{o.name}</h3>
                 <span className="rounded bg-surface-3 px-2 py-0.5 text-xs font-semibold capitalize text-ink-2">{o.role}</span>
               </div>
+              {tournaments[i] === null && <p role="alert" className="mt-4 text-sm font-semibold text-danger">This club&apos;s tournaments could not be loaded.</p>}
+              {!!tournaments[i]?.length && (
+                <>
+                  <h4 className="mt-4 text-sm font-semibold text-ink-2">Tournaments</h4>
+                  <ul className="mt-2 divide-y divide-line border-y border-line text-sm">
+                    {tournaments[i].map((t) => (
+                      <li key={t.id} className="flex flex-wrap justify-between gap-2 py-2">
+                        <span>{t.name}</span>
+                        <span className="text-ink-2">{[t.game, FORMATS.find((f) => f.id === t.format)?.name].filter(Boolean).join(", ")}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {members[i]!.length > 0 && <h4 className="mt-5 text-sm font-semibold text-ink-2">People</h4>}
               {members[i]!.length > 0 && (
-                <ul className="mt-4 divide-y divide-line border-y border-line text-sm">
+                <ul className="mt-2 divide-y divide-line border-y border-line text-sm">
                   {members[i]!.map((m) => (
                     <li key={m.id} className="flex flex-wrap justify-between gap-2 py-2">
                       <span>{m.name} <span className="text-ink-3">{m.email}</span></span>

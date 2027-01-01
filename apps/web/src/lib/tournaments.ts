@@ -205,6 +205,17 @@ export function saveTournament(t: Tournament) {
   write([t, ...list]);
 }
 
+/** Adds several at once after the person's own, leaving any that are already here untouched. */
+export function addTournaments(more: Tournament[]) {
+  const list = parseAll(getSnapshot());
+  const have = new Set(list.map((t) => t.id));
+  write([...list, ...more.filter((t) => !have.has(t.id))]);
+}
+
+export function removeTournaments(match: (t: Tournament) => boolean) {
+  write(parseAll(getSnapshot()).filter((t) => !match(t)));
+}
+
 export function deleteTournament(id: string) {
   write(parseAll(getSnapshot()).filter((x) => x.id !== id));
 }

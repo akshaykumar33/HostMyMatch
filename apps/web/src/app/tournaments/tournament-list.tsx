@@ -2,13 +2,17 @@
 
 import Link from "next/link";
 import { ArrowRight, Crown } from "lucide-react";
-import { FORMATS, champion, progress } from "@/lib/tournaments";
+import { FORMATS, addTournaments, champion, progress, removeTournaments } from "@/lib/tournaments";
+import { exampleTournaments, isExample } from "@/lib/examples";
+import { ExampleChip } from "@/components/example-chip";
 import { useTournaments } from "@/lib/use-tournaments";
 import { sportById } from "@hostmymatch/competition-engine";
 import { FieldArt } from "@/components/field-art";
 import { SportIcon } from "@/lib/sport-icons";
 import { surfaceForFamily } from "@/lib/themes";
 import { StatusChip, statusOf } from "@/components/status-chip";
+
+const loadExamples = () => addTournaments(exampleTournaments(Date.now()));
 
 export function TournamentList() {
   const list = useTournaments();
@@ -22,15 +26,28 @@ export function TournamentList() {
         <p className="mx-auto mt-3 max-w-[44ch] text-ink-2">
           Pick a sport and a format, add your teams or players, and you get a bracket or table to run your event from.
         </p>
-        <Link href="/tournaments/new" className="btn btn-lg btn-accent mt-6">
-          Create your first tournament <ArrowRight size={18} aria-hidden />
-        </Link>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <Link href="/tournaments/new" className="btn btn-lg btn-accent">
+            Create your first tournament <ArrowRight size={18} aria-hidden />
+          </Link>
+          <button type="button" onClick={loadExamples} className="btn btn-lg btn-quiet">Load examples</button>
+        </div>
+        <p className="mx-auto mt-4 max-w-[44ch] text-sm text-ink-3">Examples are invented. They stay in this browser, and you can remove them at any time.</p>
       </div>
     );
   }
 
+  const examples = list.filter(isExample).length;
+
   return (
-    <ul className="mt-8 grid gap-3">
+    <>
+    <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+      <p className="tabular text-sm text-ink-2">{list.length} tournament{list.length === 1 ? "" : "s"}{examples > 0 && `, ${examples} of them examples`}</p>
+      {examples > 0
+        ? <button type="button" onClick={() => removeTournaments(isExample)} className="btn btn-quiet">Remove examples</button>
+        : <button type="button" onClick={loadExamples} className="btn btn-quiet">Load examples</button>}
+    </div>
+    <ul className="mt-4 grid gap-3">
       {list.map((t) => {
         const p = progress(t);
         const champ = champion(t);
@@ -54,6 +71,7 @@ export function TournamentList() {
               </span>
               <span className="flex items-center gap-3 px-5 pb-4 sm:pb-0">
                 {champ && <span className="flex items-center gap-1.5 text-sm font-semibold text-accent-text"><Crown size={16} aria-hidden /> {champ.name}</span>}
+                {isExample(t) && <ExampleChip />}
                 <StatusChip status={statusOf(p.played, p.total)} />
               </span>
             </Link>
@@ -61,5 +79,6 @@ export function TournamentList() {
         );
       })}
     </ul>
+    </>
   );
 }

@@ -13,6 +13,8 @@ import { SideTag } from "@/components/side-tag";
 import { surfaceForFamily } from "@/lib/themes";
 import { Bracket } from "@/components/bracket";
 import { StatusChip, statusOf } from "@/components/status-chip";
+import { ExampleChip } from "@/components/example-chip";
+import { isExample } from "@/lib/examples";
 import { TeamBadge } from "@/components/team-badge";
 import { FORMATS, champion, checkSeries, deleteTournament, derive, progress, updateTournament, type Tournament, sportOf } from "@/lib/tournaments";
 import { useTournaments } from "@/lib/use-tournaments";
@@ -71,6 +73,7 @@ export function TournamentView() {
           <div className="flex flex-wrap items-center gap-3 text-sm">
             <Link href="/tournaments" className="underline-offset-4 hover:underline">Tournaments</Link>
             <span className="chip inline-flex bg-surface p-1"><StatusChip status={statusOf(p.played, p.total)} /></span>
+            {isExample(t) && <ExampleChip />}
           </div>
           <h1 className="headline mt-4 max-w-[20ch] text-4xl sm:text-5xl">{t.name}</h1>
           <p className="mt-3">
