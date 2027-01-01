@@ -204,4 +204,27 @@ test.describe("sport profiles", () => {
     await d.getByRole("button", { name: "Save result" }).click();
     await expect(d).toBeHidden();
   });
+
+  test("judo: a contest is won or lost, never drawn", async ({ page }) => {
+    await createSport(page, "Judo", "Dojo open", ["Aiko", "Bram"]);
+    await page.getByRole("button", { name: /^Report / }).first().click();
+    const d = page.getByRole("dialog");
+    await expect(d.getByRole("button", { name: "Draw" })).toHaveCount(0);
+    await d.getByRole("button", { name: "Bram won" }).click();
+    await d.getByRole("button", { name: "Save result" }).click();
+    await expect(d).toBeHidden();
+    await expect(page.getByText("Every match is played.")).toBeVisible();
+  });
+
+  test("karate: a level bout needs a judges' decision", async ({ page }) => {
+    await createSport(page, "Karate", "Kumite cup", ["Aiko", "Bram"]);
+    await page.getByRole("button", { name: /^Report / }).first().click();
+    const d = page.getByRole("dialog");
+    await d.getByRole("textbox").nth(0).fill("0");
+    await d.getByRole("textbox").nth(1).fill("0");
+    await d.getByRole("textbox").nth(2).fill("3");
+    await d.getByRole("textbox").nth(3).fill("2");
+    await d.getByRole("button", { name: "Save result" }).click();
+    await expect(d).toBeHidden();
+  });
 });

@@ -449,8 +449,8 @@ function ReportDialog({ t, target, onClose }: { t: Tournament; target: Target; o
             {series && target.kind === "ko" && <p className="text-sm text-ink-2">Best of {t.settings.bestOf}: enter {unit.toLowerCase()} won.</p>}
             {!series && t.settings.bestOf > 1 && target.kind === "ko" && <p className="text-sm text-ink-2">Best of {t.settings.bestOf}: enter games won.</p>}
             {outcome ? (
-              <div role="group" aria-label="Result" className="grid grid-cols-3 gap-2">
-                {([[1, 0, `${target.home.name} won`], [1, 1, "Draw"], [0, 1, `${target.away.name} won`]] as const).map(([h, a, text]) => {
+              <div role="group" aria-label="Result" className="grid auto-cols-fr grid-flow-col gap-2">
+                {([[1, 0, `${target.home.name} won`], [1, 1, "Draw"], [0, 1, `${target.away.name} won`]] as const).filter(([h, a]) => h !== a || sport.allowsDraw).map(([h, a, text]) => {
                   const on = home === String(h) && away === String(a);
                   return (
                     <button key={text} type="button" aria-pressed={on} onClick={() => { setHome(String(h)); setAway(String(a)); setError(null); }}

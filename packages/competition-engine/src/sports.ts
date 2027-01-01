@@ -21,6 +21,12 @@ export type ResultEntry =
 
 export type FormatId = 'single' | 'double' | 'roundRobin' | 'groups' | 'swiss';
 
+/** The colour an athlete competes in. It identifies them, so it always travels with its name. */
+export interface CompetitorSide {
+  name: string;
+  colour: 'red' | 'blue' | 'white';
+}
+
 export interface SportProfile {
   id: string;
   name: string;
@@ -35,6 +41,8 @@ export interface SportProfile {
   defaultBestOf: number;
   recommendedFormats: FormatId[];
   terms: { table: string; match: string };
+  /** Competitor colours by rule, first-drawn side first. Absent when the rules do not fix them. */
+  sides?: readonly [CompetitorSide, CompetitorSide];
   /** Honest notes about what the profile does not model yet. */
   gaps?: string[];
 }
@@ -42,6 +50,10 @@ export interface SportProfile {
 const GOALS: TieBreaker[] = ['points', 'scoreDifference', 'scoreFor', 'headToHeadPoints', 'headToHeadScoreDifference'];
 const H2H_FIRST: TieBreaker[] = ['points', 'headToHeadPoints', 'scoreDifference', 'scoreFor'];
 const SETS: TieBreaker[] = ['points', 'headToHeadPoints', 'scoreDifference'];
+const RED: CompetitorSide = { name: 'Red', colour: 'red' };
+const BLUE: CompetitorSide = { name: 'Blue', colour: 'blue' };
+const WHITE: CompetitorSide = { name: 'White', colour: 'white' };
+const NO_REPECHAGE = 'Repechage and bronze bouts are not drawn yet.';
 const T = (table: string, match: string) => ({ table, match });
 
 export const SPORTS: readonly SportProfile[] = [
@@ -86,7 +98,27 @@ export const SPORTS: readonly SportProfile[] = [
   { id: 'carrom', name: 'Carrom', family: 'mind', entry: { kind: 'series', unit: 'Boards' }, allowsDraw: false,
     decider: { kind: 'none' }, points: { win: 2, draw: 0, loss: 0 }, tieBreakers: H2H_FIRST,
     bestOf: [1, 3], defaultBestOf: 3, recommendedFormats: ['single', 'roundRobin'], terms: T('Standings', 'Match') },
-  { id: 'combat', name: 'Combat sports', family: 'combat', entry: { kind: 'score', unit: 'Points' }, allowsDraw: false,
+  { id: 'karate', name: 'Karate', family: 'combat', entry: { kind: 'score', unit: 'Points' }, allowsDraw: false,
+    decider: { kind: 'shootout', label: "Judges' decision" }, points: { win: 1, draw: 0, loss: 0 }, tieBreakers: H2H_FIRST,
+    bestOf: [1], defaultBestOf: 1, recommendedFormats: ['single', 'roundRobin'], terms: T('Standings', 'Bout'), sides: [RED, BLUE],
+    gaps: ['First-point advantage (senshu), penalties and kata scoring are not recorded yet.', NO_REPECHAGE] },
+  { id: 'taekwondo', name: 'Taekwondo', family: 'combat', entry: { kind: 'series', unit: 'Rounds' }, allowsDraw: false,
+    decider: { kind: 'none' }, points: { win: 1, draw: 0, loss: 0 }, tieBreakers: H2H_FIRST,
+    bestOf: [1, 3], defaultBestOf: 3, recommendedFormats: ['single', 'roundRobin'], terms: T('Standings', 'Bout'), sides: [BLUE, RED],
+    gaps: ['Points inside each round and penalties are not recorded yet.'] },
+  { id: 'judo', name: 'Judo', family: 'combat', entry: { kind: 'outcome' }, allowsDraw: false,
+    decider: { kind: 'none' }, points: { win: 1, draw: 0, loss: 0 }, tieBreakers: H2H_FIRST,
+    bestOf: [1], defaultBestOf: 1, recommendedFormats: ['single', 'roundRobin'], terms: T('Standings', 'Contest'), sides: [WHITE, BLUE],
+    gaps: ['How a contest was won (ippon, waza-ari, penalties) is not recorded yet.', NO_REPECHAGE] },
+  { id: 'bjj', name: 'BJJ', family: 'combat', entry: { kind: 'score', unit: 'Points' }, allowsDraw: false,
+    decider: { kind: 'shootout', label: 'Referee decision' }, points: { win: 1, draw: 0, loss: 0 }, tieBreakers: H2H_FIRST,
+    bestOf: [1], defaultBestOf: 1, recommendedFormats: ['single', 'double'], terms: T('Standings', 'Match'),
+    gaps: ['Advantages, penalties and submissions are not recorded yet. For a submission, enter a higher score for the winner.'] },
+  { id: 'boxing', name: 'Boxing', family: 'combat', entry: { kind: 'outcome' }, allowsDraw: false,
+    decider: { kind: 'none' }, points: { win: 1, draw: 0, loss: 0 }, tieBreakers: H2H_FIRST,
+    bestOf: [1], defaultBestOf: 1, recommendedFormats: ['single'], terms: T('Standings', 'Bout'), sides: [RED, BLUE],
+    gaps: ["How a bout was won (judges' scores, stoppage) is not recorded yet."] },
+  { id: 'combat', name: 'Other combat', family: 'combat', entry: { kind: 'score', unit: 'Points' }, allowsDraw: false,
     decider: { kind: 'none' }, points: { win: 1, draw: 0, loss: 0 }, tieBreakers: H2H_FIRST,
     bestOf: [1], defaultBestOf: 1, recommendedFormats: ['single', 'double'], terms: T('Standings', 'Bout') },
   { id: 'esports', name: 'Esports', family: 'esports', entry: { kind: 'series', unit: 'Maps' }, allowsDraw: false,
@@ -116,7 +148,9 @@ export function validateSportResult(sport: SportProfile, r: MatchResult, opts: {
   }
   if (sport.entry.kind === 'outcome') {
     const ok = (r.home === 1 && r.away === 0) || (r.home === 0 && r.away === 1) || (r.home === 1 && r.away === 1);
-    if (!ok) throw new InvalidSportResultError('A chess game is a win, a draw or a loss.');
+    if (!ok || (r.home === r.away && !sport.allowsDraw)) {
+      throw new InvalidSportResultError(`A ${sport.name.toLowerCase()} ${sport.terms.match.toLowerCase()} is a ${sport.allowsDraw ? 'win, a draw or a loss' : 'win or a loss'}.`);
+    }
   }
   const match = sport.terms.match.toLowerCase();
   const level = r.home === r.away;
