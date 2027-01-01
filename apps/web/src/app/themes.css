@@ -252,7 +252,7 @@
 }
 
 /* Last, so a dark scene wins inside a light page. */
-[data-mode="dark"], [data-mode="dark"] [data-theme] {
+[data-mode="dark"], [data-mode="dark"] [data-theme], [data-mode="dark"][data-theme] {
   color-scheme: dark;
   --ground: var(--d-ground);
   --surface: var(--d-surface);
@@ -271,3 +271,6 @@
   --danger: #ff8f8a;
   --final: #a7afba;
 }
+
+/* Competitor colours belong to the sport's rules, not to a theme, so they never change with it. */
+:root { --side-red: #d3232f; --side-blue: #1f57c8; --side-white: #ffffff; }

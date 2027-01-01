@@ -1096,6 +1096,45 @@
         "0008"
       ],
       "notes": "The API accepts the new ids through the engine's list, so no migration was needed."
+    },
+    {
+      "id": "P3-010",
+      "title": "Flagship screens: home, sport pages, themed tournaments, phone bracket, score sheet and motion",
+      "phase": 3,
+      "milestone": "M3.1",
+      "priority": "P1",
+      "risk": "T1",
+      "status": "done",
+      "owner": "frontend-engineer",
+      "dependsOn": [
+        "P3-008",
+        "P3-009"
+      ],
+      "acceptance": [
+        "Home leads with badminton and martial arts and changes with the chosen sport",
+        "Every sport has its own page; tournaments wear their sport's theme",
+        "Phones show the bracket one round at a time and enter scores by tapping",
+        "Motion stops when reduced motion is requested"
+      ],
+      "evidence": [
+        "apps/web/src/app/page.tsx",
+        "apps/web/src/app/sports/[id]/page.tsx",
+        "apps/web/e2e/appearance.spec.ts",
+        "docs/design/design-system.md",
+        "cmd: playwright test --workers=4 -> 42 passed, 2 skipped",
+        "cmd: width sweep at 360, 768, 1280, 1920 over 11 pages -> no horizontal overflow"
+      ],
+      "risks": [
+        "Not tested on a real phone or with a screen reader",
+        "No load-speed measurement"
+      ],
+      "files": [
+        "apps/web/"
+      ],
+      "adrs": [
+        "0009"
+      ],
+      "notes": ""
     }
   ]
 }

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { ViewTransition } from "react";
 import { Anybody, Big_Shoulders, Bricolage_Grotesque, Familjen_Grotesk, Instrument_Sans, Saira } from "next/font/google";
 import { BottomBar, TopBar } from "@/components/app-nav";
 import { MotionProvider } from "@/components/motion-provider";
@@ -37,7 +38,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             Skip to content
           </a>
           <TopBar />
-          <main id="main" className="min-w-0">{children}</main>
+          <ViewTransition default="none" update="page">
+            <main id="main" className="min-w-0">{children}</main>
+          </ViewTransition>
           <footer className="border-t border-line pb-28 md:pb-0">
             <p className="mx-auto max-w-7xl px-4 py-6 text-sm text-ink-3 sm:px-6">HostMyMatch is a prototype. Real results always show their source.</p>
           </footer>

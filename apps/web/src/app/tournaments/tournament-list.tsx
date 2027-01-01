@@ -1,11 +1,13 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Crown } from "lucide-react";
 import { FORMATS, champion, progress } from "@/lib/tournaments";
 import { useTournaments } from "@/lib/use-tournaments";
-import { photoForSport, photoUrl } from "@/lib/photos";
+import { sportById } from "@hostmymatch/competition-engine";
+import { FieldArt } from "@/components/field-art";
+import { SportIcon } from "@/lib/sport-icons";
+import { themeForFamily } from "@/lib/themes";
 import { StatusChip, statusOf } from "@/components/status-chip";
 
 export function TournamentList() {
@@ -18,9 +20,9 @@ export function TournamentList() {
       <div className="mt-10 rounded-lg border border-dashed border-line-strong px-6 py-14 text-center">
         <p className="headline text-4xl">No tournaments yet</p>
         <p className="mx-auto mt-3 max-w-[44ch] text-ink-2">
-          Pick a sport and a format, add your teams or players, and you get a live bracket or table to run your event from.
+          Pick a sport and a format, add your teams or players, and you get a bracket or table to run your event from.
         </p>
-        <Link href="/tournaments/new" className="chip mt-6 inline-flex h-12 items-center gap-2 bg-accent px-7 font-bold text-accent-ink">
+        <Link href="/tournaments/new" className="btn btn-lg btn-accent mt-6">
           Create your first tournament <ArrowRight size={18} aria-hidden />
         </Link>
       </div>
@@ -33,13 +35,14 @@ export function TournamentList() {
         const p = progress(t);
         const champ = champion(t);
         const format = FORMATS.find((f) => f.id === t.format)?.name ?? t.format;
+        const theme = themeForFamily(sportById(t.sport).family);
         const pct = p.total ? Math.round((p.played / p.total) * 100) : 0;
         return (
-          <li key={t.id}>
-            <Link href={`/tournaments/${t.id}`} className="group grid overflow-hidden rounded-lg bg-surface ring-1 ring-line hover:ring-accent-text sm:grid-cols-[180px_minmax(0,1fr)_auto] sm:items-center">
-              <span className="relative hidden h-full min-h-28 overflow-hidden sm:block" style={{ clipPath: "polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%)" }}>
-                <Image src={photoUrl(photoForSport(t.sport), 480)} alt="" fill sizes="180px" className="object-cover grayscale-[35%] transition-transform duration-500 group-hover:scale-105" />
-                <span aria-hidden className="absolute inset-0 bg-field/40 mix-blend-multiply" />
+          <li key={t.id} data-theme={theme}>
+            <Link href={`/tournaments/${t.id}`} className="group grid overflow-hidden rounded-card border border-line bg-surface text-ink hover:border-line-strong sm:grid-cols-[180px_minmax(0,1fr)_auto] sm:items-center">
+              <span className="relative isolate flex h-16 items-center overflow-hidden bg-field px-5 text-field-ink sm:h-full sm:min-h-32 sm:justify-center">
+                <FieldArt {...(theme ? { theme } : {})} className="absolute -right-1/4 top-1/2 -z-10 w-[150%] -translate-y-1/2 opacity-25" />
+                <SportIcon sport={t.sport} size={44} />
               </span>
               <span className="min-w-0 px-5 py-4">
                 <span className="headline block truncate text-3xl group-hover:text-accent-text">{t.name}</span>
