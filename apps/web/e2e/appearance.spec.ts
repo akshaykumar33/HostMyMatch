@@ -16,13 +16,16 @@ test("a chosen mode and theme apply at once and survive a reload", async ({ page
 test("picking a sport on the home page re-dresses it, and leaving restores the visitor's theme", async ({ page, isMobile }) => {
   await page.goto("/");
   const html = page.locator("html");
+  await expect(html).toHaveAttribute("data-theme", "violet");
+  // No sport is chosen yet, so every one of them can be picked, the first included.
+  await page.getByRole("group", { name: "See it for your sport" }).getByText("Badminton").click();
   await expect(html).toHaveAttribute("data-theme", "court");
   await page.getByRole("group", { name: "See it for your sport" }).getByText("Karate").click();
   await expect(html).toHaveAttribute("data-theme", "mat");
   await expect(page.getByText("Kumite, final")).toBeVisible();
   await page.getByRole("navigation", { name: "Main" }).filter({ visible: true }).getByRole("link", { name: "Venues" }).click();
   await expect(page).toHaveURL(/venues/);
-  await expect(html).toHaveAttribute("data-theme", "court");
+  await expect(html).toHaveAttribute("data-theme", "violet");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), isMobile ? "phone" : "desktop").toBe(true);
 });
 

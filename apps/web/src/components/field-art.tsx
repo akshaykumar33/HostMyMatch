@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import type { ThemeId } from "@/lib/themes";
 
 // Each theme's playing surface, drawn to scale from above (1 unit = 10 cm, except Arena and Board).
@@ -124,7 +124,42 @@ function Candy() {
   );
 }
 
-const ART: Record<ThemeId, () => ReactNode> = { court: Court, mat: Mat, stadium: Stadium, arena: Arena, board: Board, cloud: Cloud, candy: Candy };
+/** The trophy everyone is here for, with a shuttle and a glove's worth of sport in orbit. Replaced by a live 3D scene later. */
+function Violet() {
+  // Unique per copy: a gradient inside a hidden copy of this drawing would paint nothing.
+  const id = useId();
+  return (
+    <svg viewBox="0 0 130 84">
+      <defs>
+        <radialGradient id={`${id}orb`} cx="0.35" cy="0.3"><stop stopColor="#a99bff" /><stop offset="1" stopColor="#5f52ee" /></radialGradient>
+        <linearGradient id={`${id}gold`} x1="0" x2="1"><stop stopColor="#ffd98a" /><stop offset="0.45" stopColor="#ffb938" /><stop offset="1" stopColor="#e58a1c" /></linearGradient>
+      </defs>
+      <circle cx="70" cy="42" r="35" fill={`url(#${id}orb)`} />
+      <g fill="none" stroke="#ffffff" strokeWidth="0.7">
+        <ellipse cx="70" cy="46" rx="54" ry="15" opacity="0.55" transform="rotate(-14 70 46)" /><ellipse cx="70" cy="46" rx="45" ry="11" opacity="0.3" transform="rotate(-14 70 46)" />
+      </g>
+      <g className="art-float">
+        <path d="M58 23H49.5C48 34 54 41 62 42M82 23H90.5C92 34 86 41 78 42" fill="none" stroke={`url(#${id}gold)`} strokeWidth="3.4" strokeLinecap="round" />
+        <path d="M56 17H84C84 36 80 47 70 48C60 47 56 36 56 17Z" fill={`url(#${id}gold)`} />
+        <path d="M60.5 21C60.7 33 62.5 39 65.5 42" fill="none" stroke="#fff3d0" strokeWidth="1.8" strokeLinecap="round" opacity="0.85" />
+        <path d="M67.5 47H72.5L74 57H66Z" fill="#e58a1c" /><rect x="58" y="56.5" width="24" height="10" rx="2.5" fill="#202044" /><rect x="65" y="59.5" width="10" height="4" rx="1" fill="#ffb938" />
+        <path d="M70 24L72.1 28.4L77 29L73.4 32.3L74.3 37L70 34.7L65.7 37L66.6 32.3L63 29L67.9 28.4Z" fill="#fff3d0" />
+      </g>
+      <g className="art-float" style={{ animationDelay: "-1.8s" }}>
+        <g transform="translate(24 30) rotate(-32)">
+          <path d="M-9 -15Q-6 -18 -3 -15Q0 -18 3 -15Q6 -18 9 -15L4.5 4H-4.5Z" fill="#ffffff" /><path d="M-3 -15L-1.5 4M3 -15L1.5 4M-6.8 -6H6.8" stroke="#a99bff" strokeWidth="0.7" />
+          <path d="M-5 3.5H5V6A5 5 0 0 1-5 6Z" fill="#fff3d0" /><path d="M-5 3.5H5" stroke="#79dcc0" strokeWidth="1.6" />
+        </g>
+      </g>
+      <g className="art-float" style={{ animationDelay: "-3.2s" }}>
+        <circle cx="114" cy="58" r="9" fill="#ff786f" /><path d="M105.7 54.5Q114 58 122.3 54.5M105.7 61.5Q114 58 122.3 61.5" fill="none" stroke="#ffffff" strokeWidth="1" opacity="0.8" />
+      </g>
+      <circle cx="109" cy="17" r="3.2" fill="#79dcc0" /><circle cx="94" cy="75" r="2.2" fill="#ffb938" /><circle cx="14" cy="55" r="1.5" fill="#ffffff" />
+    </svg>
+  );
+}
+
+const ART: Record<ThemeId, () => ReactNode> = { violet: Violet, court: Court, mat: Mat, stadium: Stadium, arena: Arena, board: Board, cloud: Cloud, candy: Candy };
 
 /**
  * The surface for one theme, or, without a theme, for whichever theme the page is wearing. That one is

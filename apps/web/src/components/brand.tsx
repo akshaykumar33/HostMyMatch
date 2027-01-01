@@ -1,16 +1,18 @@
-// The mark is an H drawn as a court seen from above: two sidelines, the net between them, and one
-// player on each side in diagonal service position. No single sport owns it.
+// The mark is an H made by two sides leaning in to meet, and the head above them turns the same shape
+// into one player with both arms up. No single sport owns it.
 
 /** The mark's geometry on a 40-unit square, shared with the icon files (scripts/icons.mjs). */
-export const MARK_PATH = "M7 9h5.5v8.4h15V9H33v22h-5.5v-8.4h-15V31H7z";
-export const MARK_DOTS = [[22.9, 12.1], [17.1, 27.9]] as const;
+export const MARK_PATH = "M10 9.5C10 15 13.4 16.5 13.4 21.5C13.4 26 10 27.5 10 31.5M30 9.5C30 15 26.6 16.5 26.6 21.5C26.6 26 30 27.5 30 31.5M13.4 21.5H26.6";
+export const MARK_STROKE = 6.4;
+export const MARK_HEAD = [20, 11, 3.8] as const;
 
 export function Mark({ size = 32 }: { size?: number }) {
+  const [cx, cy, r] = MARK_HEAD;
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden className="shrink-0">
-      <rect width="40" height="40" rx="9" fill="var(--field)" />
-      <path d={MARK_PATH} fill="var(--field-ink)" />
-      {MARK_DOTS.map(([cx, cy]) => <circle key={cy} cx={cx} cy={cy} r="3.1" fill="var(--field-mark)" />)}
+      <rect width="40" height="40" rx="11" fill="var(--field)" />
+      <path d={MARK_PATH} fill="none" stroke="var(--field-ink)" strokeWidth={MARK_STROKE} strokeLinecap="round" />
+      <circle cx={cx} cy={cy} r={r} fill="var(--field-mark)" />
     </svg>
   );
 }
@@ -18,8 +20,10 @@ export function Mark({ size = 32 }: { size?: number }) {
 export function Logo() {
   return (
     <span className="flex items-center gap-2.5">
-      <Mark size={34} />
-      <span className="text-[19px] font-bold leading-none tracking-[-0.035em]">HostMyMatch</span>
+      <Mark size={38} />
+      <span className="-skew-x-6 font-[family-name:var(--font-violet)] text-[15px] font-extrabold uppercase leading-[1.02] tracking-[-0.01em] [word-spacing:0.08em]">
+        Host<span className="block">My Match</span>
+      </span>
     </span>
   );
 }

@@ -8,8 +8,8 @@ export function PageHero({ title, lead, children, above, theme }: {
 }) {
   return (
     <header data-theme={theme} className="relative isolate overflow-hidden bg-field text-field-ink">
-      <div className="field-fade absolute inset-0 -z-10">
-        <FieldArt {...(theme ? { theme } : {})} className="field-tilt absolute right-[-45%] top-[58%] w-[150%] -translate-y-1/2 sm:right-[-10%] sm:top-1/2 sm:w-[min(58rem,80%)]" />
+      <div className="field-fade art-page absolute inset-0 -z-10">
+        <FieldArt {...(theme ? { theme } : {})} className="field-tilt absolute right-[-45%] top-[58%] w-[150%] -translate-y-1/2 lg:right-[var(--page-art-right)] lg:top-1/2 lg:w-[var(--page-art-w)]" />
       </div>
       <div className="mx-auto max-w-7xl px-4 pb-10 pt-12 sm:px-6 sm:pb-14 sm:pt-16">
         {above}

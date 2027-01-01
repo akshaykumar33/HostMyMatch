@@ -1,6 +1,6 @@
 # HostMyMatch design system: one product, many surfaces
 
-- **Status:** v2.1, 2027-01-02 · **Decision:** [ADR-0009](../adr/0009-theme-system.md) · **Research:** [sport themes](../research/sport-themes-2027-01.md)
+- **Status:** v2.2, 2027-01-02 · **Decisions:** [ADR-0009](../adr/0009-theme-system.md), [ADR-0010](../adr/0010-violet-house-look.md) · **Research:** [sport themes](../research/sport-themes-2027-01.md)
 - **Replaces:** v1 "Matchnight" (dark only, 12° angle, Speedline, Volt), kept in git history
 - **Scope:** web app on desktop, tablet and phone
 
@@ -11,14 +11,16 @@ wording and controls never change, and the surface does. The signature is that s
 
 ## 2. Brand
 
-- **Mark:** an H drawn as a court from above: two sidelines, the net, and one player on each side. Source:
+- **Mark:** an H formed by two sides leaning in to meet. The head above turns it into a player with both arms up. Source:
   `apps/web/src/components/brand.tsx`. Icon files come from it with `node scripts/icons.mjs`.
+- **Name on screen:** HOST MY MATCH beside the mark. **Taglines:** "Host. Play. Compete." and "Every match has a story."
 - **Voice:** short, direct, sentence case. "Enter the result", "Create tournament". No release codes on screen.
 
 ## 3. Themes
 
 | Theme | Sports | Field | Headline font | Corners | Signature movement |
 |---|---|---|---|---|---|
+| Violet (default) | None: every general page | Violet `#5145E8` | Manrope, sentence case | 14 / 24 px | A trophy, shuttle and ball float slowly |
 | Court | Badminton, tennis, table tennis, pickleball, padel | Court green | Anybody, wide italic capitals | 6 / 10 px | A shuttle leaves fast and drops slow |
 | Mat | Karate, taekwondo, judo, BJJ, boxing | Fresh tatami | Familjen Grotesk, sentence case | Square | Two athletes step to their marks |
 | Stadium | Football, cricket, basketball and other teams | Floodlit blue | Saira, condensed italic capitals | Rounded | A passing move across the pitch |
@@ -53,7 +55,7 @@ A photo with text on it carries `data-mode="dark"`, so it stays dark in light mo
 
 ## 5. Type
 
-Instrument Sans for the interface, one headline font per theme. Headlines, names and scores use `.headline`, `.display`
+Inter for the interface, one headline font per theme. Headlines, names and scores use `.headline`, `.display`
 and `.score`, which follow the theme. Body is 16 px. Numerals are tabular.
 
 ## 6. Motion
@@ -61,7 +63,7 @@ and `.score`, which follow the theme. Body is 16 px. Numerals are tabular.
 - CSS for entrances and press feedback. Motion (the library) for springs that follow a finger or can be interrupted:
   navigation pill, score roll, draggable sheet, champion moment. React view transitions between pages.
 - One signature movement per theme, played once. Nothing loops except the live dot and the slow float
-  of the Cloud and Candy characters, which stops with reduced motion.
+  of the Violet, Cloud and Candy pictures, which stops with reduced motion.
 - With reduced motion, movement is removed and a short fade remains.
 - Translucent glass is for navigation only. It turns solid when the visitor asks for less transparency.
 

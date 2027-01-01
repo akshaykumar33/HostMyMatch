@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Run tournaments for every sport and esport.",
     start_url: "/",
     display: "standalone",
-    background_color: "#07201a",
-    theme_color: "#07201a",
+    background_color: "#14132b",
+    theme_color: "#14132b",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/icon-512.png", sizes: "512x512", type: "image/png" },
