@@ -48,6 +48,8 @@
   --show-stadium: none;
   --show-arena: none;
   --show-board: none;
+  --show-cloud: none;
+  --show-candy: none;
 }
 
 /* Ink, undyed cloth, fresh tatami. */
@@ -93,6 +95,8 @@
   --show-stadium: none;
   --show-arena: none;
   --show-board: none;
+  --show-cloud: none;
+  --show-candy: none;
 }
 
 /* Floodlit night, pitch-side blue, volt. */
@@ -138,6 +142,8 @@
   --show-stadium: block;
   --show-arena: none;
   --show-board: none;
+  --show-cloud: none;
+  --show-candy: none;
 }
 
 /* Dark hall, plum stage, hot light. */
@@ -183,6 +189,8 @@
   --show-stadium: none;
   --show-arena: block;
   --show-board: none;
+  --show-cloud: none;
+  --show-candy: none;
 }
 
 /* Walnut and maple. */
@@ -228,6 +236,106 @@
   --show-stadium: none;
   --show-arena: none;
   --show-board: block;
+  --show-cloud: none;
+  --show-candy: none;
+}
+
+/* Clear morning sky, soft cloud, one pink kite. */
+[data-theme="cloud"] {
+  --d-ground: #0e1a2e;
+  --d-surface: #15243d;
+  --d-surface-2: #1e3050;
+  --d-surface-3: #2b4168;
+  --d-line: #263b5e;
+  --d-line-strong: #6d8abb;
+  --d-ink: #eef6ff;
+  --d-ink-2: #b9cdea;
+  --d-ink-3: #9db5d8;
+  --d-accent: #9fd0ff;
+  --d-accent-ink: #0e1a2e;
+  --d-accent-text: #9fd0ff;
+  --l-ground: #eef6ff;
+  --l-surface: #ffffff;
+  --l-surface-2: #dfeeff;
+  --l-surface-3: #c9e0fb;
+  --l-line: #cfe2f7;
+  --l-line-strong: #6a88ab;
+  --l-ink: #14304f;
+  --l-ink-2: #3f5a78;
+  --l-ink-3: #4b637e;
+  --l-accent: #1f66c9;
+  --l-accent-ink: #ffffff;
+  --l-accent-text: #1a5cb8;
+  --field: #bfe0ff;
+  --field-ink: #12335a;
+  --field-mark: #c2357f;
+  --display-font: var(--font-cloud);
+  --display-style: normal;
+  --display-case: none;
+  --display-stretch: 100%;
+  --display-weight: 650;
+  --display-tracking: -0.02em;
+  --display-leading: 1;
+  --r-ctl: 999px;
+  --r-card: 28px;
+  --tilt: none;
+  --wash: radial-gradient(60rem 26rem at 8% 4%, color-mix(in oklab, var(--field) 38%, transparent), transparent 70%), radial-gradient(46rem 24rem at 96% 38%, color-mix(in oklab, var(--field-mark) 14%, transparent), transparent 70%), radial-gradient(58rem 28rem at 30% 100%, color-mix(in oklab, var(--field) 30%, transparent), transparent 70%);
+  --show-court: none;
+  --show-mat: none;
+  --show-stadium: none;
+  --show-arena: none;
+  --show-board: none;
+  --show-cloud: block;
+  --show-candy: none;
+}
+
+/* Strawberry milk, grape and berry. */
+[data-theme="candy"] {
+  --d-ground: #240f1c;
+  --d-surface: #331829;
+  --d-surface-2: #442238;
+  --d-surface-3: #5a304b;
+  --d-line: #4d2a40;
+  --d-line-strong: #b57a99;
+  --d-ink: #fff1f6;
+  --d-ink-2: #eec3d6;
+  --d-ink-3: #dba9c0;
+  --d-accent: #ff9cc4;
+  --d-accent-ink: #3a0c24;
+  --d-accent-text: #ff9cc4;
+  --l-ground: #fff1f6;
+  --l-surface: #ffffff;
+  --l-surface-2: #ffe1ec;
+  --l-surface-3: #fccbde;
+  --l-line: #f8d0e0;
+  --l-line-strong: #b0718d;
+  --l-ink: #4a1230;
+  --l-ink-2: #73405a;
+  --l-ink-3: #7a4761;
+  --l-accent: #c02670;
+  --l-accent-ink: #ffffff;
+  --l-accent-text: #b01f65;
+  --field: #ffc2d9;
+  --field-ink: #571338;
+  --field-mark: #7a3fc4;
+  --display-font: var(--font-candy);
+  --display-style: normal;
+  --display-case: none;
+  --display-stretch: 100%;
+  --display-weight: 800;
+  --display-tracking: -0.02em;
+  --display-leading: 1;
+  --r-ctl: 999px;
+  --r-card: 28px;
+  --tilt: none;
+  --wash: radial-gradient(60rem 26rem at 8% 4%, color-mix(in oklab, var(--field) 38%, transparent), transparent 70%), radial-gradient(46rem 24rem at 96% 38%, color-mix(in oklab, var(--field-mark) 14%, transparent), transparent 70%), radial-gradient(58rem 28rem at 30% 100%, color-mix(in oklab, var(--field) 30%, transparent), transparent 70%);
+  --show-court: none;
+  --show-mat: none;
+  --show-stadium: none;
+  --show-arena: none;
+  --show-board: none;
+  --show-cloud: none;
+  --show-candy: block;
 }
 
 /* ---------- mode ---------- */
@@ -271,6 +379,8 @@
   --danger: #ff8f8a;
   --final: #a7afba;
 }
+
+:where([data-theme]) { --tilt: perspective(1100px) rotateX(50deg) rotateZ(-24deg); --wash: none; }
 
 /* Competitor colours belong to the sport's rules, not to a theme, so they never change with it. */
 :root { --side-red: #d3232f; --side-blue: #1f57c8; --side-white: #ffffff; }

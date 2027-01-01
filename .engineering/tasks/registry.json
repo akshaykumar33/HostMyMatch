@@ -1135,6 +1135,43 @@
         "0009"
       ],
       "notes": ""
+    },
+    {
+      "id": "P3-011",
+      "title": "Themed form controls and two playful themes, Cloud and Candy",
+      "phase": 3,
+      "milestone": "M3.1",
+      "priority": "P2",
+      "risk": "T1",
+      "status": "done",
+      "owner": "frontend-engineer",
+      "dependsOn": [
+        "P3-010"
+      ],
+      "acceptance": [
+        "Dropdowns, switches, number fields, cards and scrollbars follow the theme and remain native controls",
+        "Cloud and Candy work in light and dark and pass the contrast check",
+        "Looping movement stops when reduced motion is requested"
+      ],
+      "evidence": [
+        "apps/web/src/app/controls.css",
+        "apps/web/src/app/themes.css",
+        "apps/web/e2e/appearance.spec.ts",
+        "cmd: node scripts/contrast.mjs -> 7 themes, 378 checks, 0 failures",
+        "cmd: playwright test --workers=2 -> 44 passed, 2 skipped",
+        "cmd: width sweep at 360, 768, 1280, 1920 over 6 pages in both themes -> 48 pages, 0 problems"
+      ],
+      "risks": [
+        "Firefox shows its own dropdown list",
+        "Not tested on a real phone or with a screen reader"
+      ],
+      "files": [
+        "apps/web/"
+      ],
+      "adrs": [
+        "0009"
+      ],
+      "notes": ""
     }
   ]
 }

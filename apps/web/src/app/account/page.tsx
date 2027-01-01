@@ -69,7 +69,7 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
           <p className="text-ink-2">You are not in an organization yet. Create one below, or open an invitation link someone sent you.</p>
         ) : (
           me.organizations.map((o, i) => (
-            <article key={o.id} className="rounded-lg border border-line bg-surface p-5">
+            <article key={o.id} className="rounded-card border border-line bg-surface p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h3 className="text-xl font-semibold">{o.name}</h3>
                 <span className="rounded bg-surface-3 px-2 py-0.5 text-xs font-semibold capitalize text-ink-2">{o.role}</span>
@@ -92,7 +92,7 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
         )}
       </section>
 
-      <section aria-labelledby="new-org" className="rounded-lg border border-line bg-surface p-5">
+      <section aria-labelledby="new-org" className="rounded-card border border-line bg-surface p-5">
         <h2 id="new-org" className="display mb-4 text-3xl font-black">Create an organization</h2>
         <CreateOrgForm />
       </section>

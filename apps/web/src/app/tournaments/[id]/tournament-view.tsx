@@ -391,7 +391,7 @@ function DangerZone({ t }: { t: Tournament }) {
   const router = useRouter();
   const [confirming, setConfirming] = useState(false);
   return (
-    <div className="mt-10 rounded-lg border border-danger/40 p-4">
+    <div className="mt-10 rounded-card border border-danger/40 p-4">
       <p className="font-semibold">Delete this tournament</p>
       <p className="text-sm text-ink-3">Removes it and every result from this browser. This cannot be undone.</p>
       {confirming ? (

@@ -80,11 +80,55 @@ function Board() {
   );
 }
 
-const ART: Record<ThemeId, () => ReactNode> = { court: Court, mat: Mat, stadium: Stadium, arena: Arena, board: Board };
+/** A round friend's face: two eyes, a smile, warm cheeks. */
+function Face({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <circle cx="-5" r="1.3" fill="var(--field-ink)" /><circle cx="5" r="1.3" fill="var(--field-ink)" />
+      <path d="M-2.4 2.2Q0 4.8 2.4 2.2" fill="none" stroke="var(--field-ink)" strokeWidth="1" strokeLinecap="round" />
+      <circle cx="-8.4" cy="2.8" r="1.7" fill="var(--field-mark)" opacity="0.35" /><circle cx="8.4" cy="2.8" r="1.7" fill="var(--field-mark)" opacity="0.35" />
+    </g>
+  );
+}
+
+const PUFF = "M-24 10A9 9 0 0 1-21-7A12 12 0 0 1 0-13A11 11 0 0 1 19-6A8.5 8.5 0 0 1 22 10Z";
+
+/** Three clouds with opinions about the weather, and a shuttle passing by. */
+function Cloud() {
+  return (
+    <svg viewBox="0 0 130 84">
+      <circle cx="98" cy="20" r="12" fill="#ffd76a" />
+      {[[40, 52, 1.35], [96, 34, 0.9], [104, 68, 0.7]].map(([x, y, s], i) => (
+        <g key={i} className="art-float" style={{ animationDelay: `${i * -1.7}s` }}>
+          <path d={PUFF} transform={`translate(${x} ${y}) scale(${s})`} fill="#ffffff" />
+          <Face x={x!} y={y!} s={s!} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** A very pleased shuttlecock among sweets. */
+function Candy() {
+  return (
+    <svg viewBox="0 0 130 84">
+      <g className="art-float">
+        <path d="M44 10Q52 15 60 9Q68 14 76 9Q84 15 92 10L82 46H54Z" fill="#ffffff" />
+        <path d="M60 9L64 46M76 9L72 46M49 27H87" stroke="var(--field-mark)" strokeWidth="1.5" opacity="0.45" fill="none" />
+        <path d="M51 45H85V54A17 17 0 0 1 51 54Z" fill="#fff6d8" /><Face x={68} y={54} s={1.15} />
+      </g>
+      {[[20, 24, "#ffffff"], [112, 56, "var(--field-mark)"], [24, 64, "#ffd76a"], [114, 20, "#8fd8c4"]].map(([x, y, c], i) => (
+        <g key={i} className="art-float" style={{ animationDelay: `${i * -1.1}s` }}><circle cx={x} cy={y} r="5.5" fill={c as string} /><circle cx={Number(x) - 1.7} cy={Number(y) - 1.8} r="1.4" fill="#ffffff" opacity="0.8" /></g>
+      ))}
+    </svg>
+  );
+}
+
+const ART: Record<ThemeId, () => ReactNode> = { court: Court, mat: Mat, stadium: Stadium, arena: Arena, board: Board, cloud: Cloud, candy: Candy };
 
 /**
  * The surface for one theme, or, without a theme, for whichever theme the page is wearing. That one is
- * only known in the browser, so all five are rendered and CSS shows the right one.
+ * only known in the browser, so all are rendered and CSS shows the right one.
  */
 export function FieldArt({ theme, className = "" }: { theme?: ThemeId; className?: string }) {
   const entries = Object.entries(ART) as [ThemeId, () => ReactNode][];

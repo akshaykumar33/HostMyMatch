@@ -17,7 +17,7 @@ export function TournamentList() {
 
   if (list.length === 0) {
     return (
-      <div className="mt-10 rounded-lg border border-dashed border-line-strong px-6 py-14 text-center">
+      <div className="mt-10 rounded-card border border-dashed border-line-strong px-6 py-14 text-center">
         <p className="headline text-4xl">No tournaments yet</p>
         <p className="mx-auto mt-3 max-w-[44ch] text-ink-2">
           Pick a sport and a format, add your teams or players, and you get a bracket or table to run your event from.
@@ -39,7 +39,7 @@ export function TournamentList() {
         const pct = p.total ? Math.round((p.played / p.total) * 100) : 0;
         return (
           <li key={t.id} data-theme={theme}>
-            <Link href={`/tournaments/${t.id}`} className="group grid overflow-hidden rounded-card border border-line bg-surface text-ink hover:border-line-strong sm:grid-cols-[180px_minmax(0,1fr)_auto] sm:items-center">
+            <Link href={`/tournaments/${t.id}`} className="card card-hover group grid overflow-hidden text-ink sm:grid-cols-[180px_minmax(0,1fr)_auto] sm:items-center">
               <span className="relative isolate flex h-16 items-center overflow-hidden bg-field px-5 text-field-ink sm:h-full sm:min-h-32 sm:justify-center">
                 <FieldArt {...(theme ? { theme } : {})} className="absolute -right-1/4 top-1/2 -z-10 w-[150%] -translate-y-1/2 opacity-25" />
                 <SportIcon sport={t.sport} size={44} />
