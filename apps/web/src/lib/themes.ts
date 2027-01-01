@@ -1,7 +1,8 @@
-// The looks of HostMyMatch (ADR-0009). A theme is data: colours, type and shape live as CSS custom
+// The looks of HostMyMatch (ADR-0009, ADR-0010). A theme is data: colours, type and shape live as CSS custom
 // properties in src/app/themes.css under [data-theme]; this file names them and maps sports to them.
 
 export const THEMES = [
+  { id: "violet", name: "Violet", hint: "The house look" },
   { id: "court", name: "Court", hint: "Badminton and racket sports" },
   { id: "mat", name: "Mat", hint: "Martial arts" },
   { id: "stadium", name: "Stadium", hint: "Team sports" },
@@ -14,7 +15,7 @@ export const THEMES = [
 export type ThemeId = (typeof THEMES)[number]["id"];
 export type Mode = "system" | "light" | "dark";
 
-export const DEFAULT_THEME: ThemeId = "court";
+export const DEFAULT_THEME: ThemeId = "violet";
 export const MODE_KEY = "hmm:mode";
 export const THEME_KEY = "hmm:theme";
 
@@ -29,7 +30,7 @@ export const themeForFamily = (family: string): ThemeId | undefined => FAMILY_TH
 
 /**
  * Runs in <head> before first paint, so a saved theme never flashes. Without JavaScript the page keeps
- * the server's defaults (Court, dark).
+ * the server's defaults (Violet, dark).
  */
 export const BOOT_SCRIPT = `(function(){var d=document.documentElement,m="system",t;try{m=localStorage.getItem("${MODE_KEY}")||m;t=localStorage.getItem("${THEME_KEY}")}catch(e){}
 d.dataset.mode=m==="light"||m==="dark"?m:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";

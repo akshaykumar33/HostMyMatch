@@ -25,21 +25,22 @@ export function HomeHero() {
   const { theme } = useAppearance();
   const [picked, setPicked] = useState<ThemeId>();
   usePageTheme(picked);
-  const scene = SCENES.find((s) => s.theme === (picked ?? theme)) ?? SCENES[0]!;
+  const worn = picked ?? theme;
+  const scene = SCENES.find((s) => s.theme === worn) ?? SCENES[0]!;
   const sport = sportById(scene.sport);
 
   return (
     <section className="relative isolate overflow-hidden bg-field text-field-ink transition-colors duration-500">
-      <div className="field-fade absolute inset-0 -z-10">
-        <FieldArt className="field-tilt absolute right-[-50%] top-[34%] w-[165%] -translate-y-1/2 sm:right-[-12%] sm:top-[46%] sm:w-[min(74rem,92%)]" />
+      <div className="field-fade art-hero absolute inset-0 -z-10">
+        <FieldArt className="field-tilt absolute right-[var(--art-right)] top-[var(--art-top)] w-[var(--art-w)] -translate-y-1/2 lg:right-[var(--art-right-lg)] lg:top-[var(--art-top-lg)] lg:w-[var(--art-w-lg)]" />
       </div>
       <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-10 pt-12 sm:px-6 sm:pt-20 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[1.35fr_1fr] lg:items-end lg:pb-16">
         <div className="min-w-0">
           <h1 className="headline anim-rise text-[clamp(3.25rem,9vw,8rem)]">
-            Host the match. <span className="block">We run the rest.</span>
+            Host. <span className="block">Play.</span> <span className="block">Compete.</span>
           </h1>
           <p className="anim-rise mt-5 max-w-[42ch] text-lg sm:text-xl" style={{ animationDelay: "80ms" }}>
-            Draws, brackets, tables and scores for every sport. Each one plays by its own rules and wears its own colours.
+            We run the draws, brackets, tables and scores for every sport, each by its own rules.
           </p>
           <div className="anim-rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "160ms" }}>
             <Link href={`/tournaments/new${picked ? `?sport=${sport.id}` : ""}`} className="btn btn-lg btn-field">Create a tournament <ArrowRight size={20} aria-hidden /></Link>
@@ -78,7 +79,7 @@ export function HomeHero() {
             <div className="flex flex-wrap gap-2">
               {SCENES.map((s) => (
                 <label key={s.theme} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-current bg-field px-3.5 text-sm font-semibold transition-colors has-[:checked]:bg-field-ink has-[:checked]:text-field has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-field-ink">
-                  <input type="radio" name="scene" checked={scene === s} onChange={() => setPicked(s.theme)} className="sr-only" />
+                  <input type="radio" name="scene" checked={worn === s.theme} onChange={() => setPicked(s.theme)} className="sr-only" />
                   <SportIcon sport={s.sport} size={18} /> {sportById(s.sport).name}
                 </label>
               ))}

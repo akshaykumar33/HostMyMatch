@@ -3,7 +3,7 @@
 @import "./controls.css";
 
 /*
-  HostMyMatch design system (docs/design/design-system.md, ADR-0009).
+  HostMyMatch design system (docs/design/design-system.md, ADR-0009, ADR-0010).
   Components use only the semantic tokens below; themes.css decides what they look like.
 */
 @theme inline {
@@ -167,8 +167,13 @@
 /* ---------- field art: each theme's surface and its one signature movement ---------- */
 .field-art svg { display: block; width: 100%; height: auto; overflow: visible; }
 /* Lines never run behind the words: the surface fades in from the far side. */
-.field-fade { opacity: 0.8; mask-image: linear-gradient(to right, transparent 42%, #000 74%); }
-@media (width < 40rem) { .field-fade { opacity: 0.45; mask-image: linear-gradient(200deg, #000 18%, transparent 52%); } }
+.field-fade { opacity: var(--art-opacity); mask-image: var(--art-fade); }
+@media (width < 40rem) { .field-fade { --art-fade: linear-gradient(200deg, #000 18%, transparent 52%); opacity: 0.45; } }
+@media (width < 64rem) {
+  /* A picture on the home page has its own clear corner. On other pages it sits behind the title, so it is dimmed. */
+  .field-fade.art-hero { opacity: var(--art-hero-sm); mask-image: var(--art-hero-fade); }
+  .field-fade.art-page { opacity: var(--page-art-sm); }
+}
 /* Seen from a seat in the stand. */
 .field-tilt { transform: var(--tilt); transform-origin: center; }
 .art-shuttle { offset-rotate: auto; animation: shuttle 2.6s cubic-bezier(0.05, 0.75, 0.25, 1) 500ms both; }

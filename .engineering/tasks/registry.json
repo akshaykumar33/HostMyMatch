@@ -1172,6 +1172,45 @@
         "0009"
       ],
       "notes": ""
+    },
+    {
+      "id": "P3-012",
+      "title": "Violet house look: default theme, new logo and icons, Manrope and Inter, tagline",
+      "phase": 3,
+      "milestone": "M3.1",
+      "priority": "P1",
+      "risk": "T1",
+      "status": "done",
+      "owner": "ux-designer",
+      "dependsOn": [
+        "P3-011"
+      ],
+      "acceptance": [
+        "General pages wear Violet; sport pages and tournaments keep their sport's theme",
+        "Every theme passes the contrast check in light and dark",
+        "Any sport can be picked on the home page, whatever theme the visitor wears"
+      ],
+      "evidence": [
+        "docs/adr/0010-violet-house-look.md",
+        "apps/web/src/app/themes.css",
+        "apps/web/src/components/brand.tsx",
+        "apps/web/e2e/appearance.spec.ts",
+        "cmd: node scripts/contrast.mjs -> 8 themes, 432 checks, 0 failures",
+        "cmd: playwright test --workers=2 -> 44 passed, 2 skipped",
+        "cmd: width sweep at 360, 768, 1280, 1920 over 6 pages in Violet and Court -> 48 pages, 0 problems"
+      ],
+      "risks": [
+        "Trademark check for the name and mark is open (D9)",
+        "Not tested on a real phone or with a screen reader"
+      ],
+      "files": [
+        "apps/web/"
+      ],
+      "adrs": [
+        "0009",
+        "0010"
+      ],
+      "notes": "First step of the owner's UI brief."
     }
   ]
 }
