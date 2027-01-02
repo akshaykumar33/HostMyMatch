@@ -1452,6 +1452,77 @@
         "ADR-0008",
         "ADR-0013"
       ]
+    },
+    {
+      "id": "P3-019",
+      "title": "Record retirements and walkovers in knockout matches",
+      "phase": 3,
+      "milestone": "M3.1",
+      "priority": "P1",
+      "risk": "T2",
+      "status": "done",
+      "owner": "frontend-engineer",
+      "dependsOn": [
+        "P3-018"
+      ],
+      "acceptance": [
+        "A host can say who retired or did not turn up, and the other side goes through",
+        "The score when play stopped is kept; a walkover has none",
+        "A score that had already decided the match is refused",
+        "League and Swiss matches refuse both"
+      ],
+      "evidence": [
+        "packages/competition-engine/src/tournament.ts",
+        "packages/competition-engine/src/tournament.test.ts",
+        "services/core-api/test/api.test.ts",
+        "apps/web/e2e/host.spec.ts",
+        "cmd: pnpm --filter @hostmymatch/competition-engine test -> 89 passed",
+        "cmd: pnpm --filter @hostmymatch/core-api test -> 33 passed"
+      ],
+      "risks": [
+        "How a retirement counts in a league table differs by sport and is not decided"
+      ],
+      "files": [
+        "packages/competition-engine/",
+        "services/core-api/",
+        "apps/web/"
+      ],
+      "adrs": [
+        "ADR-0008"
+      ]
+    },
+    {
+      "id": "P3-020",
+      "title": "Tournament stages, registrations, courts and a schedule for hosts",
+      "phase": 3,
+      "milestone": "M3.1",
+      "priority": "P1",
+      "risk": "T3",
+      "status": "blocked",
+      "owner": "data-engineer",
+      "dependsOn": [
+        "P3-018"
+      ],
+      "acceptance": [
+        "The owner approves ADR-0014",
+        "An organizer can take a tournament from draft to completed",
+        "Registrations can be approved or rejected, with a record of who decided",
+        "Matches can be given a court and a start time, and one court cannot be booked twice",
+        "Another club sees none of it"
+      ],
+      "evidence": [],
+      "risks": [
+        "Waits for the owner's approval of the database change"
+      ],
+      "files": [
+        "data/migrations/",
+        "services/core-api/",
+        "apps/web/"
+      ],
+      "adrs": [
+        "ADR-0014"
+      ],
+      "notes": "Unblocked when the owner approves ADR-0014, which adds tables for registrations, courts and the schedule."
     }
   ]
 }

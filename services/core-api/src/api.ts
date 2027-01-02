@@ -147,6 +147,9 @@ const ReportResult = z.object({
   home: z.number().int().min(0).max(999),
   away: z.number().int().min(0).max(999),
   penalties: z.object({ home: z.number().int().min(0), away: z.number().int().min(0) }).strict().optional(),
+  /** The side that could not finish; with `walkover`, the side that never started. Knockout matches only. */
+  retired: z.enum(["home", "away"]).optional(),
+  walkover: z.literal(true).optional(),
   reason: z.string().trim().max(300).optional(),
 }).strict();
 
@@ -229,7 +232,7 @@ export class TournamentsController {
     const r = parse(ReportResult, body);
     return asMember(this.db, user, org, "result.report", async (c) => {
       const t = await load(c, id, true);
-      const score: MatchResult = { home: r.home, away: r.away, ...(r.penalties ? { penalties: r.penalties } : {}) };
+      const score: MatchResult = { home: r.home, away: r.away, ...(r.penalties ? { penalties: r.penalties } : {}), ...(r.retired ? { retired: r.retired } : {}), ...(r.walkover ? { walkover: true } : {}) };
       const { key, result } = accept(t, r.matchKey, score);
       const previous = t.results.find((x) => x.matchKey === key);
       if (previous && live(previous) && !r.reason) throw new BadRequestException("Correcting a result needs a reason");

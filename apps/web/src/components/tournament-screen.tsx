@@ -397,6 +397,8 @@ function Participants({ t, after }: { t: Tournament; after: ReactNode }) {
 
 // ---------- reporting ----------
 
+type Ending = "played" | `${"retired" | "absent"}-${"home" | "away"}`;
+
 function ReportDialog({ t, target, save, reasons, onClose }: { t: Tournament; target: Target; save: SaveResult; reasons: boolean; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   const ids = useId();
@@ -405,6 +407,7 @@ function ReportDialog({ t, target, save, reasons, onClose }: { t: Tournament; ta
   const [away, setAway] = useState(existing ? String(existing.away) : "");
   const [penHome, setPenHome] = useState(existing?.penalties ? String(existing.penalties.home) : "");
   const [penAway, setPenAway] = useState(existing?.penalties ? String(existing.penalties.away) : "");
+  const [ending, setEnding] = useState<Ending>(existing?.retired ? `${existing.walkover ? "absent" : "retired"}-${existing.retired}` : "played");
   const [error, setError] = useState<string | null>(null);
   const [reason, setReason] = useState("");
   const [saving, setSaving] = useState(false);
@@ -421,7 +424,12 @@ function ReportDialog({ t, target, save, reasons, onClose }: { t: Tournament; ta
   const outcome = t.sport !== undefined && sport.entry.kind === "outcome";
   const unit = sport.entry.kind === "outcome" ? "Result" : sport.entry.unit;
   const deciderLabel = !t.sport ? "penalty shoot-out" : sport.decider.kind === "shootout" ? sport.decider.label.toLowerCase() : null;
-  const needsPens = target.kind === "ko" && !series && deciderLabel !== null && home !== "" && home === away;
+  const played = ending === "played";
+  const outSide = ending.endsWith("home") ? "home" : "away";
+  const through = outSide === "home" ? target.away : target.home;
+  // A walkover has no score, and neither does a retirement where the result is only who won.
+  const scored = played || (ending.startsWith("retired") && !outcome);
+  const needsPens = played && target.kind === "ko" && !series && deciderLabel !== null && home !== "" && home === away;
 
   async function send(result: MatchResult | null) {
     if (askWhy && !reason.trim()) return setError("Say why the result is changing. The old one stays on record.");
@@ -435,7 +443,8 @@ function ReportDialog({ t, target, save, reasons, onClose }: { t: Tournament; ta
   function submit(e: React.FormEvent) {
     e.preventDefault();
     const n = (s: string) => (s.trim() === "" ? NaN : Number(s));
-    const r: MatchResult = { home: n(home), away: n(away) };
+    const r: MatchResult = scored ? { home: n(home), away: n(away) } : { home: 0, away: 0 };
+    if (!played) Object.assign(r, { retired: outSide, ...(ending.startsWith("absent") ? { walkover: true } : {}) });
     if ([r.home, r.away].some((v) => !Number.isInteger(v) || v < 0)) return setError("Enter both scores as whole numbers.");
     if (needsPens) {
       r.penalties = { home: n(penHome), away: n(penAway) };
@@ -470,9 +479,22 @@ function ReportDialog({ t, target, save, reasons, onClose }: { t: Tournament; ta
           </div>
         ) : (
           <form onSubmit={submit} noValidate className="mt-5 grid gap-4">
-            {series && target.kind === "ko" && <p className="text-sm text-ink-2">Best of {t.settings.bestOf}: enter {unit.toLowerCase()} won.</p>}
+            {target.kind === "ko" && (
+              <label className="grid gap-2"><span className="text-sm font-semibold">How did it end?</span>
+                <select className="field" value={ending} onChange={(e) => { setEnding(e.target.value as Ending); setError(null); }}>
+                  <option value="played">Played to the end</option>
+                  <option value="retired-home">{target.home.name} retired</option>
+                  <option value="retired-away">{target.away.name} retired</option>
+                  <option value="absent-home">{target.home.name} did not turn up</option>
+                  <option value="absent-away">{target.away.name} did not turn up</option>
+                </select>
+              </label>
+            )}
+            {!played && <p className="text-sm text-ink-2"><span className="font-semibold text-ink">{through.name}</span> goes through.{scored && ` Enter the ${series ? `${unit.toLowerCase()} won` : "score"} when play stopped.`}</p>}
+            {scored && (<>
+            {played && series && target.kind === "ko" && <p className="text-sm text-ink-2">Best of {t.settings.bestOf}: enter {unit.toLowerCase()} won.</p>}
             {target.kind === "league" && leagueLength(t) > 1 && <p className="text-sm text-ink-2">Best of {leagueLength(t)}: enter {unit.toLowerCase()} won.</p>}
-            {!series && t.settings.bestOf > 1 && target.kind === "ko" && <p className="text-sm text-ink-2">Best of {t.settings.bestOf}: enter games won.</p>}
+            {played && !series && t.settings.bestOf > 1 && target.kind === "ko" && <p className="text-sm text-ink-2">Best of {t.settings.bestOf}: enter games won.</p>}
             {outcome ? (
               <div role="group" aria-label="Result" className="grid auto-cols-fr grid-flow-col gap-2">
                 {([[1, 0, `${target.home.name} won`], [1, 1, "Draw"], [0, 1, `${target.away.name} won`]] as const).filter(([h, a]) => h !== a || sport.allowsDraw).map(([h, a, text]) => {
@@ -489,6 +511,7 @@ function ReportDialog({ t, target, save, reasons, onClose }: { t: Tournament; ta
               <ScoreField name={target.home.name} side={sides?.[0]} value={home} onChange={(v) => { setHome(v); setError(null); }} autoFocus />
               <ScoreField name={target.away.name} side={sides?.[1]} value={away} onChange={(v) => { setAway(v); setError(null); }} />
             </div>
+            </>)}
             </>)}
             {needsPens && (
               <fieldset className="grid grid-cols-2 gap-4">

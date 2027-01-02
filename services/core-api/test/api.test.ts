@@ -278,6 +278,16 @@ describe("every format can be run through the API", () => {
     expect(seen.organization.name).toBe("Alice Club");
   });
 
+  it("a retirement and a walkover send the other side through, and bad ones are refused", async () => {
+    const t = await create({ name: "Hurt", sport: "badminton", format: "single", settings: { bestOf: 3 }, entrants: ["A", "B", "C", "D"] });
+    await send(t, "R1M1", 2, 0, { retired: "away" }).expect(422);
+    await send(t, "R1M1", 0, 0, { walkover: true }).expect(422);
+    await send(t, "R1M1", 1, 0, { retired: "nobody" }).expect(400);
+    expect((await send(t, "R1M1", 1, 0, { retired: "home" }).expect(201)).body.result).toEqual({ home: 1, away: 0, retired: "home" });
+    await send(t, "R1M2", 0, 0, { retired: "away", walkover: true }).expect(201);
+    await send(t, "R2M1", 2, 1).expect(201);
+  });
+
   it("refuses a setup that could never be played", async () => {
     await as(alice).post(base(), { name: "Too few", format: "groups", settings: { groupCount: 4 }, entrants: ["A", "B"] }).expect(400);
     await as(alice).post(base(), { name: "Twins", format: "single", entrants: ["Ana", "ana"] }).expect(400);

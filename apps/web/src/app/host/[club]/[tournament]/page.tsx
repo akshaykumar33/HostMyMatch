@@ -42,7 +42,7 @@ function History({ t, activity }: { t: Tournament; activity: Activity[] }) {
           {activity.map((a) => (
             <li key={a.id} className="card flex flex-wrap items-baseline gap-x-4 gap-y-1 px-4 py-3">
               <span className="font-semibold">{match(a.matchKey)}</span>
-              <span className="tabular font-bold">{"cleared" in a.payload ? "Result cleared" : `${a.payload.home} - ${a.payload.away}`}</span>
+              <span className="tabular font-bold">{"cleared" in a.payload ? "Result cleared" : a.payload.walkover ? "Walkover" : `${a.payload.home} - ${a.payload.away}${a.payload.retired ? ", retired" : ""}`}</span>
               <span className="text-sm text-ink-2 sm:ml-auto">{a.by}, {when.format(new Date(a.at))}</span>
               {a.reason && <span className="w-full text-sm text-ink-2">{a.corrected ? "Changed: " : ""}{a.reason}</span>}
             </li>

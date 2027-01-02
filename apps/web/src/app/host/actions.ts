@@ -16,7 +16,7 @@ const part = encodeURIComponent;
 export async function saveResult(club: string, id: string, matchKey: string, result: MatchResult | null, reason?: string): Promise<string | null> {
   const path = `/orgs/${part(club)}/tournaments/${part(id)}/results`;
   try {
-    if (result) await api(path, { method: "POST", body: { matchKey, home: result.home, away: result.away, ...(result.penalties ? { penalties: result.penalties } : {}), ...(reason ? { reason } : {}) } });
+    if (result) await api(path, { method: "POST", body: { matchKey, home: result.home, away: result.away, ...(result.penalties ? { penalties: result.penalties } : {}), ...(result.retired ? { retired: result.retired } : {}), ...(result.walkover ? { walkover: true } : {}), ...(reason ? { reason } : {}) } });
     else await api(`${path}/clear`, { method: "POST", body: { matchKey, reason: reason ?? "" } });
   } catch (e) {
     return words(e);

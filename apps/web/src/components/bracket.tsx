@@ -176,7 +176,7 @@ function Row({ match, side }: { match: KnockoutMatch; side: "home" | "away" }) {
       <span key={team?.id ?? "open"} className={`anim-advance min-w-0 flex-1 ${pair?.length === 2 ? "text-[13px] leading-[1.15]" : long ? "line-clamp-2 break-words text-[13px] leading-[1.15]" : "truncate text-[15px]"} ${won ? "font-bold" : ""}`}>
         {pair?.length === 2 ? <><span className="block truncate">{pair[0]}</span> <span className="block truncate">{pair[1]}</span></> : team?.name ?? (match.status === "bye" ? "Bye" : "To be decided")}
       </span>
-      {retired && <span className="text-xs text-ink-3">retired</span>}
+      {retired && <span className="text-xs text-ink-3">{match.result?.walkover ? "no show" : "retired"}</span>}
       {pens !== undefined && <span className="tabular text-xs text-ink-3">({pens})</span>}
       <span
         className={`display tabular grid h-full w-12 place-items-center md:w-9 text-xl font-black`}
@@ -193,6 +193,6 @@ function describe(m: KnockoutMatch): string {
   const a = m.away?.name ?? "to be decided";
   if (m.status !== "complete" || !m.result) return `${h} versus ${a}, not played yet`;
   const pens = m.result.penalties ? `, ${m.result.penalties.home}–${m.result.penalties.away} on penalties` : "";
-  const out = m.result.retired ? `, ${m.result.retired === "home" ? h : a} retired` : "";
+  const out = m.result.retired ? `, ${m.result.retired === "home" ? h : a} ${m.result.walkover ? "did not turn up" : "retired"}` : "";
   return `${h} ${m.result.home}, ${a} ${m.result.away}${pens}${out}. Winner ${m.winner?.name}`;
 }
