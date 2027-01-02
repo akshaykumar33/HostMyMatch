@@ -21,7 +21,7 @@ export function Logo() {
   return (
     <span className="flex items-center gap-2.5">
       <Mark size={38} />
-      <span className="-skew-x-6 font-[family-name:var(--font-violet)] text-[15px] font-extrabold uppercase leading-[1.02] tracking-[-0.01em] [word-spacing:0.08em]">
+      <span className="-skew-x-6 font-[family-name:var(--font-logo)] text-[13px] font-bold uppercase leading-[1.1] tracking-[-0.03em] [word-spacing:0.08em]">
         Host<span className="block">My Match</span>
       </span>
     </span>

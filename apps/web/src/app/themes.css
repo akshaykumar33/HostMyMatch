@@ -7,7 +7,7 @@
 
 /* The house look: violet, lavender, mint and a coral spark (ADR-0010). */
 :root, [data-theme="violet"] {
-  --hero-fit: 1;
+  --hero-fit: 1.05;
   --d-ground: #14132b;
   --d-surface: #1d1c3d;
   --d-surface-2: #29274f;
@@ -41,13 +41,13 @@
   --l-field: #eae6ff;
   --l-field-ink: #202044;
   --l-field-mark: #0f6f55;
-  --display-font: var(--font-violet);
+  --display-font: var(--font-board);
   --display-style: normal;
   --display-case: none;
   --display-stretch: 100%;
   --display-weight: 800;
   --display-tracking: -0.03em;
-  --display-leading: 0.98;
+  --display-leading: 1;
   --r-ctl: 14px;
   --r-card: 24px;
   --tilt: none;

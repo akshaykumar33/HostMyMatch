@@ -45,7 +45,7 @@ export default async function MatchPage({ params }: PageProps<"/c/world-cup-2022
         <p className="mt-2 text-ink-2">{formatDate(meta.date)}, {meta.venue}</p>
       </div>
 
-      <div className="mx-auto mt-6 max-w-6xl sm:px-6">
+      <div className="mx-auto mt-6 max-w-6xl px-4 sm:px-6">
         <Scoreboard match={match} />
       </div>
 

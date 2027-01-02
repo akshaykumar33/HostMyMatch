@@ -16,7 +16,7 @@ export function Photo({ photo, className = "", priority = false, fade = "bottom"
   }[fade];
   return (
     <div className={`absolute inset-0 overflow-hidden ${className}`}>
-      <Image src={photoUrl(photo, 2000)} alt={PHOTOS[photo].alt} fill priority={priority} sizes={sizes} className="object-cover grayscale-[15%]" />
+      <Image src={photoUrl(photo, 2000)} alt={PHOTOS[photo].alt} fill priority={priority} sizes={sizes} style={{ objectPosition: PHOTOS[photo].focus }} className="object-cover grayscale-[15%]" />
       {tint && <div aria-hidden className="absolute inset-0 bg-field mix-blend-multiply opacity-25" />}
       <div aria-hidden className={`absolute inset-0 ${gradient}`} />
     </div>

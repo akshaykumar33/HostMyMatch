@@ -1,4 +1,4 @@
-// Licensed photography. Files in public/photos are public domain (CC0, found through Openverse) and served
+// Licensed photography. Files in public/photos are public domain (found through Openverse and Wikimedia Commons) and served
 // by us. Every other image is a free Unsplash photo (Unsplash License: free to use, no
 // permission needed), served from Unsplash's CDN as their guidelines ask. Unsplash+ premium images
 // and AI-generated stock are deliberately excluded. Source pages are kept for credit.
@@ -8,9 +8,11 @@ export interface PhotoSource {
   id: string;
   alt: string;
   page: string;
+  /** Where the subject is, when a wide crop from the middle would cut it off (CSS object-position). */
+  focus?: string;
 }
 
-const P = (id: string, alt: string, page: string): PhotoSource => ({ id, alt, page });
+const P = (id: string, alt: string, page: string, focus?: string): PhotoSource => ({ id, alt, page, focus });
 
 export const PHOTOS = {
   stadium: P("1781650104690-a5309d91a26b", "A crowded football stadium at night under floodlights", "https://unsplash.com/photos/b_XhrmGQnyc"),
@@ -28,8 +30,9 @@ export const PHOTOS = {
   basketball: P("/photos/basketball.webp", "A fan looking down at a packed basketball arena", "https://www.rawpixel.com/image/5917673/image-lights-public-domain-people"),
   chess: P("/photos/chess.webp", "Wooden chess pieces on a tiled board", "https://stocksnap.io/photo/chess-board-NUAITIXILP"),
   volleyball: P("/photos/volleyball.webp", "A player jumps to set the ball in an outdoor volleyball match", "https://www.rawpixel.com/image/3373435/free-photo-image-hockey-apparel-ball"),
+  football: P("/photos/football.webp", "A player in blue kicks the ball as opponents in white close in, on a grass football pitch", "https://commons.wikimedia.org/wiki/File:US_Navy_090613-N-9552I-127_A_player_from_Naval_Air_Station_Sigonella_kicks_the_ball_downfield_during_a_soccer_game_against_the_Italian_Air_Force_41st_Stormo..jpg", "50% 8%"),
   boxing: P("/photos/boxing.webp", "Two boxers, one in red and one in blue, by the ropes", "https://wordpress.org/photos/photo/31767a9e15/"),
-} as const;
+};
 
 export type PhotoKey = keyof typeof PHOTOS;
 
@@ -40,7 +43,8 @@ export function photoForSport(sport: string | undefined, nth = 0): PhotoKey {
   const more = MORE[sport ?? ""];
   if (more) return more[nth % more.length]!;
   switch (sport) {
-    case "football": case "hockey": case "kabaddi": return "stadium";
+    case "football": return "football";
+    case "hockey": case "kabaddi": return "stadium";
     case "basketball": return "basketball";
     case "volleyball": return "volleyball";
     case "chess": case "carrom": return "chess";

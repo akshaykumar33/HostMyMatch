@@ -20,7 +20,7 @@ little cuteness keeps it friendly. Sports differ by icon and by a faint drawing 
 
 | Theme | Inspired by | Field | Headline font | Corners | Signature movement |
 |---|---|---|---|---|---|
-| Violet (default) | The house look | Pale lavender, deep indigo in dark mode | Manrope, sentence case | 14 / 24 px | A trophy, shuttle and ball float slowly |
+| Violet (default) | The house look | Pale lavender, deep indigo in dark mode | Bricolage Grotesque, sentence case | 14 / 24 px | A trophy, shuttle and ball float slowly |
 | Court | Badminton, tennis, table tennis, pickleball, padel | Court green | Anybody, wide italic capitals | 6 / 10 px | A shuttle leaves fast and drops slow |
 | Mat | Karate, taekwondo, judo, BJJ, boxing | Fresh tatami | Familjen Grotesk, sentence case | Square | Two athletes step to their marks |
 | Stadium | Football, cricket, basketball and other teams | Floodlit blue | Saira, condensed italic capitals | Rounded | A passing move across the pitch |
@@ -58,7 +58,7 @@ A photo with text on it carries `data-mode="dark"`, so it stays dark in light mo
 
 ## 5. Type
 
-Inter for the interface, one headline font per theme. Headlines, names and scores use `.headline`, `.display`
+Figtree for the interface, one headline font per theme. Unbounded is lettering only: the logo and the large name in the footer. (The owner asked for livelier fonts than the brief's Manrope and Inter.) Headlines, names and scores use `.headline`, `.display`
 and `.score`, which follow the theme. Page titles are 36 to 60 px and section titles 30 px; only the home page goes larger. Body is 16 px. Numerals are tabular.
 
 ## 6. Motion

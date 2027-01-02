@@ -21,7 +21,7 @@ const SCENES: { theme: ThemeId; sport: string; event: string; state: string; row
   { theme: "board", sport: "chess", event: "Swiss, round 5", state: "Board 1, finished", rows: [["Kiran Das", [1]], ["Mira Novak", [0]]] },
 ];
 
-const HERO_PHOTOS: PhotoKey[] = ["badminton", "karate", "stadium"];
+const HERO_PHOTOS: PhotoKey[] = ["badminton", "karate", "football"];
 
 /** The opening screen, and an example match for the sport you pick. */
 export function HomeHero() {
@@ -41,7 +41,7 @@ export function HomeHero() {
         <div className="mx-auto grid max-w-7xl gap-9 px-4 pb-10 pt-10 sm:px-6 lg:min-h-[min(40rem,calc(100svh-4rem))] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-14 lg:py-12">
           <div className="min-w-0">
           <h1 className="headline hero-words"><span>Host.</span> <span>Play.</span> <span>Compete.</span></h1>
-          <div className="lg:max-w-md">
+          <div className="lg:max-w-xl">
             <p className="anim-rise mt-5 max-w-[36ch] text-lg" style={{ animationDelay: "80ms" }}>
               We run the draws, brackets, tables and scores for every sport, each by its own rules.
             </p>
