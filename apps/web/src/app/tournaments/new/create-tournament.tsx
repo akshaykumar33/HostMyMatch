@@ -71,6 +71,8 @@ export function CreateTournament() {
     if (s && s.id !== "other") pickSport(s);
     const f = FORMATS.find((x) => x.id === text("format"));
     if (f && f.id !== "single") setFormat(f.id);
+    const length = Number(text("bestOf"));
+    if (length !== DEFAULT_SETTINGS.bestOf && (s ?? sportById("other")).bestOf.includes(length)) setSettings((x) => ({ ...x, bestOf: length }));
     if (text("name")) setName(text("name"));
     if (text("game")) setGame(text("game"));
     if (text("entrants")) setEntrants(text("entrants").replace(/\r\n/g, "\n"));
@@ -148,7 +150,7 @@ export function CreateTournament() {
         <div className="mt-2 grid gap-4 rounded-card border border-line bg-surface p-4 sm:grid-cols-3">
           {showBestOf && (
             <label className="grid gap-2"><span className={label}>Match length</span>
-              <select className={field} value={settings.bestOf} onChange={(e) => set("bestOf", Number(e.target.value))}>
+              <select name="bestOf" className={field} value={settings.bestOf} onChange={(e) => set("bestOf", Number(e.target.value))}>
                 {sport.bestOf.map((n) => (
                   <option key={n} value={n}>{n === 1 ? (sport.entry.kind === "series" ? `One ${sport.entry.unit.toLowerCase().replace(/s$/, "")}` : "Single game") : `Best of ${n}${sport.entry.kind === "series" ? ` ${sport.entry.unit.toLowerCase()}` : ""}`}</option>
                 ))}
