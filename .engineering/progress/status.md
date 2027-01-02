@@ -1,8 +1,8 @@
 # HostMyMatch status
 
 - **Current phase:** 3 — Foundation (database, tenancy, sign-in and organizations merged; prototype redesigned)
-- **Current milestone:** owner's UI brief, step 4 of 6, first half built (P3-018: club tournaments through the API, host dashboard, photos instead of 3D) → next: lifecycle, registrations and scheduling, then referee scoring
-- **Last updated:** 2027-01-02 · **Branch:** `feat/web-hosted-tournaments`; PRs #12–#30 merged, this one open on github.com/akshaykumar33/HostMyMatch (public)
+- **Current milestone:** owner's UI brief, step 4 of 6: retirements and walkovers built (P3-019); stages, registrations and schedule wait for the owner to approve ADR-0014 (P3-020) → then referee scoring
+- **Last updated:** 2027-01-02 · **Branch:** `feat/web-retirements`; PRs #12–#31 merged, this one open on github.com/akshaykumar33/HostMyMatch (public)
 - **Blockers:** GitGuardian incidents 44296649/44296650 to mark as false positives; P0-010 (AWS keys) is owner-only; remaining decisions in [decisions.md](decisions.md)
 - **Cloud spend:** estimated $0 · actual $0 (no resources created)
 
