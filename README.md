@@ -3,9 +3,13 @@
 A multi-tenant competition operating system for physical sports, esports, school and corporate
 tournaments, hackathons and leagues, running online, offline or hybrid.
 
-> **Status: Phase 0–1 (engineering organization, research and product definition).**
-> There is no runnable application yet. See [`.engineering/progress/status.md`](.engineering/progress/status.md)
-> for what actually exists today.
+**Live site: [hostmymatch-app.vercel.app](https://hostmymatch-app.vercel.app)**
+
+[![The HostMyMatch home page](docs/images/home.jpg)](https://hostmymatch-app.vercel.app)
+
+> **Status: early build.** Anyone can browse real results and example clubs, and make brackets that stay in
+> their own browser. Signing in and running a club work on a local copy; online sign-in is being connected.
+> See [`.engineering/progress/status.md`](.engineering/progress/status.md) for what exists today.
 
 ## Repository map
 
@@ -14,10 +18,14 @@ tournaments, hackathons and leagues, running online, offline or hybrid.
 | `CLAUDE.md`, `AGENTS.md` | Instructions for AI agents working in the repo |
 | `.engineering/` | Constitution, task registry, coverage registry, handovers, templates, original prompts |
 | `.claude/` | Claude Code agents, skills, path-scoped rules, hooks and permissions |
+| `apps/web/` | The website (Next.js) |
+| `services/core-api/` | The API (NestJS) |
+| `packages/` | Competition engine, permissions and example data |
+| `data/` | Database migrations and tenant isolation tests |
 | `docs/` | Research, product requirements, architecture, ADRs, RFCs, cost and security docs |
 | `scripts/engineering/` | Checks that keep the registries valid and the coverage report current |
 
-The target monorepo layout (`apps/`, `services/`, `packages/`, `labs/` and more) is described in
+The full planned layout is described in
 [`docs/architecture/repository-structure.md`](docs/architecture/repository-structure.md).
 Directories are created when an approved phase needs them, not before.
 
