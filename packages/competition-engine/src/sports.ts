@@ -136,6 +136,16 @@ export function sportById(id: string | undefined): SportProfile {
 }
 
 /**
+ * The length a league or group match is checked at. Most sports can play a single game, and their
+ * league scores are checked as one. Volleyball and table tennis never do, so theirs are checked at
+ * the tournament's match length, or the sport's usual one.
+ */
+export function leagueBestOf(sport: SportProfile, bestOf: number): number {
+  if (sport.bestOf.includes(1)) return 1;
+  return sport.bestOf.includes(bestOf) ? bestOf : sport.defaultBestOf;
+}
+
+/**
  * Validates a result against a sport's rules.
  * `knockout` true means someone must advance, so a level score needs a decider.
  */

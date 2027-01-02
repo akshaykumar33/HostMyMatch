@@ -189,6 +189,29 @@ test.describe("sport profiles", () => {
     await expect(d).toBeHidden();
   });
 
+  for (const [sport, format] of [["Volleyball", "Round robin league"], ["Table tennis", "Groups then knockout"]] as const) {
+    test(`${sport.toLowerCase()}: a league match is entered in sets, at the chosen length`, async ({ page }) => {
+      await page.goto("/tournaments/new");
+      await page.getByRole("group", { name: "Sport" }).getByText(sport, { exact: true }).click();
+      await page.getByText(format, { exact: true }).click();
+      await page.getByLabel("Match length").selectOption("3");
+      await page.getByLabel("Tournament name").fill("Sets league");
+      await page.getByLabel("Teams or players, one per line").fill("Ants\nBees\nCats\nDogs");
+      await page.getByRole("button", { name: "Create tournament" }).click();
+      await page.getByRole("tab", { name: "Matches" }).click();
+      await page.getByRole("button", { name: /^Report / }).first().click();
+      const d = page.getByRole("dialog");
+      await expect(d.getByText(/^Best of 3: enter (sets|games) won\.$/)).toBeVisible();
+      await d.getByRole("textbox").nth(0).fill("3");
+      await d.getByRole("textbox").nth(1).fill("1");
+      await d.getByRole("button", { name: "Save result" }).click();
+      await expect(d.locator("[aria-live]")).not.toBeEmpty();
+      await d.getByRole("textbox").nth(0).fill("2");
+      await d.getByRole("button", { name: "Save result" }).click();
+      await expect(d).toBeHidden();
+    });
+  }
+
   test("chess: games are entered as win, draw or loss", async ({ page }) => {
     await page.goto("/tournaments/new");
     await page.getByRole("group", { name: "Sport" }).getByText("Chess", { exact: true }).click();

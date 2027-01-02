@@ -186,6 +186,16 @@ describe("sport profiles are enforced on the server (ADR-0008)", () => {
     await as(alice).post(url, { matchKey: `${a.id}:${b.id}`, home: 82, away: 80 }).expect(201);
   });
 
+  it("volleyball and table tennis league matches are recorded in sets", async () => {
+    for (const [sport, settings, good, bad] of [["volleyball", {}, 3, 2], ["volleyball", { bestOf: 3 }, 2, 3], ["table-tennis", {}, 3, 4]] as const) {
+      const id = (await create({ name: "Sets league", sport, settings, format: "roundRobin", entrants: ["Ants", "Bees", "Cats"] }).expect(201)).body.id;
+      const [a, b] = (await as(alice).get(`/orgs/${aliceOrg}/tournaments/${id}`).expect(200)).body.entrants;
+      const url = `/orgs/${aliceOrg}/tournaments/${id}/results`;
+      await as(alice).post(url, { matchKey: `${a.id}:${b.id}`, home: bad, away: 1 }).expect(422);
+      await as(alice).post(url, { matchKey: `${a.id}:${b.id}`, home: good, away: 1 }).expect(201);
+    }
+  });
+
   it("another organization cannot see a sport tournament", async () => {
     const id = (await create({ name: "Private", sport: "chess", format: "roundRobin", entrants: ["Kiran", "Leela"] }).expect(201)).body.id;
     await as(bob).get(`/orgs/${bobOrg}/tournaments/${id}`).expect(404);

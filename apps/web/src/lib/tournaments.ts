@@ -15,6 +15,7 @@ import {
   swissPairings,
   swissStandings,
   sportById,
+  leagueBestOf,
   validateSportResult,
   FIFA_GROUP_TIEBREAKERS,
   LEAGUE_TIEBREAKERS,
@@ -77,9 +78,12 @@ export function toParticipants(names: string[]): Participant[] {
 
 export const sportOf = (t: Tournament): SportProfile => sportById(t.sport);
 
+/** How many games or sets a league or group match is played over; 1 when a single score decides it. */
+export const leagueLength = (t: Tournament) => (t.sport ? leagueBestOf(sportOf(t), t.settings.bestOf) : 1);
+
 /** Validates a result: by the sport's rules when the tournament has a sport, else by best-of alone. */
 export function checkSeries(t: Tournament, r: MatchResult, knockout = true) {
-  if (t.sport) return validateSportResult(sportOf(t), r, { knockout, bestOf: knockout ? t.settings.bestOf : 1 });
+  if (t.sport) return validateSportResult(sportOf(t), r, { knockout, bestOf: knockout ? t.settings.bestOf : leagueLength(t) });
   if (knockout && t.settings.bestOf > 1) assertBestOf(r, t.settings.bestOf);
 }
 

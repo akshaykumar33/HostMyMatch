@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SPORTS, sportById, validateSportResult, InvalidSportResultError } from './sports.ts';
+import { SPORTS, leagueBestOf, sportById, validateSportResult, InvalidSportResultError } from './sports.ts';
 import type { MatchResult } from './knockout.ts';
 
 describe('sport profiles', () => {
@@ -60,6 +60,23 @@ describe('validateSportResult', () => {
     expect(v('tennis', { home: 2, away: 2 }, true)).toThrow(InvalidSportResultError);
     expect(v('tennis', { home: 3, away: 0 }, true)).toThrow(InvalidSportResultError);
     expect(v('tennis', { home: 1, away: 0 }, true, 4)).toThrow(/best of 4/);
+  });
+
+  it('every sport can record a league match at the length it is played', () => {
+    for (const s of SPORTS) {
+      const bestOf = leagueBestOf(s, s.defaultBestOf);
+      expect(s.bestOf, s.id).toContain(bestOf);
+      expect(v(s.id, { home: Math.ceil(bestOf / 2), away: 0 }, false, bestOf), s.id).not.toThrow();
+    }
+  });
+
+  it('volleyball and table tennis leagues are played over sets, other sports as before', () => {
+    expect(leagueBestOf(sportById('volleyball'), 3)).toBe(3);
+    expect(leagueBestOf(sportById('volleyball'), 1)).toBe(5); // not a length it plays: its usual one
+    expect(leagueBestOf(sportById('tennis'), 3)).toBe(1);
+    expect(v('volleyball', { home: 3, away: 1 }, false)).not.toThrow();
+    expect(v('volleyball', { home: 2, away: 1 }, false)).toThrow(/best-of-5/);
+    expect(v('table-tennis', { home: 2, away: 2 }, false)).toThrow(InvalidSportResultError);
   });
 
   it('chess accepts only win, draw or loss, with Armageddon in a knockout', () => {

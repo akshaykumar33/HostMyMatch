@@ -46,6 +46,16 @@ test("a form filled in before the page's code has loaded keeps what was typed", 
   await expect(page.getByText("Any sport or game, Double elimination, 3 entrants")).toBeVisible();
 });
 
+test("a match length picked before the page's code has loaded is kept with the sport", async ({ page }) => {
+  await page.route("**/*.js", async (route) => { await new Promise((r) => setTimeout(r, 2000)); await route.continue(); });
+  await page.goto("/tournaments/new", { waitUntil: "commit" });
+  await page.getByRole("group", { name: "Sport" }).getByText("Table tennis", { exact: true }).click();
+  await page.getByLabel("Match length").selectOption("3");
+  await expect(page.getByRole("button", { name: "Create tournament" })).toBeEnabled({ timeout: 15_000 });
+  await expect(page.getByRole("radio", { name: "Table tennis", exact: true })).toBeChecked();
+  await expect(page.getByLabel("Match length")).toHaveValue("3");
+});
+
 test("a sport page leads to a tournament of that sport", async ({ page }) => {
   await page.goto("/sports/judo");
   await expect(page.getByRole("heading", { level: 1, name: "Judo" })).toBeVisible();
