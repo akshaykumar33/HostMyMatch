@@ -126,3 +126,24 @@ describe("organizations", () => {
     await expect(as({}, (c) => c.query("SELECT create_organization('Ghost', $1)", [`ghost-${run}`]))).rejects.toSatisfy((e) => code(e) === "42501");
   });
 });
+
+describe("website sessions (migration 0004)", () => {
+  const web = new pg.Client(connections.web);
+  beforeAll(() => web.connect());
+  afterAll(() => web.end());
+
+  it("the website's role can keep a session", async () => {
+    await web.query("INSERT INTO web_sessions VALUES (sha256($1::bytea), 'sealed', now() + interval '1 minute')", [run]);
+    expect((await web.query("DELETE FROM web_sessions WHERE id_hash = sha256($1::bytea)", [run])).rowCount).toBe(1);
+  });
+
+  it("the website's role reaches no club data and no account functions", async () => {
+    for (const sql of ["SELECT * FROM users", "SELECT * FROM organizations", "SELECT * FROM tournaments", "SELECT * FROM results", "SELECT ensure_user('x', 'x@example.test', 'X')", "SELECT * FROM my_organizations()"]) {
+      await expect(web.query(sql), sql).rejects.toSatisfy((e) => code(e) === "42501");
+    }
+  });
+
+  it("the API's role cannot read sessions", async () => {
+    await expect(app.query("SELECT * FROM web_sessions")).rejects.toSatisfy((e) => code(e) === "42501");
+  });
+});

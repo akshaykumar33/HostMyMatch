@@ -90,7 +90,7 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Migrate and prove tenant isolation and example data (16 tests)
+      - name: Migrate and prove tenant isolation and example data (19 tests)
         run: pnpm --filter @hostmymatch/db test
       - name: Permission matrix (44 tests)
         run: pnpm --filter @hostmymatch/authorization test
