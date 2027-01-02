@@ -1,10 +1,10 @@
 # HostMyMatch status
 
 - **Current phase:** 3 — Foundation (database, tenancy, sign-in and organizations merged; prototype redesigned)
-- **Current milestone:** owner's UI brief, step 4 of 6: new fonts and footer built (P3-021); ADR-0014 approved by the owner, so stages, registrations and schedule are next (P3-020) → then referee scoring
-- **Last updated:** 2027-01-02 · **Branch:** `feat/web-fonts-footer`; PRs #12–#32 merged, this one open on github.com/akshaykumar33/HostMyMatch (public)
+- **Current milestone:** online hosting (P3-022): database and API are live, online sign-in waits for the owner to accept Auth0's terms → then stages, registrations and schedule (P3-020, approved) → referee scoring
+- **Last updated:** 2027-01-02 · **Branch:** `chore/infra-free-hosting`; PRs #12–#33 merged, #34 (README) open on github.com/akshaykumar33/HostMyMatch (public)
 - **Blockers:** GitGuardian incidents 44296649/44296650 to mark as false positives; P0-010 (AWS keys) is owner-only; remaining decisions in [decisions.md](decisions.md)
-- **Cloud spend:** estimated $0 · actual $0 (no resources created)
+- **Cloud spend:** estimated $0 · free plans only (COST-001: Neon, Vercel); billing pages not checked
 
 ## Phase 0 and Phase 1 readiness report
 

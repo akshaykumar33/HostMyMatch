@@ -56,6 +56,7 @@ export const getWorkspace = cache(async (): Promise<Workspace> => {
     return { kind: "account", name: me.user.name, clubs };
   } catch (e) {
     if (e instanceof ApiError && e.status === 401) redirect("/auth/refresh?next=/host");
+    if (e instanceof ApiError && e.status === 403) redirect("/account"); // explains how to confirm the email address
     return { kind: "down" };
   }
 });

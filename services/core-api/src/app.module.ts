@@ -8,17 +8,19 @@ import { DB_CONFIG, Db } from "./db.ts";
 
 export interface AppOptions {
   db: pg.PoolConfig;
-  auth: { issuer: string; audience: string; keys?: JWTVerifyGetKey };
+  auth: { issuer: string; audience: string; keys?: JWTVerifyGetKey; jwksUri?: string; claimPrefix?: string; allowUnconfirmedEmail?: boolean };
 }
 
 @Module({})
 export class AppModule {
-  /** Keys default to the issuer's published JWKS (OIDC discovery path used by Keycloak). */
+  /** Keys come from `jwksUri`, or from the path Keycloak publishes them on. */
   static configure(options: AppOptions): DynamicModule {
     const auth: AuthConfig = {
       issuer: options.auth.issuer,
       audience: options.auth.audience,
-      keys: options.auth.keys ?? createRemoteJWKSet(new URL(`${options.auth.issuer}/protocol/openid-connect/certs`)),
+      claimPrefix: options.auth.claimPrefix,
+      allowUnconfirmedEmail: options.auth.allowUnconfirmedEmail,
+      keys: options.auth.keys ?? createRemoteJWKSet(new URL(options.auth.jwksUri ?? `${options.auth.issuer}/protocol/openid-connect/certs`)),
     };
     return {
       module: AppModule,

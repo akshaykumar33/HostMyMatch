@@ -1,5 +1,6 @@
 import {
   createParamDecorator,
+  ForbiddenException,
   Inject,
   Injectable,
   UnauthorizedException,
@@ -15,6 +16,10 @@ export interface AuthConfig {
   audience: string;
   /** Resolves signing keys: the issuer's JWKS in production, a local key set in tests. */
   keys: JWTVerifyGetKey;
+  /** Some providers (Auth0) only allow extra claims under a name that is a web address. */
+  claimPrefix?: string;
+  /** Only for a sign-in service on this computer, which cannot send the confirmation email. */
+  allowUnconfirmedEmail?: boolean;
 }
 
 export interface CurrentUser {
@@ -48,9 +53,13 @@ export class AuthGuard implements CanActivate {
       throw new UnauthorizedException("Sign in required");
     }
     const subject = String(payload.sub ?? "");
-    const email = String(payload.email ?? "");
-    const name = String(payload.name ?? payload.preferred_username ?? email);
+    const claim = (k: string) => payload[`${this.config.claimPrefix ?? ""}${k}`];
+    const email = String(claim("email") ?? "");
+    const name = String(claim("name") ?? payload.preferred_username ?? email);
     if (!subject || !email) throw new UnauthorizedException("Token is missing subject or email");
+    // Invitations go to an email address, so an address nobody has proved they own does not count.
+    // 403, not 401: signing in again would not help, confirming the address does.
+    if (!this.config.allowUnconfirmedEmail && claim("email_verified") !== true) throw new ForbiddenException("Confirm your email address first");
     const id = await this.db.tx({}, async (c) =>
       (await c.query("SELECT ensure_user($1, $2, $3) AS id", [subject, email, name])).rows[0].id as string);
     req.user = { id, subject, email, name } satisfies CurrentUser;
