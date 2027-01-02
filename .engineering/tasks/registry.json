@@ -1523,6 +1523,42 @@
         "ADR-0014"
       ],
       "notes": "Unblocked when the owner approves ADR-0014, which adds tables for registrations, courts and the schedule."
+    },
+    {
+      "id": "P3-021",
+      "title": "Livelier fonts and a real footer on every page",
+      "phase": 3,
+      "milestone": "M3.1",
+      "priority": "P1",
+      "risk": "T1",
+      "status": "done",
+      "owner": "ux-designer",
+      "dependsOn": [
+        "P3-018"
+      ],
+      "acceptance": [
+        "Headlines and interface text use new fonts across the whole site",
+        "The footer links only to pages that work",
+        "Nothing overflows from 320 to 1920 pixels",
+        "Reduced motion keeps the footer still"
+      ],
+      "evidence": [
+        "apps/web/src/components/site-footer.tsx",
+        "apps/web/src/app/layout.tsx",
+        "apps/web/src/app/themes.css",
+        "docs/design/design-system.md",
+        "cmd: playwright test with sign-in -> 54 desktop and 54 phone passed",
+        "cmd: node scripts/contrast.mjs -> 448 checks, 0 failures"
+      ],
+      "risks": [
+        "Not checked on a real phone or in Safari or Firefox"
+      ],
+      "files": [
+        "apps/web/"
+      ],
+      "adrs": [
+        "ADR-0010"
+      ]
     }
   ]
 }
