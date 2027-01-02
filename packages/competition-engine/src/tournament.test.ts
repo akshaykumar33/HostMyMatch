@@ -114,3 +114,33 @@ describe('setup', () => {
     expect(setupProblem(setup('groups', 8), names(8))).toBeNull();
   });
 });
+
+describe('matches that were not finished', () => {
+  const s = setup('single', 4, { bestOf: 3 }, 'badminton');
+  const go = (r: MatchResult, on = s, key = 'R1M1') => record(on, {}, key, r);
+
+  it('sends the other side through, whatever the score was', () => {
+    fc.assert(fc.property(fc.integer({ min: 0, max: 1 }), fc.integer({ min: 0, max: 1 }), fc.constantFrom('home' as const, 'away' as const), (home, away, retired) => {
+      const d = derive(go({ home, away, retired }).tournament);
+      if (d.kind !== 'single') throw new Error('unexpected');
+      const m = d.state.rounds[0]![0]!;
+      expect(m.winner).toEqual(retired === 'home' ? m.away : m.home);
+    }));
+  });
+  it('refuses a score that had already decided the match', () => expect(() => go({ home: 2, away: 0, retired: 'away' })).toThrow(/already won/));
+  it('refuses a walkover with a score, or without a side', () => {
+    expect(() => go({ home: 1, away: 0, retired: 'away', walkover: true })).toThrow(/no score/);
+    expect(() => go({ home: 0, away: 0, walkover: true })).toThrow(/which side/);
+    expect(go({ home: 0, away: 0, retired: 'away', walkover: true }).result).toMatchObject({ walkover: true });
+  });
+  it('refuses them in leagues and Swiss rounds', () => {
+    expect(() => go({ home: 1, away: 0, retired: 'away' }, setup('roundRobin', 3), 'p1:p2')).toThrow(/knockout/);
+    const swiss = setup('swiss', 4, { swissRounds: 2 });
+    expect(() => go({ home: 1, away: 0, retired: 'away' }, swiss, open(assemble(swiss, {}))[0])).toThrow(/knockout/);
+  });
+  it('explains that a later match stands in the way when a retirement is changed', () => {
+    const semis = record(s, recordedOf(go({ home: 1, away: 1, retired: 'home' }).tournament), 'R1M2', { home: 2, away: 0 });
+    const all = recordedOf(record(s, recordedOf(semis.tournament), 'R2M1', { home: 2, away: 1 }).tournament);
+    expect(() => record(s, all, 'R1M1', { home: 1, away: 1, retired: 'away' })).toThrow(/later match/i);
+  });
+});

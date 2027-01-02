@@ -75,8 +75,21 @@ export const leagueLength = (t: Pick<TournamentSetup, 'sport' | 'settings'>) => 
 
 /** Validates a result: by the sport's rules when the tournament has a sport, else by best-of alone. */
 export function checkSeries(t: Pick<TournamentSetup, 'sport' | 'settings'>, r: MatchResult, knockout = true) {
+  if (r.retired || r.walkover) return checkUnfinished(t, r, knockout);
   if (t.sport) return validateSportResult(sportOf(t), r, { knockout, bestOf: knockout ? t.settings.bestOf : leagueLength(t) });
   if (knockout && t.settings.bestOf > 1) assertBestOf(r, t.settings.bestOf);
+}
+
+/** A retirement keeps the score as it stood; a walkover has none. How either counts in a table differs by sport, so only knockout matches take them. */
+function checkUnfinished(t: Pick<TournamentSetup, 'sport' | 'settings'>, r: MatchResult, knockout: boolean) {
+  if (!knockout) throw new InvalidResultError('a retirement or walkover can only be recorded in a knockout match');
+  if (!r.retired) throw new InvalidResultError('say which side did not turn up');
+  if (r.penalties) throw new InvalidResultError('a match that was not finished has no shoot-out');
+  if (![r.home, r.away].every((v) => Number.isInteger(v) && v >= 0)) throw new InvalidResultError('scores must be whole numbers, zero or more');
+  const scoreless = r.walkover ? 'a walkover has no score' : t.sport && sportOf(t).entry.kind === 'outcome' ? 'this sport has no score to keep when a side retires' : null;
+  if (scoreless && r.home + r.away > 0) throw new InvalidResultError(scoreless);
+  const need = Math.ceil(t.settings.bestOf / 2);
+  if (t.settings.bestOf > 1 && Math.max(r.home, r.away) >= need) throw new InvalidResultError(`a side with ${need} already won, so the match was finished`);
 }
 
 /** League points and tie-breaks: the sport's, or the original defaults for older tournaments. */
@@ -255,12 +268,14 @@ export function record(setup: TournamentSetup, recorded: Recorded, matchKey: str
   if (league) {
     const f = fixtureKey(setup, matchKey);
     key = f.key;
+    if (result) checkSeries(setup, result, false);
     if (result && f.flipped) result = { home: result.away, away: result.home };
   }
   const before = assemble(setup, recorded);
   const next: Record<string, MatchResult> = { ...recorded };
   if (result) {
     if (setup.format === 'swiss') {
+      if (result.retired || result.walkover) checkSeries(setup, result, false);
       if (result.home === 1 && result.away === 1 && setup.sport && !sportOf(setup).allowsDraw) throw new InvalidResultError(`a ${sportOf(setup).name.toLowerCase()} match cannot end level`);
     } else checkSeries(setup, result, !league);
     next[key] = result;
@@ -287,5 +302,5 @@ export function record(setup: TournamentSetup, recorded: Recorded, matchKey: str
 function fits(setup: TournamentSetup, recorded: Recorded, key: string, result: MatchResult | null): boolean {
   if (!result) return true;
   if (setup.format === 'swiss') return result.home + result.away > 0;
-  return !(result.home === result.away && !result.penalties && !key.includes(':'));
+  return !(result.home === result.away && !result.penalties && !result.retired && !key.includes(':'));
 }

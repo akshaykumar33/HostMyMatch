@@ -22,6 +22,8 @@ export interface MatchResult {
   penalties?: { home: number; away: number };
   /** The side that could not finish. The other side advances, whatever the score was by then. */
   retired?: Side;
+  /** With `retired`: that side never started, so there is no score. */
+  walkover?: true;
 }
 
 export type MatchStatus = 'waiting' | 'ready' | 'bye' | 'complete';
