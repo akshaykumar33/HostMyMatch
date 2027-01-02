@@ -1386,7 +1386,7 @@
         "packages/competition-engine/src/paris-2024.test.ts",
         "apps/web/e2e/explore.spec.ts",
         "cmd: pnpm --filter @hostmymatch/competition-engine test -> 69 passed",
-        "cmd: playwright test -> 84 passed, 2 skipped"
+        "cmd: playwright test -> 88 passed, 2 skipped"
       ],
       "risks": [
         "Tournaments saved through the API are not listed yet; that is step 4",
