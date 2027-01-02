@@ -1559,6 +1559,45 @@
       "adrs": [
         "ADR-0010"
       ]
+    },
+    {
+      "id": "P3-022",
+      "title": "Free online hosting for the database, API and sign-in",
+      "phase": 3,
+      "milestone": "M3.1",
+      "priority": "P0",
+      "risk": "T3",
+      "status": "blocked",
+      "owner": "platform-engineer",
+      "dependsOn": [
+        "P3-018"
+      ],
+      "acceptance": [
+        "The database and API run online on free plans",
+        "The website and the API each use a limited database login",
+        "A person can sign up online, create a club and see it from another device"
+      ],
+      "evidence": [
+        "docs/adr/0015-free-online-hosting.md",
+        "data/migrations/0004_web_sessions.sql",
+        "services/core-api/src/vercel.ts",
+        "infrastructure/online/setup.mjs",
+        "cmd: playwright test with sign-in and database sessions -> 54 desktop and 54 phone passed"
+      ],
+      "risks": [
+        "The security-engineer review has not been done",
+        "Vercel's free plan is for non-commercial use"
+      ],
+      "files": [
+        "infrastructure/online/",
+        "services/core-api/",
+        "apps/web/",
+        "data/"
+      ],
+      "adrs": [
+        "ADR-0015"
+      ],
+      "notes": "The database and API are online. Online sign-in waits for the owner to accept Auth0's terms."
     }
   ]
 }
