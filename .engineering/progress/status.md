@@ -1,8 +1,8 @@
 # HostMyMatch status
 
 - **Current phase:** 3 — Foundation (database, tenancy, sign-in and organizations merged; prototype redesigned)
-- **Current milestone:** owner's UI brief, step 2 of 6 merged; example accounts and data (P3-015) and set-sport leagues (P3-016) added → next: explore page and real Paris 2024 badminton results
-- **Last updated:** 2027-01-02 · **Branch:** `fix/engine-set-sport-leagues`; PRs #12–#28 merged, this one open on github.com/akshaykumar33/HostMyMatch (public)
+- **Current milestone:** owner's UI brief, step 3 of 6 built (P3-017: explore page and real Paris 2024 badminton results) → next: connect tournaments to the API, then the host dashboard
+- **Last updated:** 2027-01-02 · **Branch:** `feat/web-explore`; PRs #12–#29 merged, this one open on github.com/akshaykumar33/HostMyMatch (public)
 - **Blockers:** GitGuardian incidents 44296649/44296650 to mark as false positives; P0-010 (AWS keys) is owner-only; remaining decisions in [decisions.md](decisions.md)
 - **Cloud spend:** estimated $0 · actual $0 (no resources created)
 
