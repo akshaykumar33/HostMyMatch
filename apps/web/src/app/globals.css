@@ -59,6 +59,7 @@
     font-stretch: var(--display-stretch);
     font-weight: var(--display-weight);
     letter-spacing: var(--display-tracking);
+    font-size-adjust: var(--display-adjust);
   }
   .headline {
     font-style: var(--display-style);
@@ -196,6 +197,19 @@
   .art-shuttle, .art-step-left, .art-step-right, .art-draw { animation: none; }
   .art-shuttle { offset-distance: 92%; }
 }
+
+/* The footer: sport tiles hop on hover, and the name rises letter by letter as it scrolls into view. */
+.foot-sport .tile { transition: transform 220ms var(--ease-out-firm); }
+.foot-sport:hover .tile { transform: translateY(-6px) rotate(-6deg); }
+.foot-name { display: flex; justify-content: center; margin-top: 1.5rem; overflow: hidden; font-size: 12.4vw; line-height: 1; padding-bottom: 0.06em; letter-spacing: -0.025em; white-space: nowrap; color: var(--accent); user-select: none; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .foot-name { view-timeline: --foot block; }
+    .foot-name > span { animation: foot-rise linear both; animation-timeline: --foot; animation-range: entry calc(var(--i) * 4%) entry calc(55% + var(--i) * 4%); }
+  }
+}
+@keyframes foot-rise { from { transform: translateY(85%); } }
+@media (prefers-reduced-motion: reduce) { .foot-sport .tile { transition: none; } .foot-sport:hover .tile { transform: none; } }
 
 /* Buttons that sit on the field colour. */
 .btn-field { background: var(--field-ink); color: var(--field); }

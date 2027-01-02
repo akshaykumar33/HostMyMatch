@@ -28,7 +28,7 @@ export function TeamBadge({ team, size = "sm" }: { team: Participant | null; siz
   return (
     <span
       aria-hidden
-      className={`${sizes[size]} chip display inline-grid shrink-0 place-items-center font-extrabold`}
+      className={`${sizes[size]} chip inline-grid shrink-0 place-items-center font-extrabold leading-none tracking-normal`}
       style={{ background: bg, color: readableOn(bg) }}
     >
       {team.code ?? team.name.slice(0, 3).toUpperCase()}
