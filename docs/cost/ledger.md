@@ -13,6 +13,6 @@ Actuals come only from the provider's billing data, supplied by the owner.
 
 | Date | ID | What | Environment | Estimate (monthly) | Worst case if forgotten | Status | Approved by | Teardown verified | Actual |
 |---|---|---|---|---|---|---|---|---|---|
-| — | — | No entries yet | — | — | — | — | — | — | — |
+| 2027-01-02 | COST-001 | Online database (Neon Free), API on Vercel Hobby, sign-in (Auth0 Free) | online demo | $0.00 on the free plans ([Neon](https://neon.com/pricing), [Vercel](https://vercel.com/docs/plans/hobby), [Auth0](https://auth0.com/pricing), read 2027-01-02) | $0.00 expected while no paid plan is chosen; past the free limits the service is expected to pause. Not confirmed in the billing pages | proposed | — | — | — |
 
 **Status values:** `proposed` → `approved` → `running` → `torn-down` (or `rejected`).
