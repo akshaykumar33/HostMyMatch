@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useCallback, useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { sportById } from "@hostmymatch/competition-engine";
 import { FieldArt } from "@/components/field-art";
 import { Flip } from "@/components/flip";
-import { HeroCanvas } from "@/components/hero3d/hero-canvas";
+import { Photo } from "@/components/photo";
 import { SideTag } from "@/components/side-tag";
-import { SportIcon } from "@/lib/sport-icons";
+import { photoForSport, type PhotoKey } from "@/lib/photos";
+import { SportIcon, SportTile } from "@/lib/sport-icons";
 import type { ThemeId } from "@/lib/themes";
 
 // Invented matches, labelled as examples on screen. Badminton uses 15-point games (BWF, from 4 January 2027).
@@ -19,6 +20,8 @@ const SCENES: { theme: ThemeId; sport: string; event: string; state: string; row
   { theme: "arena", sport: "esports", event: "Upper bracket final", state: "Map 3 of 3", rows: [["Night Owls", [1]], ["Iron Lotus", [1]]] },
   { theme: "board", sport: "chess", event: "Swiss, round 5", state: "Board 1, finished", rows: [["Kiran Das", [1]], ["Mira Novak", [0]]] },
 ];
+
+const HERO_PHOTOS: PhotoKey[] = ["badminton", "karate", "stadium"];
 
 /** The opening screen, and an example match for the sport you pick. */
 export function HomeHero() {
@@ -33,21 +36,29 @@ export function HomeHero() {
 
   return (
     <>
-      {/* ---------- the opening: what it is on one side, a small live scene on the other ---------- */}
+      {/* ---------- the opening: what it is on one side, three photos on the other ---------- */}
       <section className="relative isolate overflow-hidden bg-field text-field-ink">
-        <div className="mx-auto flex min-h-[44rem] max-w-7xl flex-col px-4 pb-[21rem] pt-10 sm:px-6 lg:min-h-[min(38rem,calc(100svh-4rem))] lg:justify-center lg:py-12">
+        <div className="mx-auto grid max-w-7xl gap-9 px-4 pb-10 pt-10 sm:px-6 lg:min-h-[min(40rem,calc(100svh-4rem))] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-14 lg:py-12">
+          <div className="min-w-0">
           <h1 className="headline hero-words"><span>Host.</span> <span>Play.</span> <span>Compete.</span></h1>
-          <div className="relative z-20 lg:max-w-md">
+          <div className="lg:max-w-md">
             <p className="anim-rise mt-5 max-w-[36ch] text-lg" style={{ animationDelay: "80ms" }}>
               We run the draws, brackets, tables and scores for every sport, each by its own rules.
             </p>
             <div className="anim-rise mt-6 flex flex-wrap gap-3" style={{ animationDelay: "160ms" }}>
-              <Link href="/tournaments/new" className="btn btn-lg btn-field">Create a tournament <ArrowRight size={20} aria-hidden /></Link>
+              <Link href="/tournaments/new" className="btn btn-lg btn-field">Create a tournament <ArrowRight weight="bold" size={20} aria-hidden /></Link>
               <Link href="/explore" className="btn btn-lg btn-field-quiet">Explore tournaments</Link>
             </div>
           </div>
+          </div>
+          <div className="grid h-80 grid-cols-[1.5fr_1fr] grid-rows-2 gap-3 sm:h-[26rem] sm:gap-4 lg:h-[30rem]">
+            {HERO_PHOTOS.map((p, i) => (
+              <div key={p} className={`anim-rise relative overflow-hidden rounded-card ${i === 0 ? "row-span-2" : ""}`} style={{ animationDelay: `${120 + i * 90}ms` }}>
+                <Photo photo={p} fade="none" priority={i === 0} sizes={i === 0 ? "(min-width:1024px) 32vw, 60vw" : "(min-width:1024px) 21vw, 40vw"} />
+              </div>
+            ))}
+          </div>
         </div>
-        <HeroCanvas />
       </section>
 
       {/* ---------- one tool, every sport: picking one shows its rules on the same card ---------- */}
@@ -72,9 +83,12 @@ export function HomeHero() {
             </fieldset>
           </div>
           <div className="min-w-0">
-            <div className="card p-5 text-ink shadow-2xl sm:p-6" aria-live="polite">
-              <div className="flex items-start justify-between gap-3">
-                <div>
+            <div className="card overflow-hidden text-ink shadow-2xl" aria-live="polite">
+              <div className="relative h-36 sm:h-44"><Photo key={scene.sport} photo={photoForSport(scene.sport)} fade="none" sizes="(min-width:1024px) 45vw, 100vw" /></div>
+              <div className="p-5 sm:p-6">
+              <div className="flex items-start gap-3">
+                <SportTile sport={scene.sport} size={48} />
+                <div className="min-w-0 flex-1">
                   <p className="font-bold">{sport.name}</p>
                   <p className="text-sm text-ink-2">{scene.event}</p>
                 </div>
@@ -96,6 +110,7 @@ export function HomeHero() {
                 ))}
               </ul>
               <p className="mt-4 border-t border-line pt-3 text-sm text-ink-2">{scene.state}</p>
+              </div>
             </div>
           </div>
         </div>

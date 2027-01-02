@@ -201,3 +201,85 @@ describe("sport profiles are enforced on the server (ADR-0008)", () => {
     await as(bob).get(`/orgs/${bobOrg}/tournaments/${id}`).expect(404);
   });
 });
+
+describe("every format can be run through the API", () => {
+  type T = { id: string; entrants: { id: string; name: string }[]; results: { matchKey: string; payload: unknown }[]; role: string; organization: { name: string } };
+  const base = () => `/orgs/${aliceOrg}/tournaments`;
+  const create = async (body: object): Promise<T> => {
+    const id = (await as(alice).post(base(), body).expect(201)).body.id;
+    return (await as(alice).get(`${base()}/${id}`).expect(200)).body;
+  };
+  const send = (t: T, matchKey: string, home: number, away: number, more = {}) => as(carol).post(`${base()}/${t.id}/results`, { matchKey, home, away, ...more });
+
+  it("groups: only pairs from one group meet, and the knockout waits for every group match", async () => {
+    const t = await create({ name: "Groups", sport: "football", format: "groups", settings: { groupCount: 2, qualifyPerGroup: 1 }, entrants: ["A", "B", "C", "D"] });
+    const [a, b, c, d] = t.entrants.map((e) => e.id);
+    await send(t, `${a}:${b}`, 1, 0).expect(422);
+    await send(t, "R1M1", 1, 0).expect(422);
+    await send(t, `${a}:${d}`, 2, 0).expect(201);
+    await send(t, `${b}:${c}`, 0, 1).expect(201);
+    await send(t, "R1M1", 1, 0).expect(201);
+    // The final is played: turning a group match round would change who was in it.
+    const late = await send(t, `${a}:${d}`, 0, 2, { reason: "Swapped" }).expect(422);
+    expect(late.body.message).toContain("Clear the later match first");
+  });
+
+  it("Swiss: results are taken for the current round only", async () => {
+    const t = await create({ name: "Open", sport: "chess", format: "swiss", settings: { swissRounds: 2 }, entrants: ["A", "B", "C", "D"] });
+    const ids = t.entrants.map((e) => e.id);
+    const pairs = ids.flatMap((x) => ids.filter((y) => y !== x).map((y) => `S1:${x}:${y}`));
+    const codes = [];
+    for (const k of pairs) codes.push((await send(t, k, 1, 1)).status);
+    // Each accepted pair closes the round; the same keys again would be corrections without a reason.
+    expect(codes.filter((x) => x === 201)).toHaveLength(2);
+    await send(t, "S1:x:y", 1, 0).expect(422);
+  });
+
+  it("a league match reported the other way round is the same match", async () => {
+    const t = await create({ name: "League", sport: "football", format: "roundRobin", entrants: ["A", "B"] });
+    const [a, b] = t.entrants.map((e) => e.id);
+    const first = (await send(t, `${a}:${b}`, 3, 1).expect(201)).body;
+    await send(t, `${b}:${a}`, 0, 2).expect(400);
+    const fixed = (await send(t, `${b}:${a}`, 0, 2, { reason: "Typed the wrong score" }).expect(201)).body;
+    expect(fixed.matchKey).toBe(first.matchKey);
+    expect(fixed.supersedes).toBe(first.id);
+  });
+
+  it("clearing needs a reason, keeps the history, and lets the match be reported again", async () => {
+    const t = await create({ name: "Cup", sport: "football", format: "single", entrants: ["A", "B"] });
+    const url = `${base()}/${t.id}`;
+    await as(carol).post(`${url}/results/clear`, { matchKey: "R1M1", reason: "Nothing there" }).expect(422);
+    await send(t, "R1M1", 1, 0).expect(201);
+    await as(carol).post(`${url}/results/clear`, { matchKey: "R1M1" }).expect(400);
+    await as(bob).post(`${url}/results/clear`, { matchKey: "R1M1", reason: "Mine now" }).expect(404);
+    await as(carol).post(`${url}/results/clear`, { matchKey: "R1M1", reason: "Wrong court" }).expect(201);
+    expect((await as(alice).get(url).expect(200)).body.results).toEqual([]);
+    await send(t, "R1M1", 0, 1).expect(201);
+    const log = (await as(carol).get(`${url}/activity`).expect(200)).body;
+    expect(log.map((x: { payload: unknown }) => x.payload)).toEqual([{ home: 0, away: 1 }, { cleared: true }, { home: 1, away: 0 }]);
+    expect(log[1].reason).toBe("Wrong court");
+    await as(bob).get(`${url}/activity`).expect(404);
+  });
+
+  it("two people reporting the same match at once: one is saved, the other must give a reason", async () => {
+    const t = await create({ name: "Race", sport: "football", format: "single", entrants: ["A", "B"] });
+    const both = await Promise.all([send(t, "R1M1", 1, 0), send(t, "R1M1", 0, 1)]);
+    expect(both.map((r) => r.status).sort()).toEqual([201, 400]);
+  });
+
+  it("the list counts matches, and a tournament says who may do what", async () => {
+    const t = await create({ name: "Counted", sport: "football", format: "roundRobin", entrants: ["A", "B", "C"] });
+    const [a, b] = t.entrants.map((e) => e.id);
+    await send(t, `${a}:${b}`, 1, 0).expect(201);
+    const row = (await as(carol).get(base()).expect(200)).body.find((x: { id: string }) => x.id === t.id);
+    expect(row).toMatchObject({ entrants: 3, played: 1, total: 3 });
+    const seen = (await as(carol).get(`${base()}/${t.id}`).expect(200)).body;
+    expect(seen.role).toBe("scorer");
+    expect(seen.organization.name).toBe("Alice Club");
+  });
+
+  it("refuses a setup that could never be played", async () => {
+    await as(alice).post(base(), { name: "Too few", format: "groups", settings: { groupCount: 4 }, entrants: ["A", "B"] }).expect(400);
+    await as(alice).post(base(), { name: "Twins", format: "single", entrants: ["Ana", "ana"] }).expect(400);
+  });
+});

@@ -1,41 +1,41 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, MapPin, Trophy, Users } from "lucide-react";
-import { PageHero } from "@/components/page-hero";
+import { Suspense } from "react";
+import { PlusCircle } from "@phosphor-icons/react/dist/ssr";
+import { ExampleChip } from "@/components/example-chip";
+import { Dashboard } from "@/components/host/dashboard";
+import { ApiDown, HostSkeleton } from "@/components/host/states";
+import { getWorkspace } from "@/lib/workspace";
 
 export const metadata: Metadata = { title: "Host" };
 
 export default function HostPage() {
   return (
-    <>
-    <PageHero title="What are you hosting?" lead="Pick one. You can invite co-organizers and scorers once it is created." />
-    <div className="mx-auto max-w-5xl px-4 pb-16 sm:px-6">
-
-      <div className="mt-10 grid gap-4">
-        <Link href="/tournaments/new" className="card card-hover group grid gap-4 p-6 sm:grid-cols-[auto_1fr_auto] sm:items-center">
-          <span className="grid size-14 place-items-center rounded-xl bg-accent text-accent-ink"><Trophy size={28} aria-hidden /></span>
-          <span>
-            <span className="headline block text-3xl">A tournament</span>
-            <span className="mt-1 block text-ink-2">Knockout, double elimination, league, groups then knockout, or Swiss. Any sport or esport.</span>
-          </span>
-          <ArrowRight className="text-ink-3 group-hover:text-accent-text" aria-hidden />
-        </Link>
-
-        {[
-          { icon: Users, title: "A casual match", text: "Post a game, fill the spots, find an opponent team, split the cost.", when: "Coming later" },
-          { icon: MapPin, title: "At a venue", text: "Book a hall, court or turf slot and host your match there.", when: "Coming later" },
-        ].map(({ icon: Icon, title, text, when }) => (
-          <div key={title} aria-disabled className="card grid gap-4 p-6 opacity-80 sm:grid-cols-[auto_1fr_auto] sm:items-center">
-            <span className="grid size-14 place-items-center rounded-xl bg-surface-2 text-ink-2"><Icon size={28} aria-hidden /></span>
-            <span>
-              <span className="headline block text-3xl text-ink-2">{title}</span>
-              <span className="mt-1 block text-ink-3">{text}</span>
-            </span>
-            <span className="chip bg-surface-3 px-3 py-1 text-xs font-bold text-ink-2">{when}</span>
-          </div>
-        ))}
-      </div>
+    <div className="px-4 pb-16 pt-8 sm:px-8">
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <h1 className="headline text-4xl sm:text-5xl">Host</h1>
+        <Link href="/tournaments/new" className="btn btn-accent"><PlusCircle size={20} weight="duotone" aria-hidden /> Create a tournament</Link>
+      </header>
+      <Suspense fallback={<HostSkeleton />}><Overview /></Suspense>
     </div>
+  );
+}
+
+async function Overview() {
+  const w = await getWorkspace();
+  if (w.kind === "down") return <ApiDown />;
+  return (
+    <>
+      {w.kind === "example"
+        ? <p className="mb-8 mt-3 flex max-w-[64ch] flex-wrap items-center gap-x-3 gap-y-2 text-ink-2"><ExampleChip /> Four invented clubs with played-out results, so you can look round first.</p>
+        : <p className="mb-8 mt-3 text-ink-2">{w.clubs.length ? `Hello ${w.name}. Here is where your clubs stand.` : `Hello ${w.name}.`}</p>}
+      {w.clubs.length ? <Dashboard clubs={w.clubs} /> : (
+        <div className="rounded-card border border-dashed border-line-strong px-6 py-12 text-center">
+          <p className="headline text-3xl">No club yet</p>
+          <p className="mx-auto mt-3 max-w-[44ch] text-ink-2">Create your club, then its tournaments, people and results live here.</p>
+          <Link href="/account" className="btn btn-lg btn-accent mt-6">Create a club</Link>
+        </div>
+      )}
     </>
   );
 }

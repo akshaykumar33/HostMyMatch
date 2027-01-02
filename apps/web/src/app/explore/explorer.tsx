@@ -3,7 +3,7 @@
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Crown, Search } from "lucide-react";
+import { Crown, MagnifyingGlass } from "@phosphor-icons/react/dist/ssr";
 import { sportById } from "@hostmymatch/competition-engine";
 import { ExampleChip } from "@/components/example-chip";
 import { StatusChip, statusOf } from "@/components/status-chip";
@@ -94,7 +94,7 @@ export function Explorer({ real }: { real: Listing[] }) {
         <label className="col-span-2 grid gap-2 lg:col-span-1">
           <span className="text-sm font-semibold">Search</span>
           <span className="relative">
-            <Search size={18} aria-hidden className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-3" />
+            <MagnifyingGlass weight="duotone" size={18} aria-hidden className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-3" />
             <input ref={searchBox} type="search" name="q" maxLength={100} autoComplete="off" value={filters.q} onChange={(e) => set({ q: e.target.value })} placeholder="Event, player or place" className="field w-full" style={{ paddingLeft: "2.75rem" }} />
           </span>
         </label>
@@ -169,7 +169,7 @@ function Card({ l }: { l: Listing }) {
       <span className="text-sm text-ink-2">{format}, {l.entrants} {l.entrantWord}<br />{[l.place, l.when].filter(Boolean).join(", ")}</span>
       <span className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4">
         <StatusChip status={l.status} />
-        {l.winner && <span className="flex min-w-0 items-center gap-1.5 text-sm font-semibold text-accent-text"><Crown size={16} aria-hidden className="shrink-0" /><span className="sr-only">Winner:</span> {l.winner}</span>}
+        {l.winner && <span className="flex min-w-0 items-center gap-1.5 text-sm font-semibold text-accent-text"><Crown weight="duotone" size={16} aria-hidden className="shrink-0" /><span className="sr-only">Winner:</span> {l.winner}</span>}
       </span>
     </Link>
   );

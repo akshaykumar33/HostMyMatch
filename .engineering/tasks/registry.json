@@ -1232,9 +1232,8 @@
       ],
       "evidence": [
         "docs/adr/0011-live-3d-home-page.md",
-        "apps/web/src/components/hero3d/scene.ts",
-        "apps/web/e2e/hero3d.spec.ts",
-        "cmd: playwright test --workers=2 -> 54 passed, 2 skipped"
+        "cmd: playwright test --workers=2 -> 54 passed, 2 skipped",
+        "cmd: git show 8f4cf05:apps/web/src/components/hero3d/scene.ts -> the scene, later removed by P3-018 (ADR-0013)"
       ],
       "risks": [
         "Not tested on a real phone: frame pace is from a desktop with the CPU slowed four times",
@@ -1400,6 +1399,58 @@
       ],
       "adrs": [
         "ADR-0008"
+      ]
+    },
+    {
+      "id": "P3-018",
+      "title": "Club tournaments saved through the API, a host dashboard, and photos in place of 3D",
+      "phase": 3,
+      "milestone": "M3.1",
+      "priority": "P1",
+      "risk": "T3",
+      "status": "done",
+      "owner": "frontend-engineer",
+      "dependsOn": [
+        "P3-017"
+      ],
+      "acceptance": [
+        "An organizer can keep a tournament in a club, and scorers report there",
+        "Results in all five formats are checked by the same engine code in the browser and the API",
+        "A correction needs a reason, and one that would undo later matches is refused",
+        "People outside a club cannot open its tournaments",
+        "The host area shows clubs and tournaments as folders with totals, live tournaments, people and history",
+        "Visitors see labelled example clubs they cannot change",
+        "No page uses 3D"
+      ],
+      "evidence": [
+        "apps/web/src/app/host/page.tsx",
+        "apps/web/src/components/host/explorer-tree.tsx",
+        "apps/web/src/lib/workspace.ts",
+        "packages/competition-engine/src/tournament.ts",
+        "packages/competition-engine/src/tournament.test.ts",
+        "services/core-api/test/api.test.ts",
+        "apps/web/e2e/host.spec.ts",
+        "apps/web/e2e/hosted.spec.ts",
+        "docs/adr/0013-photos-instead-of-3d.md",
+        "cmd: pnpm --filter @hostmymatch/competition-engine test -> 84 passed",
+        "cmd: pnpm --filter @hostmymatch/core-api test -> 32 passed",
+        "cmd: HMM_E2E_AUTH=1 playwright test -> 104 passed, then 2 passed after a selector fix in the sign-up test"
+      ],
+      "risks": [
+        "Lifecycle, registrations, scheduling, courts and officials are not built yet",
+        "The public site has no sign-in, because the API, database and Keycloak run only locally",
+        "The sign-in link fix has not had a security-engineer review"
+      ],
+      "files": [
+        "apps/web/",
+        "services/core-api/",
+        "packages/competition-engine/",
+        "packages/demo-data/",
+        "data/"
+      ],
+      "adrs": [
+        "ADR-0008",
+        "ADR-0013"
       ]
     }
   ]

@@ -19,7 +19,8 @@ afterAll(() => db.end());
 it("adds every club and tournament, and a second run adds nothing", async () => {
   const before = await counts();
   expect(before.clubs).toBe(CLUBS.length);
-  expect(before.tournaments).toBe(CLUBS.flatMap((c) => c.tournaments).length);
+  // People can add their own tournaments to an example club, so there may be more than were seeded.
+  expect(before.tournaments).toBeGreaterThanOrEqual(CLUBS.flatMap((c) => c.tournaments).length);
   expect(before.results).toBeGreaterThan(200);
   expect(await seedDemo({ log: () => {} })).toEqual({ clubs: 0, tournaments: 0, results: 0 });
   expect(await counts()).toEqual(before);

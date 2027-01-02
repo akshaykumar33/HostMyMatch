@@ -94,5 +94,5 @@ jobs:
         run: pnpm --filter @hostmymatch/db test
       - name: Permission matrix (44 tests)
         run: pnpm --filter @hostmymatch/authorization test
-      - name: API end to end against the database (18 tests)
+      - name: API end to end against the database
         run: pnpm --filter @hostmymatch/core-api test

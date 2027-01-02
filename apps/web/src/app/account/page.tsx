@@ -3,7 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { can, canGrant, isRole, type Role } from "@hostmymatch/authorization";
-import { ApiError, api, getSession, hasExpiredSession } from "@/lib/auth";
+import { ApiError, api, getSession, hasExpiredSession, safeNext, SIGN_IN_READY } from "@/lib/auth";
 import { FORMATS, type Format } from "@/lib/tournaments";
 import { CreateOrgForm, InviteForm } from "./forms";
 
@@ -28,6 +28,16 @@ export default function AccountPage(props: PageProps<"/account">) {
 async function Account({ searchParams }: { searchParams: PageProps<"/account">["searchParams"] }) {
   const params = await searchParams;
   const session = await getSession();
+  const next = typeof params.next === "string" ? safeNext(params.next) : "/account";
+  if (!session && !SIGN_IN_READY) {
+    return (
+      <section className="mx-auto max-w-lg py-16 text-center">
+        <h1 className="headline text-4xl sm:text-5xl">Accounts are not open yet</h1>
+        <p className="mt-4 text-ink-2">This public copy has no sign-in. You can still run tournaments on this device, and look round the host dashboard with example clubs.</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3"><Link href="/host" className="btn btn-lg btn-accent">See the host dashboard</Link><Link href="/tournaments/new" className="btn btn-lg btn-quiet">Create a tournament</Link></div>
+      </section>
+    );
+  }
   if (!session) {
     if (await hasExpiredSession()) redirect("/auth/refresh?next=/account");
     return (
@@ -35,7 +45,8 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
         <h1 className="headline text-4xl sm:text-5xl">Sign in</h1>
         <p className="mt-3 text-ink-2">Create an organization, invite your co-organizers and scorers, and keep tournaments safe in your account.</p>
         {params.error && <p role="alert" className="mt-4 font-semibold text-danger">Sign-in did not complete. Please try again.</p>}
-        <Link href="/auth/login?next=/account" className="chip mt-8 inline-flex h-12 items-center bg-accent px-8 font-bold text-accent-ink">Sign in or create an account</Link>
+        {/* A plain link: fetching this address early would replace the one-time sign-in cookie. */}
+        <a href={`/auth/login?next=${encodeURIComponent(next)}`} className="chip mt-8 inline-flex h-12 items-center bg-accent px-8 font-bold text-accent-ink">Sign in or create an account</a>
         <p className="mt-4 text-sm text-ink-3">Sign-in is handled by Keycloak. HostMyMatch never sees your password.</p>
       </section>
     );
@@ -74,7 +85,7 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
           me.organizations.map((o, i) => (
             <article key={o.id} className="rounded-card border border-line bg-surface p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className="text-xl font-semibold">{o.name}</h3>
+                <h3 className="text-xl font-semibold"><Link href={`/host/${o.id}`} className="underline-offset-4 hover:underline">{o.name}</Link></h3>
                 <span className="rounded bg-surface-3 px-2 py-0.5 text-xs font-semibold capitalize text-ink-2">{o.role}</span>
               </div>
               {tournaments[i] === null && <p role="alert" className="mt-4 text-sm font-semibold text-danger">This club&apos;s tournaments could not be loaded.</p>}
@@ -83,8 +94,8 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
                   <h4 className="mt-4 text-sm font-semibold text-ink-2">Tournaments</h4>
                   <ul className="mt-2 divide-y divide-line border-y border-line text-sm">
                     {tournaments[i].map((t) => (
-                      <li key={t.id} className="flex flex-wrap justify-between gap-2 py-2">
-                        <span>{t.name}</span>
+                      <li key={t.id} className="flex flex-wrap items-center justify-between gap-2">
+                        <Link href={`/host/${o.id}/${t.id}`} className="inline-flex min-h-11 items-center font-semibold text-accent-text underline-offset-4 hover:underline">{t.name}</Link>
                         <span className="text-ink-2">{[t.game, FORMATS.find((f) => f.id === t.format)?.name].filter(Boolean).join(", ")}</span>
                       </li>
                     ))}

@@ -17,3 +17,4 @@ Only the owner moves an ADR to `accepted`. Accepted ADRs are superseded, never r
 | [0010](0010-violet-house-look.md) | A violet house look, with sport themes kept for sport pages | accepted | 2027-01-02 |
 | [0011](0011-live-3d-home-page.md) | Three.js and GSAP for a live 3D home page | accepted | 2027-01-02 |
 | [0012](0012-one-theme-on-every-page.md) | One quiet theme on every page (supersedes the per-sport themes in 0009 and 0010) | accepted | 2027-01-02 |
+| [0013](0013-photos-instead-of-3d.md) | Photos instead of 3D, and one icon family (supersedes the 3D scene in 0011) | accepted | 2027-01-02 |

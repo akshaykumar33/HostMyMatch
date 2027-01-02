@@ -26,18 +26,18 @@ test("sign up, create an organization, invite a scorer who joins", async ({ brow
   const owner = await (await browser.newContext()).newPage();
   const ownerEmail = `owner-${run}@example.test`;
   await register(owner, ownerEmail, "Olive");
-  await expect(owner.getByRole("heading", { name: "Account" })).toBeVisible();
-  await expect(owner.getByText(ownerEmail)).toBeVisible();
+  await expect(owner.getByRole("heading", { name: "Account" })).toBeVisible({ timeout: 20_000 });
+  await expect(owner.getByRole("main").getByText(ownerEmail)).toBeVisible();
 
-  await owner.getByLabel("Organization name").fill(`Club ${run}`);
-  await owner.getByLabel("Address").fill(`club-${run}`);
+  await owner.getByRole("main").getByLabel("Organization name").fill(`Club ${run}`);
+  await owner.getByRole("main").getByLabel("Address").fill(`club-${run}`);
   await owner.getByRole("button", { name: "Create organization" }).click();
   await expect(owner.getByRole("heading", { name: `Club ${run}` })).toBeVisible();
 
   const scorerEmail = `scorer-${run}@example.test`;
-  await owner.getByLabel("Invite by email").fill(scorerEmail);
+  await owner.getByRole("main").getByLabel("Invite by email").fill(scorerEmail);
   await owner.getByRole("button", { name: "Create invite link" }).click();
-  const link = await owner.getByLabel("Invitation link").inputValue();
+  const link = await owner.getByRole("main").getByLabel("Invitation link").inputValue();
   expect(link).toContain("/invite?token=");
 
   // A different person opens the link, signs up with the invited email, and joins.
@@ -45,22 +45,22 @@ test("sign up, create an organization, invite a scorer who joins", async ({ brow
   await scorer.goto(link);
   await scorer.getByRole("link", { name: "Sign in to accept" }).click();
   await scorer.getByRole("link", { name: "Register" }).click();
-  await scorer.getByLabel("Email").fill(scorerEmail);
+  await scorer.getByRole("main").getByLabel("Email").fill(scorerEmail);
   const pw = password();
   await scorer.getByRole("textbox", { name: "Password", exact: true }).fill(pw);
   await scorer.getByRole("textbox", { name: "Confirm password" }).fill(pw);
-  await scorer.getByLabel("First name").fill("Sam");
-  await scorer.getByLabel("Last name").fill("Tester");
+  await scorer.getByRole("main").getByLabel("First name").fill("Sam");
+  await scorer.getByRole("main").getByLabel("Last name").fill("Tester");
   await scorer.getByRole("button", { name: "Register" }).click();
   await scorer.getByRole("button", { name: "Join the organization" }).click();
   await expect(scorer.getByRole("heading", { name: `Club ${run}` })).toBeVisible();
-  await expect(scorer.getByText("scorer", { exact: true })).toBeVisible();
+  await expect(scorer.getByRole("main").getByText("scorer", { exact: true })).toBeVisible();
   // A scorer cannot invite: no invite form is offered (and the API refuses anyway).
-  await expect(scorer.getByLabel("Invite by email")).toHaveCount(0);
+  await expect(scorer.getByRole("main").getByLabel("Invite by email")).toHaveCount(0);
 
   // The owner now sees the scorer in the member list.
   await owner.reload();
-  await expect(owner.getByText(scorerEmail)).toBeVisible();
+  await expect(owner.getByRole("main").getByText(scorerEmail)).toBeVisible();
 
   // Using the same link again fails.
   await scorer.goto(link);

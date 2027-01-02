@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { Minus, Plus } from "lucide-react";
+import { Minus, Plus } from "@phosphor-icons/react/dist/ssr";
 import type { CompetitorSide } from "@hostmymatch/competition-engine";
 import { SideTag } from "./side-tag";
 
@@ -19,8 +19,8 @@ export function ScoreField({ name, side, value, onChange, autoFocus = false }: {
       <input id={id} autoFocus={autoFocus} inputMode="numeric" autoComplete="off" value={value} onChange={(e) => onChange(e.target.value)}
         className="score h-24 w-full rounded-card border border-line-strong bg-ground text-center text-6xl text-ink" />
       <div className="flex gap-2">
-        <button type="button" className={step} disabled={n <= 0} onClick={() => onChange(String(n - 1))} aria-label={`Take one from ${name}`}><Minus size={20} aria-hidden /></button>
-        <button type="button" className={step} onClick={() => onChange(String(n + 1))} aria-label={`Add one to ${name}`}><Plus size={20} aria-hidden /></button>
+        <button type="button" className={step} disabled={n <= 0} onClick={() => onChange(String(n - 1))} aria-label={`Take one from ${name}`}><Minus weight="bold" size={20} aria-hidden /></button>
+        <button type="button" className={step} onClick={() => onChange(String(n + 1))} aria-label={`Add one to ${name}`}><Plus weight="bold" size={20} aria-hidden /></button>
       </div>
     </div>
   );

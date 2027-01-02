@@ -17,21 +17,21 @@ import { createHash, randomBytes } from "node:crypto";
 import { z } from "zod";
 import { can, canGrant, isRole, type Action, type Role } from "@hostmymatch/authorization";
 import {
+  DEFAULT_SETTINGS,
   InvalidFixtureError,
   InvalidResultError,
-  assertBestOf,
-  drawFromSeeds,
-  resolveDoubleElimination,
-  resolveKnockout,
-  standings,
-  SPORTS,
-  sportById,
-  leagueBestOf,
-  validateSportResult,
   InvalidSportResultError,
+  MAX_ENTRANTS,
+  SPORTS,
+  matchTotal,
+  record,
+  setupProblem,
+  sportById,
+  type FormatId,
   type MatchResult,
   type Participant,
-  type RoundRobinResult,
+  type TournamentSettings,
+  type TournamentSetup,
 } from "@hostmymatch/competition-engine";
 import { AuthGuard, User, type CurrentUser } from "./auth.ts";
 import { Db } from "./db.ts";
@@ -139,7 +139,7 @@ const CreateTournament = z.object({
   /** Sport profile id (ADR-0008). Optional so older clients keep working with the generic rules. */
   sport: z.enum(SPORTS.map((s) => s.id) as [string, ...string[]]).optional(),
   settings: z.record(z.string(), z.union([z.number(), z.boolean()])).default({}),
-  entrants: z.array(z.string().trim().min(1).max(80)).min(2).max(128),
+  entrants: z.array(z.string().trim().min(1).max(80)).min(2).max(MAX_ENTRANTS),
 }).strict();
 
 const ReportResult = z.object({
@@ -150,6 +150,14 @@ const ReportResult = z.object({
   reason: z.string().trim().max(300).optional(),
 }).strict();
 
+const ClearResult = z.object({ matchKey: z.string().min(2).max(80), reason: z.string().trim().min(1).max(300) }).strict();
+
+/** Known settings over the defaults; anything of the wrong kind falls back to the default. */
+function settingsOf(raw: Record<string, unknown>): TournamentSettings {
+  const known = Object.entries(DEFAULT_SETTINGS).map(([k, v]) => [k, typeof raw[k] === typeof v ? raw[k] : v]);
+  return Object.fromEntries(known) as TournamentSettings;
+}
+
 @Controller("orgs/:org/tournaments")
 @UseGuards(AuthGuard)
 export class TournamentsController {
@@ -158,7 +166,14 @@ export class TournamentsController {
   @Get()
   list(@User() user: CurrentUser, @Param("org", uuid) org: string) {
     return asMember(this.db, user, org, "tournament.read", async (c) =>
-      (await c.query("SELECT id, name, game, format, sport, created_at FROM tournaments ORDER BY created_at DESC")).rows);
+      (await c.query(
+        `SELECT t.id, t.name, t.game, t.format, t.sport, t.settings, t.created_at,
+           (SELECT count(*)::int FROM entrants e WHERE e.tournament_id = t.id) AS entrants,
+           (SELECT count(*)::int FROM (SELECT DISTINCT ON (r.match_key) r.payload FROM results r WHERE r.tournament_id = t.id
+              ORDER BY r.match_key, r.reported_at DESC, r.id DESC) latest WHERE NOT latest.payload ? 'cleared') AS played
+         FROM tournaments t ORDER BY t.created_at DESC`)).rows.map(({ settings, ...t }) => ({
+        ...t, total: matchTotal({ format: t.format, settings: settingsOf(settings) }, t.entrants),
+      })));
   }
 
   @Post()
@@ -172,6 +187,8 @@ export class TournamentsController {
       if (!sport.bestOf.includes(bestOf)) throw new BadRequestException(`${sport.name} does not play best of ${bestOf}`);
       t.settings = { ...t.settings, bestOf };
     }
+    const problem = setupProblem({ format: t.format, settings: settingsOf(t.settings) }, t.entrants);
+    if (problem) throw new BadRequestException(problem);
     return asMember(this.db, user, org, "tournament.create", async (c) => {
       const id = (await c.query(
         "INSERT INTO tournaments (tenant_id, name, game, format, sport, settings, created_by) VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id",
@@ -188,7 +205,22 @@ export class TournamentsController {
 
   @Get(":id")
   get(@User() user: CurrentUser, @Param("org", uuid) org: string, @Param("id", uuid) id: string) {
-    return asMember(this.db, user, org, "tournament.read", (c) => load(c, id));
+    return asMember(this.db, user, org, "tournament.read", async (c, role) => {
+      const t = await load(c, id);
+      const organization = (await c.query("SELECT id, name FROM organizations WHERE id = $1", [org])).rows[0];
+      return { ...t, results: t.results.filter(live), organization, role };
+    });
+  }
+
+  /** What an organizer needs to see first: every figure is counted from recorded results. */
+  @Get(":id/activity")
+  activity(@User() user: CurrentUser, @Param("org", uuid) org: string, @Param("id", uuid) id: string) {
+    return asMember(this.db, user, org, "tournament.read", async (c) => {
+      await load(c, id);
+      return (await c.query(
+        `SELECT r.id, r.match_key AS "matchKey", r.payload, r.reason, r.supersedes IS NOT NULL AS "corrected", r.reported_at AS "at", u.display_name AS "by"
+         FROM results r JOIN users u ON u.id = r.reported_by WHERE r.tournament_id = $1 ORDER BY r.reported_at DESC, r.id DESC LIMIT 50`, [id])).rows;
+    });
   }
 
   /** Appends a result after the engine accepts it; a correction supersedes the previous one. */
@@ -196,27 +228,38 @@ export class TournamentsController {
   report(@User() user: CurrentUser, @Param("org", uuid) org: string, @Param("id", uuid) id: string, @Body() body: unknown) {
     const r = parse(ReportResult, body);
     return asMember(this.db, user, org, "result.report", async (c) => {
-      const t = await load(c, id);
-      const previous = t.results.find((x) => x.matchKey === r.matchKey);
-      if (previous && !r.reason) throw new BadRequestException("Correcting a result needs a reason");
-      const result: MatchResult = { home: r.home, away: r.away, ...(r.penalties ? { penalties: r.penalties } : {}) };
-      validate(t, r.matchKey, result);
-      const row = (await c.query(
-        "INSERT INTO results (tenant_id, tournament_id, match_key, payload, supersedes, reason, reported_by) VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id, reported_at",
-        [org, id, r.matchKey, result, previous?.id ?? null, r.reason ?? null, user.id],
-      )).rows[0];
-      return { id: row.id, matchKey: r.matchKey, result, reportedAt: row.reported_at, supersedes: previous?.id ?? null };
+      const t = await load(c, id, true);
+      const score: MatchResult = { home: r.home, away: r.away, ...(r.penalties ? { penalties: r.penalties } : {}) };
+      const { key, result } = accept(t, r.matchKey, score);
+      const previous = t.results.find((x) => x.matchKey === key);
+      if (previous && live(previous) && !r.reason) throw new BadRequestException("Correcting a result needs a reason");
+      const row = await append(c, { org, id, key, payload: result, supersedes: previous?.id ?? null, reason: r.reason ?? null, by: user.id });
+      return { id: row.id, matchKey: key, result, reportedAt: row.reported_at, supersedes: previous?.id ?? null };
+    });
+  }
+
+  /** Takes a result back, so the match can be played or entered again. The old row and the reason stay on record. */
+  @Post(":id/results/clear")
+  clear(@User() user: CurrentUser, @Param("org", uuid) org: string, @Param("id", uuid) id: string, @Body() body: unknown) {
+    const { matchKey, reason } = parse(ClearResult, body);
+    return asMember(this.db, user, org, "result.report", async (c) => {
+      const t = await load(c, id, true);
+      const { key } = accept(t, matchKey, null);
+      const previous = t.results.find((x) => x.matchKey === key)!;
+      const row = await append(c, { org, id, key, payload: { cleared: true }, supersedes: previous.id, reason, by: user.id });
+      return { id: row.id, matchKey: key, result: null, reportedAt: row.reported_at, supersedes: previous.id };
     });
   }
 }
 
-type Loaded = {
-  id: string; name: string; game: string; format: string; sport: string | null; settings: Record<string, unknown>;
-  entrants: Participant[]; results: { id: string; matchKey: string; payload: MatchResult }[];
-};
+type Row = { id: string; matchKey: string; payload: MatchResult | { cleared: true } };
+type Loaded = { id: string; name: string; game: string; format: FormatId; sport: string | null; settings: Record<string, unknown>; created_at: string; entrants: Participant[]; results: Row[] };
 
-async function load(c: import("pg").PoolClient, id: string): Promise<Loaded> {
-  const t = (await c.query("SELECT id, name, game, format, sport, settings FROM tournaments WHERE id = $1", [id])).rows[0];
+const live = (r: Row): r is Row & { payload: MatchResult } => !("cleared" in r.payload);
+
+/** `lock` makes two people reporting at once take turns, so each is checked against the other's result. */
+async function load(c: import("pg").PoolClient, id: string, lock = false): Promise<Loaded> {
+  const t = (await c.query(`SELECT id, name, game, format, sport, settings, created_at FROM tournaments WHERE id = $1${lock ? " FOR UPDATE" : ""}`, [id])).rows[0];
   if (!t) throw new NotFoundException("Tournament not found");
   const entrants = (await c.query("SELECT id, name, code, color FROM entrants WHERE tournament_id = $1 ORDER BY seed", [id])).rows;
   // Latest row per match wins: corrections supersede, nothing is overwritten.
@@ -226,32 +269,18 @@ async function load(c: import("pg").PoolClient, id: string): Promise<Loaded> {
   return { ...t, entrants, results };
 }
 
-function validate(t: Loaded, matchKey: string, result: MatchResult) {
-  const byKey: Record<string, MatchResult> = Object.fromEntries(t.results.filter((x) => x.matchKey !== matchKey).map((x) => [x.matchKey, x.payload]));
-  byKey[matchKey] = result;
+async function append(c: import("pg").PoolClient, r: { org: string; id: string; key: string; payload: unknown; supersedes: string | null; reason: string | null; by: string }) {
+  // clock_timestamp, not now(): after waiting for the lock, this row must still sort after the one it replaces.
+  return (await c.query(
+    "INSERT INTO results (tenant_id, tournament_id, match_key, payload, supersedes, reason, reported_by, reported_at) VALUES ($1, $2, $3, $4, $5, $6, $7, clock_timestamp()) RETURNING id, reported_at",
+    [r.org, r.id, r.key, r.payload, r.supersedes, r.reason, r.by])).rows[0] as { id: string; reported_at: string };
+}
+
+/** The engine decides: the sport's rules, the format's structure, and no quiet change to later matches. */
+function accept(t: Loaded, matchKey: string, score: MatchResult | null): { key: string; result: MatchResult | null } {
+  const setup: TournamentSetup = { format: t.format, ...(t.sport ? { sport: t.sport } : {}), settings: settingsOf(t.settings), participants: t.entrants };
   try {
-    const bestOf = Number(t.settings.bestOf ?? 1);
-    const knockout = t.format === "single" || t.format === "double";
-    // The sport's rules first (draws, deciders, sets), then the format's structure.
-    if (t.sport) {
-      const sport = sportById(t.sport);
-      validateSportResult(sport, result, { knockout, bestOf: knockout ? bestOf : leagueBestOf(sport, bestOf) });
-    }
-    else if (knockout && bestOf > 1) assertBestOf(result, bestOf);
-    if (t.format === "single") resolveKnockout(drawFromSeeds(t.entrants), byKey);
-    else if (t.format === "double") resolveDoubleElimination(drawFromSeeds(t.entrants), byKey, { grandFinalReset: t.settings.grandFinalReset !== false });
-    else if (t.format === "roundRobin") {
-      // match keys for a league are "<homeEntrantId>:<awayEntrantId>"
-      const league: RoundRobinResult[] = Object.entries(byKey).map(([k, v]) => {
-        const [home, away] = k.split(":");
-        if (!home || !away) throw new InvalidFixtureError(`league results are keyed home:away, got ${k}`);
-        return { home, away, homeScore: v.home, awayScore: v.away };
-      });
-      const sport = t.sport ? sportById(t.sport) : null;
-      standings(t.entrants, league, sport ? { points: sport.points, tieBreakers: sport.tieBreakers } : undefined);
-    } else {
-      throw new UnprocessableEntityException(`Recording ${t.format} results through the API arrives with the next release`);
-    }
+    return record(setup, Object.fromEntries(t.results.filter(live).map((x) => [x.matchKey, x.payload])), matchKey, score);
   } catch (e) {
     if (e instanceof InvalidResultError || e instanceof InvalidFixtureError || e instanceof InvalidSportResultError || e instanceof RangeError) throw new UnprocessableEntityException(e.message);
     throw e;
