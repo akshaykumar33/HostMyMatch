@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useId, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useId, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { Check } from "lucide-react";
-import { recommendedSwissRounds, sportById, type SportProfile } from "@hostmymatch/competition-engine";
+import { Check } from "@phosphor-icons/react/dist/ssr";
+import { recommendedSwissRounds, setupProblem, sportById, type SportProfile } from "@hostmymatch/competition-engine";
 import { DEFAULT_SETTINGS, FORMATS, newId, saveTournament, toParticipants, type Format, type Settings, type Tournament } from "@/lib/tournaments";
 import { rulesFor, SPORTS_BY_FOCUS } from "@/lib/sport-info";
+import { createInClub } from "@/app/host/actions";
 import { FormatGlyph } from "@/components/format-glyph";
 import { NumberField } from "@/components/number-field";
 import { SportIcon } from "@/lib/sport-icons";
@@ -14,23 +15,12 @@ const field = "field";
 const label = "text-sm font-semibold";
 
 function validate(name: string, names: string[], format: Format, s: Settings): string | null {
-  if (!name.trim()) return "Give the tournament a name.";
-  if (names.length < 2) return "Add at least two teams or players, one per line.";
-  if (names.length > 128) return "This version supports up to 128 entrants.";
-  const lower = names.map((n) => n.toLowerCase());
-  if (new Set(lower).size !== lower.length) return "Two entrants have the same name. Make each one unique.";
-  if (format === "groups") {
-    if (names.length < s.groupCount * 2) return `${s.groupCount} groups need at least ${s.groupCount * 2} entrants.`;
-    if (s.qualifyPerGroup === 2 && s.groupCount % 2 !== 0) return "With two going through per group, use an even number of groups.";
-    if (s.groupCount * s.qualifyPerGroup < 2) return "At least two entrants must reach the knockout stage.";
-  }
-  if (format === "swiss" && s.swissRounds > names.length - 1) return `Swiss with ${names.length} entrants can run at most ${names.length - 1} rounds.`;
-  return null;
+  return name.trim() ? setupProblem({ format, settings: s }, names) : "Give the tournament a name.";
 }
 
 const never = () => () => {};
 
-export function CreateTournament() {
+export function CreateTournament({ where }: { where?: ReactNode }) {
   const router = useRouter();
   const ids = useId();
   const [sportId, setSportId] = useState("other");
@@ -40,6 +30,7 @@ export function CreateTournament() {
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
   const [entrants, setEntrants] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
   const sport = sportById(sportId);
   const names = entrants.split("\n").map((s) => s.trim()).filter(Boolean);
   const set = <K extends keyof Settings>(k: K, v: Settings[K]) => { setSettings((s) => ({ ...s, [k]: v })); setError(null); };
@@ -78,12 +69,21 @@ export function CreateTournament() {
     if (text("entrants")) setEntrants(text("entrants").replace(/\r\n/g, "\n"));
   }, []);
 
-  function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const problem = validate(name, names, format, settings);
     if (problem) return setError(problem);
+    const gameName = sport.id === "other" || sport.id === "esports" ? game.trim() : sport.name;
+    const club = String(new FormData(e.currentTarget).get("club") ?? "");
+    if (club) {
+      setSaving(true);
+      const made = await createInClub(club, { name: name.trim(), game: gameName, sport: sport.id, format, settings, entrants: names }).catch(() => ({ error: "The tournament could not be sent. Check your connection and try again." }));
+      setSaving(false);
+      if ("error" in made) return setError(made.error);
+      return router.push(made.href);
+    }
     const t: Tournament = {
-      id: newId(), name: name.trim(), game: sport.id === "other" || sport.id === "esports" ? game.trim() : sport.name, sport: sport.id, format, settings,
+      id: newId(), name: name.trim(), game: gameName, sport: sport.id, format, settings,
       participants: toParticipants(names), results: {}, leagueResults: [], swiss: { rounds: [], byes: [] },
       createdAt: new Date().toISOString(),
     };
@@ -104,13 +104,15 @@ export function CreateTournament() {
             return (
               <label key={s.id} className={`relative flex cursor-pointer flex-col items-center press gap-2 rounded-card border px-2 py-4 text-center text-sm font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent-text ${on ? "border-accent-text bg-accent text-accent-ink" : "border-line bg-surface text-ink hover:border-line-strong"}`}>
                 <input type="radio" name="sport" value={s.id} checked={on} onChange={() => pickSport(s)} className="sr-only" />
-                <SportIcon sport={s.id} size={30} />
+                <SportIcon sport={s.id} size={34} />
                 <span className="text-sm font-semibold leading-tight">{s.name}</span>
               </label>
             );
           })}
         </div>
       </fieldset>
+
+      {where}
 
       {/* ---------- basics ---------- */}
       <section aria-labelledby={`${ids}-basics`} className="grid gap-4 sm:grid-cols-2">
@@ -141,7 +143,7 @@ export function CreateTournament() {
                 </span>
                 <span className="text-sm text-ink-2">{f.blurb}</span>
                 <span className="mt-1 text-xs text-ink-3">Good for: {f.good}</span>
-                {format === f.id && <span aria-hidden className="absolute right-4 top-4 grid size-7 place-items-center rounded-full bg-accent text-accent-ink"><Check size={16} strokeWidth={3} /></span>}
+                {format === f.id && <span aria-hidden className="absolute right-4 top-4 grid size-7 place-items-center rounded-full bg-accent text-accent-ink"><Check weight="bold" size={16} /></span>}
               </label>
             );
           })}
@@ -196,7 +198,7 @@ export function CreateTournament() {
         <section aria-labelledby={`${ids}-rules`} className="relative overflow-hidden card p-6">
           <h2 id={`${ids}-rules`} className="display relative text-2xl">{sport.name} rules we apply</h2>
           <ul className="relative mt-3 grid gap-1.5 pr-16 text-sm text-ink-2">
-            {[...rulesFor(sport), ...(sport.gaps ?? [])].map((r) => <li key={r} className="flex gap-2"><Check size={16} className="mt-0.5 shrink-0 text-accent-text" aria-hidden />{r}</li>)}
+            {[...rulesFor(sport), ...(sport.gaps ?? [])].map((r) => <li key={r} className="flex gap-2"><Check weight="bold" size={16} className="mt-0.5 shrink-0 text-accent-text" aria-hidden />{r}</li>)}
           </ul>
         </section>
       )}
@@ -217,7 +219,7 @@ export function CreateTournament() {
       </section>
 
       <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" disabled={!ready} className="btn btn-lg btn-accent">Create tournament</button>
+        <button type="submit" disabled={!ready || saving} className="btn btn-lg btn-accent">Create tournament</button>
         <p aria-live="polite" className="text-sm font-semibold text-danger">{error}</p>
       </div>
     </form>

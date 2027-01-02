@@ -3,18 +3,19 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
-import { Compass, Home, PlusCircle, Trophy, UserRound, type LucideIcon } from "lucide-react";
+import { Compass, House, PlusCircle, Trophy, UserCircle } from "@phosphor-icons/react/dist/ssr";
+import type { Icon } from "@phosphor-icons/react";
 import * as m from "motion/react-m";
 import { AppearanceMenu } from "./appearance-menu";
 import { Logo } from "./brand";
 
 // The five areas of the product (design system §7). Same order on desktop and phone.
-const items: { href: string; label: string; icon: LucideIcon; match: (p: string) => boolean }[] = [
-  { href: "/", label: "Home", icon: Home, match: (p) => p === "/" },
+const items: { href: string; label: string; icon: Icon; match: (p: string) => boolean }[] = [
+  { href: "/", label: "Home", icon: House, match: (p) => p === "/" },
   { href: "/explore", label: "Explore", icon: Compass, match: (p) => p.startsWith("/explore") || p.startsWith("/c/") },
   { href: "/tournaments", label: "Play", icon: Trophy, match: (p) => p === "/tournaments" || (p.startsWith("/tournaments/") && p !== "/tournaments/new") },
   { href: "/host", label: "Host", icon: PlusCircle, match: (p) => p.startsWith("/host") || p === "/tournaments/new" },
-  { href: "/account", label: "Account", icon: UserRound, match: (p) => p.startsWith("/account") || p.startsWith("/invite") },
+  { href: "/account", label: "Account", icon: UserCircle, match: (p) => p.startsWith("/account") || p.startsWith("/invite") },
 ];
 
 /** Asks the layout for the page fade. */
@@ -34,12 +35,13 @@ function TopBarView({ path }: { path: string }) {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/" aria-label="HostMyMatch home" className="py-1"><Logo /></Link>
         <nav aria-label="Main" className="hidden items-center md:flex">
-          {items.map(({ href, label, match }) => {
+          {items.map(({ href, label, icon: Icon, match }) => {
             const active = match(path);
             return (
               <Link key={href} href={href} transitionTypes={PAGE_FADE} aria-current={active ? "page" : undefined}
-                className={`relative flex h-11 items-center px-4 text-[15px] font-semibold transition-colors ${active ? "text-ink" : "text-ink-2 hover:text-ink"}`}>
+                className={`relative flex h-11 items-center gap-2 px-3 lg:px-4 text-[15px] font-semibold transition-colors ${active ? "text-ink" : "text-ink-2 hover:text-ink"}`}>
                 {active && <m.span layoutId="top-pill" aria-hidden className="absolute inset-0 rounded-full bg-surface-3" />}
+                <Icon size={20} weight={active ? "fill" : "duotone"} aria-hidden className="relative hidden lg:block" />
                 <span className="relative">{label}</span>
               </Link>
             );
@@ -73,7 +75,7 @@ function BottomBarView({ path }: { path: string }) {
               <Link href={href} transitionTypes={PAGE_FADE} aria-current={active ? "page" : undefined}
                 className={`relative flex h-14 flex-col items-center justify-center gap-0.5 text-xs font-semibold ${active ? "text-accent-text" : "text-ink-2"}`}>
                 {active && <m.span layoutId="tab-pill" aria-hidden className="absolute inset-0 rounded-full bg-surface-3" />}
-                <Icon size={22} strokeWidth={active ? 2.4 : 2} aria-hidden className="relative" />
+                <Icon size={22} weight={active ? "fill" : "duotone"} aria-hidden className="relative" />
                 <span className="relative">{label}</span>
               </Link>
             </li>

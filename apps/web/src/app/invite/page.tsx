@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 import { getSession } from "@/lib/auth";
 import { acceptInvitation } from "./actions";
@@ -37,9 +36,9 @@ async function Invite({ searchParams }: { searchParams: PageProps<"/invite">["se
           <button className="chip h-12 bg-accent px-8 font-bold text-accent-ink">Join the organization</button>
         </form>
       ) : (
-        <Link href={`/auth/login?next=${encodeURIComponent(`/invite?token=${t}`)}`} className="chip mt-8 inline-flex h-12 items-center bg-accent px-8 font-bold text-accent-ink">
+        <a href={`/auth/login?next=${encodeURIComponent(`/invite?token=${t}`)}`} className="chip mt-8 inline-flex h-12 items-center bg-accent px-8 font-bold text-accent-ink">
           Sign in to accept
-        </Link>
+        </a>
       )}
     </section>
   );

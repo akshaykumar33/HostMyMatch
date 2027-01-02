@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { Monitor, Moon, Palette, Sun, X } from "lucide-react";
+import { Monitor, Moon, Palette, Sun, X } from "@phosphor-icons/react/dist/ssr";
 import { FieldArt } from "./field-art";
 import { setAppearance, useAppearance } from "@/lib/appearance";
 import { THEMES, type Mode } from "@/lib/themes";
@@ -19,13 +19,13 @@ export function AppearanceMenu() {
   return (
     <>
       <button type="button" popoverTarget={id} aria-label="Appearance" className="btn aspect-square !px-0 text-ink-2 hover:bg-surface-2 hover:text-ink">
-        <Palette size={20} aria-hidden />
+        <Palette weight="duotone" size={20} aria-hidden />
       </button>
       <div id={id} popover="auto" aria-label="Appearance"
         className="sheet fixed max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain inset-x-3 bottom-3 top-auto m-0 w-auto rounded-3xl border border-line bg-surface p-5 text-ink shadow-2xl md:inset-x-auto md:bottom-auto md:right-6 md:top-[72px] md:w-[22rem]">
         <div className="flex items-center justify-between">
           <p className="text-lg font-bold">Appearance</p>
-          <button type="button" popoverTarget={id} popoverTargetAction="hide" aria-label="Close" className="btn -mr-3 -mt-2 aspect-square !px-0 text-ink-2"><X size={20} aria-hidden /></button>
+          <button type="button" popoverTarget={id} popoverTargetAction="hide" aria-label="Close" className="btn -mr-3 -mt-2 aspect-square !px-0 text-ink-2"><X weight="bold" size={20} aria-hidden /></button>
         </div>
         <fieldset className="mt-2">
           <legend className="sr-only">Light or dark</legend>
@@ -33,7 +33,7 @@ export function AppearanceMenu() {
             {MODES.map(({ id: value, label, icon: Icon }) => (
               <label key={value} className="flex min-h-11 items-center justify-center gap-2 rounded-xl text-sm font-semibold text-ink-2 has-[:checked]:bg-surface has-[:checked]:text-ink has-[:checked]:shadow-sm has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-accent-text">
                 <input type="radio" name={`${id}-mode`} checked={mode === value} onChange={() => setAppearance({ mode: value })} className="sr-only" />
-                <Icon size={16} aria-hidden /> {label}
+                <Icon weight="duotone" size={18} aria-hidden /> {label}
               </label>
             ))}
           </div>

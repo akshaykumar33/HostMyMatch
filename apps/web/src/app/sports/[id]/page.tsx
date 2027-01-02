@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check } from "@phosphor-icons/react/dist/ssr";
 import { SPORTS } from "@hostmymatch/competition-engine";
 import { PageHero } from "@/components/page-hero";
-import { Photo } from "@/components/photo";
 import { SideTag } from "@/components/side-tag";
 import { photoForSport } from "@/lib/photos";
-import { SportIcon } from "@/lib/sport-icons";
+import { SportTile } from "@/lib/sport-icons";
 import { rulesFor } from "@/lib/sport-info";
-import { surfaceForFamily } from "@/lib/themes";
 import { FORMATS } from "@/lib/tournaments";
 
 const find = (id: string) => SPORTS.find((s) => s.id === id && s.id !== "other");
@@ -26,20 +24,18 @@ export async function generateMetadata({ params }: PageProps<"/sports/[id]">): P
 export default async function SportPage({ params }: PageProps<"/sports/[id]">) {
   const sport = find((await params).id);
   if (!sport) notFound();
-  const surface = surfaceForFamily(sport.family);
   const formats = sport.recommendedFormats.map((id) => FORMATS.find((f) => f.id === id)!);
   const gaps = sport.gaps ?? [];
 
   return (
     <div>
-      <PageHero surface={surface} title={sport.name}
-        above={<SportIcon sport={sport.id} size={52} className="mb-5" />}
+      <PageHero photo={photoForSport(sport.id)} title={sport.name}
+        above={<SportTile sport={sport.id} size={72} className="mb-5" />}
         lead={`Run a ${sport.name} event with the right ${sport.terms.table.toLowerCase()}, tie-breaks and results from the first ${sport.terms.match.toLowerCase()}.`}>
-        <Link href={`/tournaments/new?sport=${sport.id}`} className="btn btn-lg btn-field">Create a tournament <ArrowRight size={20} aria-hidden /></Link>
+        <Link href={`/tournaments/new?sport=${sport.id}`} className="btn btn-lg btn-field">Create a tournament <ArrowRight weight="bold" size={20} aria-hidden /></Link>
       </PageHero>
 
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.2fr_1fr]">
-        <div className="grid content-start gap-12">
+      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:items-start">
           <section aria-labelledby="formats">
             <h2 id="formats" className="headline text-3xl">Formats that suit it</h2>
             <ul className="mt-5 divide-y divide-line border-y border-line">
@@ -51,7 +47,7 @@ export default async function SportPage({ params }: PageProps<"/sports/[id]">) {
           <section aria-labelledby="rules">
             <h2 id="rules" className="headline text-3xl">Rules we apply</h2>
             <ul className="mt-5 grid gap-3">
-              {rulesFor(sport).map((r) => <li key={r} className="flex gap-3"><Check size={20} className="mt-0.5 shrink-0 text-accent-text" aria-hidden />{r}</li>)}
+              {rulesFor(sport).map((r) => <li key={r} className="flex gap-3"><Check weight="bold" size={20} className="mt-0.5 shrink-0 text-accent-text" aria-hidden />{r}</li>)}
             </ul>
             {sport.sides && <p className="mt-5 flex flex-wrap gap-5">{sport.sides.map((s) => <SideTag key={s.name} side={s} />)}</p>}
           </section>
@@ -61,10 +57,6 @@ export default async function SportPage({ params }: PageProps<"/sports/[id]">) {
               <ul className="mt-2 grid gap-1 text-ink-2">{gaps.map((g) => <li key={g}>{g}</li>)}</ul>
             </section>
           )}
-        </div>
-        <div className="relative min-h-80 overflow-hidden rounded-card lg:min-h-full">
-          <Photo photo={photoForSport(sport.id)} fade="none" sizes="(min-width:1024px) 45vw, 100vw" />
-        </div>
       </div>
     </div>
   );

@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Explore", description: "Search real 
 export default function ExplorePage() {
   return (
     <>
-      <PageHero title="Explore" lead="Real competitions with sourced results, next to the tournaments on this device. Tournaments from other hosts are not listed yet." />
+      <PageHero photo="action" title="Explore" lead="Real competitions with sourced results, next to the tournaments on this device. Tournaments from other hosts are not listed yet." />
       <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
         <Explorer real={REAL_LISTINGS} />
       </div>

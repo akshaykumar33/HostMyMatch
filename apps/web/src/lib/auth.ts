@@ -1,5 +1,6 @@
 import "server-only";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { EncryptJWT, jwtDecrypt, base64url } from "jose";
 import * as oidc from "openid-client";
 
@@ -13,6 +14,8 @@ const ISSUER = process.env.OIDC_ISSUER ?? "http://localhost:8180/realms/hostmyma
 const CLIENT_ID = process.env.OIDC_CLIENT_ID ?? "hostmymatch-web";
 export const APP_URL = process.env.APP_URL ?? "http://localhost:3100";
 export const API_URL = process.env.API_URL ?? "http://127.0.0.1:4100";
+/** A hosted copy without a sign-in service says so instead of sending people to an address that is not there. */
+export const SIGN_IN_READY = Boolean(process.env.OIDC_ISSUER) || !process.env.VERCEL;
 const SESSION = "hmm_session";
 const FLOW = "hmm_oidc_flow";
 const secure = APP_URL.startsWith("https://");
@@ -126,6 +129,7 @@ export async function getSession(opts: { allowExpired?: boolean } = {}): Promise
   const id = (await cookies()).get(SESSION)?.value;
   const s = id ? sessions.get(id) : undefined;
   if (!s) return null;
+  await connection(); // the clock below belongs to this request, never to a prerender
   if (!opts.allowExpired && s.expiresAt - 15 < Date.now() / 1000) return null;
   return s;
 }

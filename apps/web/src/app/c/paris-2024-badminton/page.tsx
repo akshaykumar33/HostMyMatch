@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { PageHero } from "@/components/page-hero";
 import { Podium } from "@/components/podium";
 import { paris, parisEvents } from "@/lib/paris-2024";
@@ -21,7 +21,7 @@ export default function ParisPage() {
               <p className="mt-1 text-sm text-ink-2">{e.players} players from {e.nations} countries</p>
               <Podium event={e} className="mt-5" />
               <div className="mt-auto pt-6">
-                <Link href={`/c/${paris.slug}/${e.slug}`} className="btn btn-quiet max-w-full whitespace-normal text-left">{e.name} bracket <ArrowRight size={18} aria-hidden /></Link>
+                <Link href={`/c/${paris.slug}/${e.slug}`} className="btn btn-quiet max-w-full whitespace-normal text-left">{e.name} bracket <ArrowRight weight="bold" size={18} aria-hidden /></Link>
               </div>
             </li>
           ))}
