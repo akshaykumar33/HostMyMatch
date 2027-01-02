@@ -7,7 +7,7 @@
 
 /* The house look: violet, lavender, mint and a coral spark (ADR-0010). */
 :root, [data-theme="violet"] {
-  --hero-fit: 0.98;
+  --hero-fit: 1.05;
   --d-ground: #14132b;
   --d-surface: #1d1c3d;
   --d-surface-2: #29274f;
@@ -41,14 +41,13 @@
   --l-field: #eae6ff;
   --l-field-ink: #202044;
   --l-field-mark: #0f6f55;
-  --display-font: var(--font-violet);
+  --display-font: var(--font-board);
   --display-style: normal;
   --display-case: none;
   --display-stretch: 100%;
-  --display-weight: 700;
+  --display-weight: 800;
   --display-tracking: -0.03em;
-  --display-leading: 1.06;
-  --display-adjust: 0.47;
+  --display-leading: 1;
   --r-ctl: 14px;
   --r-card: 24px;
   --tilt: none;
@@ -65,7 +64,6 @@
 
 /* Deep court green, shuttle white, line yellow. */
 [data-theme="court"] {
-  --display-adjust: none;
   --brand: var(--field);
   --brand-ink: var(--field-ink);
   --brand-mark: var(--field-mark);
@@ -118,7 +116,6 @@
 
 /* Ink, undyed cloth, fresh tatami. */
 [data-theme="mat"] {
-  --display-adjust: none;
   --brand: var(--field);
   --brand-ink: var(--field-ink);
   --brand-mark: var(--field-mark);
@@ -171,7 +168,6 @@
 
 /* Floodlit night, pitch-side blue, volt. */
 [data-theme="stadium"] {
-  --display-adjust: none;
   --brand: var(--field);
   --brand-ink: var(--field-ink);
   --brand-mark: var(--field-mark);
@@ -224,7 +220,6 @@
 
 /* Dark hall, plum stage, hot light. */
 [data-theme="arena"] {
-  --display-adjust: none;
   --brand: var(--field);
   --brand-ink: var(--field-ink);
   --brand-mark: var(--field-mark);
@@ -277,7 +272,6 @@
 
 /* Walnut and maple. */
 [data-theme="board"] {
-  --display-adjust: none;
   --brand: var(--field);
   --brand-ink: var(--field-ink);
   --brand-mark: var(--field-mark);
@@ -330,7 +324,6 @@
 
 /* Clear morning sky, soft cloud, one pink kite. */
 [data-theme="cloud"] {
-  --display-adjust: none;
   --brand: var(--field);
   --brand-ink: var(--field-ink);
   --brand-mark: var(--field-mark);
@@ -385,7 +378,6 @@
 
 /* Strawberry milk, grape and berry. */
 [data-theme="candy"] {
-  --display-adjust: none;
   --brand: var(--field);
   --brand-ink: var(--field-ink);
   --brand-mark: var(--field-mark);

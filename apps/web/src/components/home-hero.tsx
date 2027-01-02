@@ -21,7 +21,7 @@ const SCENES: { theme: ThemeId; sport: string; event: string; state: string; row
   { theme: "board", sport: "chess", event: "Swiss, round 5", state: "Board 1, finished", rows: [["Kiran Das", [1]], ["Mira Novak", [0]]] },
 ];
 
-const HERO_PHOTOS: PhotoKey[] = ["badminton", "karate", "stadium"];
+const HERO_PHOTOS: PhotoKey[] = ["badminton", "karate", "football"];
 
 /** The opening screen, and an example match for the sport you pick. */
 export function HomeHero() {

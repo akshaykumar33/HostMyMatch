@@ -48,7 +48,7 @@ export function SiteFooter() {
         </ul>
         <p className="mt-10 text-sm">HostMyMatch is a prototype. Real results always show their source.</p>
       </div>
-      <p aria-hidden className="foot-name display">{[..."HostMyMatch"].map((c, i) => <span key={i} style={{ "--i": i } as React.CSSProperties}>{c}</span>)}</p>
+      <p aria-hidden className="foot-name">{[..."HostMyMatch"].map((c, i) => <span key={i} style={{ "--i": i } as React.CSSProperties}>{c}</span>)}</p>
     </footer>
   );
 }
