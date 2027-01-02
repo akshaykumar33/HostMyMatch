@@ -1346,7 +1346,7 @@
         "packages/competition-engine/src/sports.ts",
         "cmd: pnpm --filter @hostmymatch/competition-engine test -> 60 passed",
         "cmd: pnpm --filter @hostmymatch/core-api test -> 25 passed",
-        "cmd: playwright test -> 66 passed, 2 skipped"
+        "cmd: playwright test -> 68 passed, 2 skipped"
       ],
       "risks": [
         "Leagues in the other set sports, such as tennis, still accept any score with a winner"
