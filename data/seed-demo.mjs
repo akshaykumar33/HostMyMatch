@@ -3,7 +3,7 @@
 // checks every row just as it does for real use. Safe to run again: a club that exists is left alone.
 import { pathToFileURL } from "node:url";
 import pg from "pg";
-import { CLUBS, PEOPLE, TOURNAMENTS, play } from "@hostmymatch/demo-data";
+import { CLUBS, PEOPLE, TOURNAMENTS, play, recordedOf } from "@hostmymatch/demo-data";
 import { connections, migrate } from "./migrate.mjs";
 
 const PALETTE = ["#4f7dff", "#ff5c5c", "#2fbf71", "#b86bff", "#ff9f1c", "#18c2c9", "#ff4fa3", "#9aa7bd"];
@@ -20,6 +20,13 @@ export async function seedDemo({ log = console.log } = {}) {
   const db = new pg.Client(connections.app);
   await db.connect();
   const actAs = (user, tenant = "") => db.query("SELECT set_config('app.user_id', $1, true), set_config('app.tenant_id', $2, true)", [user, tenant]);
+  const addResults = async (org, id, spec, entrants, by) => {
+    const rows = Object.entries(recordedOf(play(spec, entrants)));
+    for (const [key, payload] of rows) {
+      await db.query("INSERT INTO results (tenant_id, tournament_id, match_key, payload, reported_by) VALUES ($1, $2, $3, $4, $5)", [org, id, key, payload, by]);
+    }
+    return rows.length;
+  };
   const added = { clubs: 0, tournaments: 0, results: 0 };
   try {
     const users = new Map();
@@ -32,7 +39,20 @@ export async function seedDemo({ log = console.log } = {}) {
       try {
         await actAs(who("owner"));
         const mine = (await db.query("SELECT slug FROM my_organizations()")).rows;
-        if (mine.some((o) => o.slug === club.slug)) { await db.query("COMMIT"); log(`${club.name}: already there`); continue; }
+        if (mine.some((o) => o.slug === club.slug)) {
+          // Copies seeded before groups and Swiss results could be kept get those results now.
+          const org = (await db.query("SELECT id FROM my_organizations() WHERE slug = $1", [club.slug])).rows[0].id;
+          await actAs(who("scorer"), org);
+          let late = 0;
+          for (const spec of club.tournaments.map((id) => TOURNAMENTS.find((t) => t.id === id)).filter((t) => ["groups", "swiss"].includes(t.format))) {
+            const row = (await db.query("SELECT id FROM tournaments t WHERE name = $1 AND NOT EXISTS (SELECT 1 FROM results r WHERE r.tournament_id = t.id) ORDER BY created_at LIMIT 1", [spec.name])).rows[0];
+            if (row) late += await addResults(org, row.id, spec, (await db.query("SELECT id, name FROM entrants WHERE tournament_id = $1 ORDER BY seed", [row.id])).rows, who("scorer"));
+          }
+          await db.query("COMMIT");
+          added.results += late;
+          log(`${club.name}: already there${late ? `, ${late} results added` : ""}`);
+          continue;
+        }
         const org = (await db.query("SELECT create_organization($1, $2) AS id", [club.name, club.slug])).rows[0].id;
         await actAs(who("owner"), org);
         for (const m of club.members.filter((x) => x.role !== "owner")) {
@@ -52,15 +72,8 @@ export async function seedDemo({ log = console.log } = {}) {
               "INSERT INTO entrants (tenant_id, tournament_id, seed, name, code, color) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id",
               [org, id, i + 1, row.name, row.code, row.color])).rows[0].id });
           }
-          // The API records results for these formats today; groups and Swiss wait for it to support them.
-          if (!["single", "double", "roundRobin"].includes(spec.format)) continue;
-          const played = play(spec, entrants);
           await actAs(who("scorer"), org);
-          const rows = [...Object.entries(played.results), ...played.leagueResults.map((r) => [`${r.home}:${r.away}`, { home: r.homeScore, away: r.awayScore }])];
-          for (const [key, payload] of rows) {
-            await db.query("INSERT INTO results (tenant_id, tournament_id, match_key, payload, reported_by) VALUES ($1, $2, $3, $4, $5)", [org, id, key, payload, who("scorer")]);
-          }
-          results += rows.length;
+          results += await addResults(org, id, spec, entrants, who("scorer"));
         }
         await db.query("COMMIT");
         added.clubs++; added.tournaments += club.tournaments.length; added.results += results;
