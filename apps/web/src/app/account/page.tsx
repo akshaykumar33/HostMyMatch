@@ -25,6 +25,21 @@ export default function AccountPage(props: PageProps<"/account">) {
   );
 }
 
+/** New accounts wait here until the address is confirmed, because invitations are sent to addresses. */
+function ConfirmEmail({ email }: { email: string }) {
+  return (
+    <section className="mx-auto max-w-lg py-16 text-center">
+      <h1 className="headline text-4xl sm:text-5xl">Confirm your email</h1>
+      <p className="mt-4 text-ink-2">We need to know that <b className="break-words text-ink">{email}</b> is yours. Open the link in the message you were sent, then come back here. Check your spam folder if you cannot see it.</p>
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
+        {/* A plain link: this asks the sign-in service for a fresh answer. */}
+        <a href="/auth/refresh?next=/account" className="btn btn-lg btn-accent">I have confirmed it</a>
+        <form action="/auth/logout" method="post"><button className="btn btn-lg btn-quiet">Sign out</button></form>
+      </div>
+    </section>
+  );
+}
+
 async function Account({ searchParams }: { searchParams: PageProps<"/account">["searchParams"] }) {
   const params = await searchParams;
   const session = await getSession();
@@ -47,7 +62,7 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
         {params.error && <p role="alert" className="mt-4 font-semibold text-danger">Sign-in did not complete. Please try again.</p>}
         {/* A plain link: fetching this address early would replace the one-time sign-in cookie. */}
         <a href={`/auth/login?next=${encodeURIComponent(next)}`} className="chip mt-8 inline-flex h-12 items-center bg-accent px-8 font-bold text-accent-ink">Sign in or create an account</a>
-        <p className="mt-4 text-sm text-ink-3">Sign-in is handled by Keycloak. HostMyMatch never sees your password.</p>
+        <p className="mt-4 text-sm text-ink-3">A separate sign-in service handles your password. HostMyMatch never sees it.</p>
       </section>
     );
   }
@@ -57,6 +72,7 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
     me = await api<Me>("/me");
   } catch (e) {
     if (e instanceof ApiError && e.status === 401) redirect("/auth/refresh?next=/account");
+    if (e instanceof ApiError && e.status === 403) return <ConfirmEmail email={session.email} />;
     return <p role="alert" className="font-semibold text-danger">The HostMyMatch API is not reachable. Start it with: pnpm --filter @hostmymatch/core-api start</p>;
   }
 

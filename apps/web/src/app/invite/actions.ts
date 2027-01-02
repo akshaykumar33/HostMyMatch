@@ -8,7 +8,8 @@ export async function acceptInvitation(form: FormData) {
   try {
     await api("/invitations/accept", { method: "POST", body: { token } });
   } catch (e) {
-    const reason = e instanceof ApiError && e.status === 404 ? "invalid" : "failed";
+    const status = e instanceof ApiError ? e.status : 0;
+    const reason = status === 404 ? "invalid" : status === 403 ? "unconfirmed" : "failed";
     redirect(`/invite?token=${encodeURIComponent(token)}&error=${reason}`);
   }
   redirect("/account");

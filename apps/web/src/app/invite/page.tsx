@@ -29,6 +29,12 @@ async function Invite({ searchParams }: { searchParams: PageProps<"/invite">["se
           This invitation is invalid, already used, expired, or was sent to a different email than the one you signed in with.
         </p>
       )}
+      {error === "unconfirmed" && (
+        <p role="alert" className="mt-4 font-semibold text-danger">
+          Confirm your email address first. Open the link in the message you were sent, then <a href={`/auth/refresh?next=${encodeURIComponent(`/invite?token=${t}`)}`} className="underline underline-offset-4">check again</a>.
+        </p>
+      )}
+      {error === "failed" && <p role="alert" className="mt-4 font-semibold text-danger">That did not work. Your invitation is still good, so please try again in a moment.</p>}
       {session ? (
         <form action={acceptInvitation} className="mt-8">
           <input type="hidden" name="token" value={t} />
