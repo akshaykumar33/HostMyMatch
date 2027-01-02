@@ -67,6 +67,37 @@ test("a search typed before the page's code has loaded is kept", async ({ page }
   await expect(cards(page)).toContainText("Viktor Axelsen");
 });
 
+test("filters picked while the page is still waking up all count", async ({ page }) => {
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Emulation.setCPUThrottlingRate", { rate: 8 });
+  await page.goto("/explore", { waitUntil: "commit" });
+  await page.getByLabel("Sport").selectOption("football");
+  await page.getByLabel("Format").selectOption("roundRobin");
+  await page.getByLabel("Sort by").selectOption("name");
+  await expect(cards(page)).toHaveCount(1, { timeout: 15_000 });
+  await expect(cards(page)).toContainText("Group C");
+  await expect(page).toHaveURL(/\/explore\?sport=football&format=roundRobin&sort=name$/);
+  await expect(page.getByLabel("Sort by")).toHaveValue("name");
+});
+
+test("only the menu starts a page fade, because taps are ignored while one is prepared", async ({ page }) => {
+  await page.addInitScript(() => {
+    const start = document.startViewTransition;
+    document.startViewTransition = function (...args: Parameters<typeof start>) { document.documentElement.dataset.fades = String(Number(document.documentElement.dataset.fades ?? 0) + 1); return start.apply(this, args); };
+  });
+  const fades = () => page.evaluate(() => Number(document.documentElement.dataset.fades ?? 0));
+  await page.goto("/explore");
+  await box(page).fill("axelsen");
+  await expect(page).toHaveURL(/q=axelsen$/);
+  await page.getByLabel("Sport").selectOption("badminton");
+  await expect(page).toHaveURL(/q=axelsen&sport=badminton$/);
+  await expect(cards(page)).toHaveCount(1);
+  expect(await fades()).toBe(0);
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Host" }).click();
+  await expect(page).toHaveURL(/\/host$/);
+  await expect.poll(fades).toBeGreaterThan(0);
+});
+
 test("Paris 2024: five events, a retirement shown as one, and every game score", async ({ page }) => {
   await page.goto("/c/paris-2024-badminton");
   await expect(page.getByRole("link", { name: / bracket$/ })).toHaveCount(5);

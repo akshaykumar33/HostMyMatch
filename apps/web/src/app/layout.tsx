@@ -42,7 +42,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             Skip to content
           </a>
           <TopBar />
-          <ViewTransition default="none" update="page">
+          {/* Only menu links ask for the page fade. React ignores taps while it prepares one, so updates inside a page must never start it. */}
+          <ViewTransition default="none" update={{ page: "page", default: "none" }}>
             <main id="main" className="min-w-0">{children}</main>
           </ViewTransition>
           <footer className="border-t border-line pb-28 md:pb-0">

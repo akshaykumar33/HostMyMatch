@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Crown, Search } from "lucide-react";
@@ -27,33 +27,52 @@ function toListing(t: Tournament): Listing {
   };
 }
 
-// The address bar holds the filters, so a search can be shared, bookmarked and reopened.
-const listeners = new Set<() => void>();
-const changed = () => listeners.forEach((l) => l());
-const subscribe = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; };
-const query = () => window.location.search;
-const noQuery = () => "";
+const fromAddress = (search: string) => { const p = new URLSearchParams(search); return readFilters((k) => p.get(k), SPORTS_BY_FOCUS); };
 
-/** Tells the list when a link or the back button changes the address. Kept apart so the page itself stays static. */
-function AddressWatch() {
-  const params = useSearchParams();
-  useEffect(changed, [params]);
+/** Reports the address when a link or the back button changes it. Kept apart so the page itself stays static. */
+function AddressWatch({ onAddress }: { onAddress: (query: string) => void }) {
+  const query = useSearchParams().toString();
+  useEffect(() => onAddress(query), [query, onAddress]);
   return null;
 }
 
 export function Explorer({ real }: { real: Listing[] }) {
   const mine = useTournaments();
-  const raw = useSyncExternalStore(subscribe, query, noQuery);
-  const filters = useMemo(() => { const p = new URLSearchParams(raw); return readFilters((k) => p.get(k), SPORTS_BY_FOCUS); }, [raw]);
+  const [filters, setFilters] = useState(NO_FILTERS);
   const all = useMemo(() => [...real, ...(mine ?? []).map(toListing)], [real, mine]);
   const shown = useMemo(() => search(all, filters, sportName), [all, filters]);
   const searchBox = useRef<HTMLInputElement>(null);
 
-  const apply = useCallback((next: Filters) => {
-    window.history.replaceState(null, "", `${window.location.pathname}${writeFilters(next)}`);
-    changed();
+  // This component holds the filters. The address is a copy, so a search can be shared and reopened.
+  // Our own writes come back through the router late and out of step; `written` tells them apart from
+  // a real change of address, which is the only thing that may replace what the person picked.
+  const written = useRef<string[]>([]);
+  const touched = useRef(false);
+  const first = useRef(true);
+  const apply = useCallback((next: Filters) => { touched.current = true; setFilters(next); }, []);
+  const set = (change: Partial<Filters>) => { touched.current = true; setFilters((f) => ({ ...f, ...change })); };
+
+  const onAddress = useCallback((query: string) => {
+    const own = written.current.indexOf(query);
+    if (own >= 0) { written.current.splice(0, own + 1); return; }
+    const early = first.current && touched.current;
+    first.current = false;
+    if (early) return; // picked before the page was ready: that wins over the address
+    touched.current = false;
+    setFilters(fromAddress(query));
   }, []);
-  const set = (change: Partial<Filters>) => apply({ ...filters, ...change });
+
+  // Wait for a pause in typing: browsers limit how often a page may rewrite its address.
+  useEffect(() => {
+    if (!touched.current) return;
+    const timer = setTimeout(() => {
+      const query = writeFilters(filters);
+      if (query === window.location.search) return;
+      written.current.push(query.slice(1));
+      window.history.replaceState(null, "", `${window.location.pathname}${query}`);
+    }, 200);
+    return () => clearTimeout(timer);
+  }, [filters]);
 
   // On a slow phone people can search before this code has loaded. Take over what is already there.
   const adopt = useCallback((form: HTMLFormElement | null) => {
@@ -70,7 +89,7 @@ export function Explorer({ real }: { real: Listing[] }) {
 
   return (
     <>
-      <Suspense fallback={null}><AddressWatch /></Suspense>
+      <Suspense fallback={null}><AddressWatch onAddress={onAddress} /></Suspense>
       <form ref={adopt} role="search" aria-label="Tournaments" onSubmit={(e) => e.preventDefault()} className="mt-8 grid grid-cols-2 gap-x-3 gap-y-4 sm:gap-x-4 lg:grid-cols-[minmax(0,1.6fr)_repeat(4,minmax(0,1fr))]">
         <label className="col-span-2 grid gap-2 lg:col-span-1">
           <span className="text-sm font-semibold">Search</span>
