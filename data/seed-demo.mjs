@@ -9,22 +9,23 @@ import { connections, migrate } from "./migrate.mjs";
 const PALETTE = ["#4f7dff", "#ff5c5c", "#2fbf71", "#b86bff", "#ff9f1c", "#18c2c9", "#ff4fa3", "#9aa7bd"];
 const code = (name, i) => name.replace(/[^\p{L}\p{N}]/gu, "").slice(0, 3).toUpperCase() || `T${i + 1}`;
 
-/** Example accounts must never reach a shared database. */
+/** Example data stays on this computer unless the owner says otherwise. It is invented, and it has no passwords: nobody can sign in with it. */
 export function assertLocal(host) {
   if (!["127.0.0.1", "localhost", "::1"].includes(host)) throw new Error(`Example data is for this computer only, not ${host}`);
 }
 
-export async function seedDemo({ log = console.log } = {}) {
-  assertLocal(connections.app.host);
+export async function seedDemo({ log = console.log, online = false } = {}) {
+  if (!online) assertLocal(connections.app.host);
   await migrate({ log });
   const db = new pg.Client(connections.app);
   await db.connect();
   const actAs = (user, tenant = "") => db.query("SELECT set_config('app.user_id', $1, true), set_config('app.tenant_id', $2, true)", [user, tenant]);
   const addResults = async (org, id, spec, entrants, by) => {
     const rows = Object.entries(recordedOf(play(spec, entrants)));
-    for (const [key, payload] of rows) {
-      await db.query("INSERT INTO results (tenant_id, tournament_id, match_key, payload, reported_by) VALUES ($1, $2, $3, $4, $5)", [org, id, key, payload, by]);
-    }
+    // One statement per tournament: an online database is a long round trip away.
+    await db.query(
+      "INSERT INTO results (tenant_id, tournament_id, match_key, payload, reported_by) SELECT $1::uuid, $2::uuid, r->>0, r->1, $4::uuid FROM jsonb_array_elements($3::jsonb) WITH ORDINALITY AS x(r, n) ORDER BY n",
+      [org, id, JSON.stringify(rows), by]);
     return rows.length;
   };
   const added = { clubs: 0, tournaments: 0, results: 0 };
@@ -65,13 +66,11 @@ export async function seedDemo({ log = console.log } = {}) {
           const id = (await db.query(
             "INSERT INTO tournaments (tenant_id, name, game, format, sport, settings, created_by, created_at) VALUES ($1, $2, $3, $4, $5, $6, $7, now() - make_interval(days => $8)) RETURNING id",
             [org, spec.name, spec.game, spec.format, spec.sport, settings, who("organizer"), spec.daysAgo])).rows[0].id;
-          const entrants = [];
-          for (const [i, name] of spec.entrants.entries()) {
-            const row = { name, code: code(name, i), color: PALETTE[i % PALETTE.length] };
-            entrants.push({ ...row, id: (await db.query(
-              "INSERT INTO entrants (tenant_id, tournament_id, seed, name, code, color) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id",
-              [org, id, i + 1, row.name, row.code, row.color])).rows[0].id });
-          }
+          const sides = spec.entrants.map((name, i) => ({ seed: i + 1, name, code: code(name, i), color: PALETTE[i % PALETTE.length] }));
+          const ids = new Map((await db.query(
+            "INSERT INTO entrants (tenant_id, tournament_id, seed, name, code, color) SELECT $1::uuid, $2::uuid, e.seed, e.name, e.code, e.color FROM jsonb_to_recordset($3::jsonb) AS e(seed int, name text, code text, color text) RETURNING id, seed",
+            [org, id, JSON.stringify(sides)])).rows.map((e) => [e.seed, e.id]));
+          const entrants = sides.map(({ seed, ...side }) => ({ ...side, id: ids.get(seed) }));
           await actAs(who("scorer"), org);
           results += await addResults(org, id, spec, entrants, who("scorer"));
         }
@@ -90,5 +89,5 @@ export async function seedDemo({ log = console.log } = {}) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  seedDemo().catch((e) => { console.error(e.message); process.exit(1); });
+  seedDemo({ online: process.argv.includes("--online") }).catch((e) => { console.error(e.message); process.exit(1); });
 }
