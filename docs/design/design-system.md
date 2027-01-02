@@ -65,10 +65,9 @@ and `.score`, which follow the theme. Page titles are 36 to 60 px and section ti
 
 - CSS for entrances and press feedback. Motion (the library) for springs that follow a finger or can be interrupted:
   navigation pill, score roll, draggable sheet, champion moment. React view transitions between pages.
-- One signature movement per theme, played once. Nothing loops except the live dot, the home page's 3D scene and the slow float
+- One signature movement per theme, played once. Nothing loops except the live dot and the slow float
   of the Violet, Cloud and Candy pictures, which stops with reduced motion.
-- The home page opens with a live 3D scene (`apps/web/src/components/hero3d/`). No other page uses 3D. Keep clouds and
-  gloves away from the sentence and the buttons. A pause button stops it.
+- No page uses 3D (ADR-0013). Page headers show a photo; each photo's licence and source is in `src/lib/photos.ts`.
 - GSAP is for movement tied to scrolling, only on the home page. It never changes how far the page scrolls.
 - With reduced motion, movement is removed and a short fade remains.
 - Translucent glass is for navigation only. It turns solid when the visitor asks for less transparency.
@@ -80,9 +79,12 @@ dressed in `apps/web/src/app/controls.css`, so keyboard, screen reader and form 
 dropdown list follows the theme where `appearance: base-select` exists (Chrome and Edge 135+, Safari 27+); Firefox keeps
 its own list. A `NumberField` needs `<label htmlFor>`: a wrapping label would name its minus button.
 
-Top bar and floating phone tab bar · Appearance menu · PageHero · FieldArt · Photo · SportIcon · SideTag · ScoreField
+Top bar and floating phone tab bar · Appearance menu · PageHero · FieldArt · Photo · SportIcon · SportTile (the icon on its
+sport family's colour) · ExplorerTree (the host area's folders) · SideTag · ScoreField
 (type or tap) · Flip (rolling number) · Bracket (one round at a time on phones) · Scoreboard · StatusChip · buttons
 (`btn-accent`, `btn-quiet`, `btn-field`, `btn-danger`) · report sheet.
+
+Icons are Phosphor, two-tone, filled for the current page. Do not mix in another set.
 
 ## 8. Information architecture and flows by role
 
