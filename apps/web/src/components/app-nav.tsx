@@ -3,17 +3,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
-import { Home, MapPin, PlusCircle, Trophy, UserRound, type LucideIcon } from "lucide-react";
+import { Compass, Home, PlusCircle, Trophy, UserRound, type LucideIcon } from "lucide-react";
 import * as m from "motion/react-m";
 import { AppearanceMenu } from "./appearance-menu";
 import { Logo } from "./brand";
 
 // The five areas of the product (design system §7). Same order on desktop and phone.
 const items: { href: string; label: string; icon: LucideIcon; match: (p: string) => boolean }[] = [
-  { href: "/", label: "Home", icon: Home, match: (p) => p === "/" || p.startsWith("/c/") },
+  { href: "/", label: "Home", icon: Home, match: (p) => p === "/" },
+  { href: "/explore", label: "Explore", icon: Compass, match: (p) => p.startsWith("/explore") || p.startsWith("/c/") },
   { href: "/tournaments", label: "Play", icon: Trophy, match: (p) => p === "/tournaments" || (p.startsWith("/tournaments/") && p !== "/tournaments/new") },
   { href: "/host", label: "Host", icon: PlusCircle, match: (p) => p.startsWith("/host") || p === "/tournaments/new" },
-  { href: "/venues", label: "Venues", icon: MapPin, match: (p) => p.startsWith("/venues") },
   { href: "/account", label: "Account", icon: UserRound, match: (p) => p.startsWith("/account") || p.startsWith("/invite") },
 ];
 

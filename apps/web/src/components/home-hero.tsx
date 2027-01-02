@@ -43,7 +43,7 @@ export function HomeHero() {
             </p>
             <div className="anim-rise mt-6 flex flex-wrap gap-3" style={{ animationDelay: "160ms" }}>
               <Link href="/tournaments/new" className="btn btn-lg btn-field">Create a tournament <ArrowRight size={20} aria-hidden /></Link>
-              <Link href="/tournaments" className="btn btn-lg btn-field-quiet">My tournaments</Link>
+              <Link href="/explore" className="btn btn-lg btn-field-quiet">Explore tournaments</Link>
             </div>
           </div>
         </div>

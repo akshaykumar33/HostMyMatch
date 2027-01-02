@@ -21,7 +21,7 @@ test("every page wears the same theme, whatever its sport", async ({ page }) => 
   await page.getByRole("group", { name: "See it for your sport" }).getByText("Karate").click();
   await expect(page.getByText("Kumite, final")).toBeVisible();
   expect(await field()).toBe(home);
-  for (const path of ["/sports/judo", "/sports/football", "/tournaments", "/tournaments/new?sport=chess", "/venues", "/host", "/account", "/c/world-cup-2022", "/c/world-cup-2022/group-c", "/c/world-cup-2022/m/R4M1"]) {
+  for (const path of ["/sports/judo", "/sports/football", "/tournaments", "/tournaments/new?sport=chess", "/venues", "/host", "/account", "/explore", "/c/paris-2024-badminton/mens-singles", "/c/world-cup-2022", "/c/world-cup-2022/group-c", "/c/world-cup-2022/m/R4M1"]) {
     await page.goto(path);
     await expect(page.getByRole("heading").first()).toBeVisible();
     expect(await field(), path).toBe(home);

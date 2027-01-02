@@ -95,7 +95,7 @@ Top bar and floating phone tab bar · Appearance menu · PageHero · FieldArt ·
 | **Venues** | Venue manager, everyone | List slots → Book → Host there |
 | **Account** | Everyone | Profile, organizations, roles, invitations |
 
-Navigation (phone bottom bar): **Home · Play · Host · Venues · Account**. Desktop top bar shows the same five.
+Navigation (phone bottom bar): **Home · Explore · Play · Host · Account**. Venues is linked from the home page and the footer until booking exists. Desktop top bar shows the same five.
 Every screen designs: loading (skeleton), empty (with the next action), error (what happened and how to fix),
 permission denied, offline, and the populated state.
 
