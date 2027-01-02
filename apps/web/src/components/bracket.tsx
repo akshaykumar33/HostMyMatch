@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import Link from "next/link";
 import { roundName, type KnockoutMatch, type KnockoutState, type Participant } from "@hostmymatch/competition-engine";
 import { RoundScroller } from "./round-scroller";
@@ -95,12 +95,16 @@ function Champion({ team }: { team: Participant | null }) {
       </div>
     );
   }
+  const words = team.name.split(" ");
   return (
-    <div className="slab bg-accent px-5 py-5 text-accent-ink">
+    <div data-champion className="slab bg-accent px-5 py-5 text-accent-ink">
       <p className="text-sm font-semibold">Champion</p>
       <div className="mt-2 flex flex-col items-start gap-2">
         <TeamBadge team={team} size="md" />
-        <span className="display text-4xl font-black">{team.name}</span>
+        <span className={`display max-w-full font-black wrap-anywhere ${words.some((x) => x.length > 7) ? "text-3xl" : "text-4xl"}`}>
+          {/* Short hyphenated names such as Se-young stay in one piece. */}
+          {words.map((word, i) => <Fragment key={i}>{i > 0 && " "}<span className={word.length < 10 ? "whitespace-nowrap" : ""}>{word}</span></Fragment>)}
+        </span>
       </div>
     </div>
   );
@@ -162,13 +166,17 @@ function Row({ match, side }: { match: KnockoutMatch; side: "home" | "away" }) {
   const score = match.result?.[side];
   const pens = match.result?.penalties?.[side];
   const color = team?.color ?? "var(--line-strong)";
+  const pair = team?.name.split(" / ");
+  const retired = match.result?.retired === side;
+  const long = (team?.name.length ?? 0) > (retired ? 10 : 13);
   return (
     <div className={`flex h-12 items-center md:h-9 gap-2.5 pr-0 ${complete && !won ? "text-ink-3" : "text-ink"}`}>
       <span aria-hidden className="h-full w-1.5 shrink-0" style={{ background: color }} />
       <TeamBadge team={team} />
-      <span key={team?.id ?? "open"} className={`anim-advance min-w-0 flex-1 truncate text-[15px] ${won ? "font-bold" : ""}`}>
-        {team?.name ?? (match.status === "bye" ? "Bye" : "To be decided")}
+      <span key={team?.id ?? "open"} className={`anim-advance min-w-0 flex-1 ${pair?.length === 2 ? "text-[13px] leading-[1.15]" : long ? "line-clamp-2 break-words text-[13px] leading-[1.15]" : "truncate text-[15px]"} ${won ? "font-bold" : ""}`}>
+        {pair?.length === 2 ? <><span className="block truncate">{pair[0]}</span> <span className="block truncate">{pair[1]}</span></> : team?.name ?? (match.status === "bye" ? "Bye" : "To be decided")}
       </span>
+      {retired && <span className="text-xs text-ink-3">retired</span>}
       {pens !== undefined && <span className="tabular text-xs text-ink-3">({pens})</span>}
       <span
         className={`display tabular grid h-full w-12 place-items-center md:w-9 text-xl font-black`}
@@ -185,5 +193,6 @@ function describe(m: KnockoutMatch): string {
   const a = m.away?.name ?? "to be decided";
   if (m.status !== "complete" || !m.result) return `${h} versus ${a}, not played yet`;
   const pens = m.result.penalties ? `, ${m.result.penalties.home}–${m.result.penalties.away} on penalties` : "";
-  return `${h} ${m.result.home}, ${a} ${m.result.away}${pens}. Winner ${m.winner?.name}`;
+  const out = m.result.retired ? `, ${m.result.retired === "home" ? h : a} retired` : "";
+  return `${h} ${m.result.home}, ${a} ${m.result.away}${pens}${out}. Winner ${m.winner?.name}`;
 }

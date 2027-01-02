@@ -38,6 +38,7 @@ export default function Home() {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/tournaments/new?sport=badminton" className="btn btn-accent">Create a badminton draw</Link>
               <Link href="/sports/badminton" className={quiet}>How it works</Link>
+              <Link href="/c/paris-2024-badminton" className={quiet}>Paris 2024 results</Link>
             </div>
           </div>
         </article>
@@ -109,6 +110,7 @@ export default function Home() {
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href={`/c/${worldCup.slug}`} className="btn btn-accent">Open the knockout bracket <ArrowRight size={18} aria-hidden /></Link>
             <Link href={`/c/${worldCup.slug}/group-c`} className="btn btn-quiet">See the Group C table</Link>
+            <Link href="/explore" className="btn btn-quiet">Explore every result</Link>
           </div>
           <p className="mt-6 text-sm text-ink-3">
             Scores from <a href={worldCup.source} className="underline underline-offset-4 hover:text-ink">Wikipedia</a>, checked {worldCup.verifiedOn}. Photos from <a href="https://unsplash.com" className="underline underline-offset-4 hover:text-ink">Unsplash</a>.

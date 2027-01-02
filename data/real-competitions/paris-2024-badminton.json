@@ -1,0 +1,297 @@
+{
+  "$comment": "Real public results. Generated from the wikitext of each source below on the verified date; every winner, medal and game score was checked against the source and the rules of badminton. home and away are games won; a game cut short by a retirement is not counted. Colours are chosen for legibility, by country.",
+  "licence": "Facts from Wikipedia, text available under CC BY-SA 4.0",
+  "verifiedOn": "2027-01-02",
+  "competition": {
+    "name": "Paris 2024 badminton",
+    "sport": "Badminton",
+    "venue": "Porte de La Chapelle Arena",
+    "city": "Paris",
+    "country": "France",
+    "startsOn": "2024-07-27",
+    "endsOn": "2024-08-05"
+  },
+  "events": [
+    {
+      "slug": "mens-singles",
+      "name": "Men's singles",
+      "source": "https://en.wikipedia.org/wiki/Badminton_at_the_2024_Summer_Olympics_–_Men's_singles",
+      "competitors": 41,
+      "nations": 36,
+      "startsOn": "2024-07-27",
+      "endsOn": "2024-08-05",
+      "participants": [
+        { "id": "shi-yuqi", "name": "Shi Yuqi", "code": "CHN", "color": "#C8102E" },
+        { "id": "kunlavut-vitidsarn", "name": "Kunlavut Vitidsarn", "code": "THA", "color": "#2D2A4A" },
+        { "id": "kenta-nishimoto", "name": "Kenta Nishimoto", "code": "JPN", "color": "#1B3C8C" },
+        { "id": "anders-antonsen", "name": "Anders Antonsen", "code": "DEN", "color": "#B3122B" },
+        { "id": "lee-zii-jia", "name": "Lee Zii Jia", "code": "MAS", "color": "#F2B705" },
+        { "id": "toma-junior-popov", "name": "Toma Junior Popov", "code": "FRA", "color": "#21304D" },
+        { "id": "chou-tien-chen", "name": "Chou Tien-chen", "code": "TPE", "color": "#1D6FA5" },
+        { "id": "kodai-naraoka", "name": "Kodai Naraoka", "code": "JPN", "color": "#1B3C8C" },
+        { "id": "prannoy-h-s", "name": "Prannoy H. S.", "code": "IND", "color": "#1F6FD0" },
+        { "id": "lakshya-sen", "name": "Lakshya Sen", "code": "IND", "color": "#1F6FD0" },
+        { "id": "loh-kean-yew", "name": "Loh Kean Yew", "code": "SGP", "color": "#E0383E" },
+        { "id": "li-shifeng", "name": "Li Shifeng", "code": "CHN", "color": "#C8102E" },
+        { "id": "viktor-axelsen", "name": "Viktor Axelsen", "code": "DEN", "color": "#B3122B" }
+      ],
+      "draw": [
+        "shi-yuqi",
+        null,
+        "kunlavut-vitidsarn",
+        "kenta-nishimoto",
+        "anders-antonsen",
+        null,
+        "lee-zii-jia",
+        "toma-junior-popov",
+        "chou-tien-chen",
+        "kodai-naraoka",
+        "prannoy-h-s",
+        "lakshya-sen",
+        "loh-kean-yew",
+        "li-shifeng",
+        "viktor-axelsen",
+        null
+      ],
+      "matches": {
+        "R1M2": { "home": 2, "away": 1, "games": [ [16, 21], [21, 14], [21, 12] ], "date": "2024-08-01" },
+        "R1M4": { "home": 2, "away": 0, "games": [ [21, 13], [24, 22] ], "date": "2024-08-01" },
+        "R1M5": { "home": 2, "away": 0, "games": [ [21, 12], [21, 16] ], "date": "2024-08-01" },
+        "R1M6": { "home": 0, "away": 2, "games": [ [12, 21], [6, 21] ], "date": "2024-08-01" },
+        "R1M7": { "home": 2, "away": 0, "games": [ [23, 21], [21, 15] ], "date": "2024-08-01" },
+        "R2M1": { "home": 0, "away": 2, "games": [ [12, 21], [10, 21] ], "date": "2024-08-02" },
+        "R2M2": { "home": 0, "away": 2, "games": [ [17, 21], [15, 21] ], "date": "2024-08-02" },
+        "R2M3": { "home": 1, "away": 2, "games": [ [21, 19], [15, 21], [12, 21] ], "date": "2024-08-02" },
+        "R2M4": { "home": 0, "away": 2, "games": [ [9, 21], [17, 21] ], "date": "2024-08-02" },
+        "R3M1": { "home": 2, "away": 0, "games": [ [21, 14], [21, 15] ], "date": "2024-08-04" },
+        "R3M2": { "home": 0, "away": 2, "games": [ [20, 22], [14, 21] ], "date": "2024-08-04" },
+        "R4M1": { "home": 0, "away": 2, "games": [ [11, 21], [11, 21] ], "date": "2024-08-05" }
+      },
+      "thirdPlace": {
+        "homeId": "lee-zii-jia",
+        "awayId": "lakshya-sen",
+        "home": 2,
+        "away": 1,
+        "games": [
+          [13, 21],
+          [21, 16],
+          [21, 11]
+        ],
+        "date": "2024-08-05"
+      }
+    },
+    {
+      "slug": "womens-singles",
+      "name": "Women's singles",
+      "source": "https://en.wikipedia.org/wiki/Badminton_at_the_2024_Summer_Olympics_–_Women's_singles",
+      "competitors": 39,
+      "nations": 34,
+      "startsOn": "2024-07-27",
+      "endsOn": "2024-08-05",
+      "participants": [
+        { "id": "an-se-young", "name": "An Se-young", "code": "KOR", "color": "#0F4C9C" },
+        { "id": "akane-yamaguchi", "name": "Akane Yamaguchi", "code": "JPN", "color": "#1B3C8C" },
+        { "id": "supanida-katethong", "name": "Supanida Katethong", "code": "THA", "color": "#2D2A4A" },
+        { "id": "ratchanok-intanon", "name": "Ratchanok Intanon", "code": "THA", "color": "#2D2A4A" },
+        { "id": "gregoria-mariska-tunjung", "name": "Gregoria Mariska Tunjung", "code": "INA", "color": "#D7263D" },
+        { "id": "kim-ga-eun", "name": "Kim Ga-eun", "code": "KOR", "color": "#0F4C9C" },
+        { "id": "yeo-jia-min", "name": "Yeo Jia Min", "code": "SGP", "color": "#E0383E" },
+        { "id": "aya-ohori", "name": "Aya Ohori", "code": "JPN", "color": "#1B3C8C" },
+        { "id": "beiwen-zhang", "name": "Beiwen Zhang", "code": "USA", "color": "#1F2A5A" },
+        { "id": "carolina-marin", "name": "Carolina Marín", "code": "ESP", "color": "#C99700" },
+        { "id": "p-v-sindhu", "name": "P. V. Sindhu", "code": "IND", "color": "#1F6FD0" },
+        { "id": "he-bingjiao", "name": "He Bingjiao", "code": "CHN", "color": "#C8102E" },
+        { "id": "chen-yufei", "name": "Chen Yufei", "code": "CHN", "color": "#C8102E" }
+      ],
+      "draw": [
+        "an-se-young",
+        null,
+        "akane-yamaguchi",
+        "supanida-katethong",
+        "ratchanok-intanon",
+        null,
+        "gregoria-mariska-tunjung",
+        "kim-ga-eun",
+        "yeo-jia-min",
+        "aya-ohori",
+        "beiwen-zhang",
+        "carolina-marin",
+        "p-v-sindhu",
+        "he-bingjiao",
+        "chen-yufei",
+        null
+      ],
+      "matches": {
+        "R1M2": { "home": 2, "away": 0, "games": [ [21, 6], [21, 13] ], "date": "2024-08-01" },
+        "R1M4": { "home": 2, "away": 1, "games": [ [21, 4], [8, 21], [23, 21] ], "date": "2024-08-01" },
+        "R1M5": { "home": 1, "away": 2, "games": [ [21, 11], [14, 21], [22, 24] ], "date": "2024-08-01" },
+        "R1M6": { "home": 1, "away": 2, "games": [ [21, 12], [9, 21], [18, 21] ], "date": "2024-08-01" },
+        "R1M7": { "home": 0, "away": 2, "games": [ [19, 21], [14, 21] ], "date": "2024-08-01" },
+        "R2M1": { "home": 2, "away": 1, "games": [ [15, 21], [21, 17], [21, 8] ], "date": "2024-08-03" },
+        "R2M2": { "home": 0, "away": 2, "games": [ [23, 25], [9, 21] ], "date": "2024-08-03" },
+        "R2M3": { "home": 0, "away": 2, "games": [ [13, 21], [14, 21] ], "date": "2024-08-03" },
+        "R2M4": { "home": 2, "away": 0, "games": [ [21, 16], [21, 17] ], "date": "2024-08-03" },
+        "R3M1": { "home": 2, "away": 1, "games": [ [11, 21], [21, 13], [21, 16] ], "date": "2024-08-04" },
+        "R3M2": { "home": 1, "away": 0, "retired": "home", "games": [ [21, 14], [10, 8] ], "date": "2024-08-04" },
+        "R4M1": { "home": 2, "away": 0, "games": [ [21, 13], [21, 16] ], "date": "2024-08-05" }
+      },
+      "thirdPlace": {
+        "homeId": "gregoria-mariska-tunjung",
+        "awayId": "carolina-marin",
+        "home": 0,
+        "away": 0,
+        "games": [],
+        "date": "2024-08-05",
+        "walkover": "home"
+      }
+    },
+    {
+      "slug": "mens-doubles",
+      "name": "Men's doubles",
+      "source": "https://en.wikipedia.org/wiki/Badminton_at_the_2024_Summer_Olympics_–_Men's_doubles",
+      "competitors": 34,
+      "nations": 15,
+      "startsOn": "2024-07-27",
+      "endsOn": "2024-08-04",
+      "participants": [
+        { "id": "liang-weikeng-wang-chang", "name": "Liang Weikeng / Wang Chang", "code": "CHN", "color": "#C8102E" },
+        { "id": "fajar-alfian-muhammad-rian-ardianto", "name": "Fajar Alfian / Muhammad Rian Ardianto", "code": "INA", "color": "#D7263D" },
+        { "id": "satwiksairaj-rankireddy-chirag-shetty", "name": "Satwiksairaj Rankireddy / Chirag Shetty", "code": "IND", "color": "#1F6FD0" },
+        { "id": "aaron-chia-soh-wooi-yik", "name": "Aaron Chia / Soh Wooi Yik", "code": "MAS", "color": "#F2B705" },
+        { "id": "kim-astrup-anders-skaarup-rasmussen", "name": "Kim Astrup / Anders Skaarup Rasmussen", "code": "DEN", "color": "#B3122B" },
+        { "id": "kang-min-hyuk-seo-seung-jae", "name": "Kang Min-hyuk / Seo Seung-jae", "code": "KOR", "color": "#0F4C9C" },
+        { "id": "supak-jomkoh-kittinupong-kedren", "name": "Supak Jomkoh / Kittinupong Kedren", "code": "THA", "color": "#2D2A4A" },
+        { "id": "lee-yang-wang-chi-lin", "name": "Lee Yang / Wang Chi-lin", "code": "TPE", "color": "#1D6FA5" }
+      ],
+      "draw": [
+        "liang-weikeng-wang-chang",
+        "fajar-alfian-muhammad-rian-ardianto",
+        "satwiksairaj-rankireddy-chirag-shetty",
+        "aaron-chia-soh-wooi-yik",
+        "kim-astrup-anders-skaarup-rasmussen",
+        "kang-min-hyuk-seo-seung-jae",
+        "supak-jomkoh-kittinupong-kedren",
+        "lee-yang-wang-chi-lin"
+      ],
+      "matches": {
+        "R1M1": { "home": 2, "away": 0, "games": [ [24, 22], [22, 20] ], "date": "2024-08-01" },
+        "R1M2": { "home": 1, "away": 2, "games": [ [21, 13], [14, 21], [16, 21] ], "date": "2024-08-01" },
+        "R1M3": { "home": 2, "away": 0, "games": [ [21, 19], [22, 20] ], "date": "2024-08-01" },
+        "R1M4": { "home": 0, "away": 2, "games": [ [14, 21], [17, 21] ], "date": "2024-08-01" },
+        "R2M1": { "home": 2, "away": 1, "games": [ [21, 19], [15, 21], [21, 17] ], "date": "2024-08-02" },
+        "R2M2": { "home": 1, "away": 2, "games": [ [21, 18], [17, 21], [10, 21] ], "date": "2024-08-02" },
+        "R3M1": { "home": 1, "away": 2, "games": [ [17, 21], [21, 18], [19, 21] ], "date": "2024-08-04" }
+      },
+      "thirdPlace": {
+        "homeId": "aaron-chia-soh-wooi-yik",
+        "awayId": "kim-astrup-anders-skaarup-rasmussen",
+        "home": 2,
+        "away": 1,
+        "games": [
+          [16, 21],
+          [22, 20],
+          [21, 19]
+        ],
+        "date": "2024-08-04"
+      }
+    },
+    {
+      "slug": "womens-doubles",
+      "name": "Women's doubles",
+      "source": "https://en.wikipedia.org/wiki/Badminton_at_the_2024_Summer_Olympics_–_Women's_doubles",
+      "competitors": 32,
+      "nations": 13,
+      "startsOn": "2024-07-27",
+      "endsOn": "2024-08-03",
+      "participants": [
+        { "id": "chen-qingchen-jia-yifan", "name": "Chen Qingchen / Jia Yifan", "code": "CHN", "color": "#C8102E" },
+        { "id": "gabriela-stoeva-stefani-stoeva", "name": "Gabriela Stoeva / Stefani Stoeva", "code": "BUL", "color": "#00805F" },
+        { "id": "kim-so-yeong-kong-hee-yong", "name": "Kim So-yeong / Kong Hee-yong", "code": "KOR", "color": "#0F4C9C" },
+        { "id": "pearly-tan-thinaah-muralitharan", "name": "Pearly Tan / Thinaah Muralitharan", "code": "MAS", "color": "#F2B705" },
+        { "id": "baek-ha-na-lee-so-hee", "name": "Baek Ha-na / Lee So-hee", "code": "KOR", "color": "#0F4C9C" },
+        { "id": "liu-shengshu-tan-ning", "name": "Liu Shengshu / Tan Ning", "code": "CHN", "color": "#C8102E" },
+        { "id": "nami-matsuyama-chiharu-shida", "name": "Nami Matsuyama / Chiharu Shida", "code": "JPN", "color": "#1B3C8C" },
+        { "id": "maiken-fruergaard-sara-thygesen", "name": "Maiken Fruergaard / Sara Thygesen", "code": "DEN", "color": "#B3122B" }
+      ],
+      "draw": [
+        "chen-qingchen-jia-yifan",
+        "gabriela-stoeva-stefani-stoeva",
+        "kim-so-yeong-kong-hee-yong",
+        "pearly-tan-thinaah-muralitharan",
+        "baek-ha-na-lee-so-hee",
+        "liu-shengshu-tan-ning",
+        "nami-matsuyama-chiharu-shida",
+        "maiken-fruergaard-sara-thygesen"
+      ],
+      "matches": {
+        "R1M1": { "home": 2, "away": 0, "games": [ [21, 15], [21, 8] ], "date": "2024-08-01" },
+        "R1M2": { "home": 0, "away": 2, "games": [ [12, 21], [13, 21] ], "date": "2024-08-01" },
+        "R1M3": { "home": 0, "away": 2, "games": [ [9, 21], [13, 21] ], "date": "2024-08-01" },
+        "R1M4": { "home": 2, "away": 0, "games": [ [21, 7], [21, 12] ], "date": "2024-08-01" },
+        "R2M1": { "home": 2, "away": 1, "games": [ [21, 12], [18, 21], [21, 15] ], "date": "2024-08-02" },
+        "R2M2": { "home": 2, "away": 0, "games": [ [21, 16], [21, 19] ], "date": "2024-08-02" },
+        "R3M1": { "home": 2, "away": 0, "games": [ [22, 20], [21, 15] ], "date": "2024-08-03" }
+      },
+      "thirdPlace": {
+        "homeId": "pearly-tan-thinaah-muralitharan",
+        "awayId": "nami-matsuyama-chiharu-shida",
+        "home": 0,
+        "away": 2,
+        "games": [
+          [11, 21],
+          [11, 21]
+        ],
+        "date": "2024-08-03"
+      }
+    },
+    {
+      "slug": "mixed-doubles",
+      "name": "Mixed doubles",
+      "source": "https://en.wikipedia.org/wiki/Badminton_at_the_2024_Summer_Olympics_–_Mixed_doubles",
+      "competitors": 30,
+      "nations": 13,
+      "startsOn": "2024-07-27",
+      "endsOn": "2024-08-02",
+      "participants": [
+        { "id": "zheng-siwei-huang-yaqiong", "name": "Zheng Siwei / Huang Yaqiong", "code": "CHN", "color": "#C8102E" },
+        { "id": "feng-yanzhe-huang-dongping", "name": "Feng Yanzhe / Huang Dongping", "code": "CHN", "color": "#C8102E" },
+        { "id": "yuta-watanabe-arisa-higashino", "name": "Yuta Watanabe / Arisa Higashino", "code": "JPN", "color": "#1B3C8C" },
+        { "id": "dechapol-puavaranukroh-sapsiree-taerattanachai", "name": "Dechapol Puavaranukroh / Sapsiree Taerattanachai", "code": "THA", "color": "#2D2A4A" },
+        { "id": "tang-chun-man-tse-ying-suet", "name": "Tang Chun Man / Tse Ying Suet", "code": "HKG", "color": "#8E1B3A" },
+        { "id": "seo-seung-jae-chae-yoo-jung", "name": "Seo Seung-jae / Chae Yoo-jung", "code": "KOR", "color": "#0F4C9C" },
+        { "id": "kim-won-ho-jeong-na-eun", "name": "Kim Won-ho / Jeong Na-eun", "code": "KOR", "color": "#0F4C9C" },
+        { "id": "chen-tang-jie-toh-ee-wei", "name": "Chen Tang Jie / Toh Ee Wei", "code": "MAS", "color": "#F2B705" }
+      ],
+      "draw": [
+        "zheng-siwei-huang-yaqiong",
+        "feng-yanzhe-huang-dongping",
+        "yuta-watanabe-arisa-higashino",
+        "dechapol-puavaranukroh-sapsiree-taerattanachai",
+        "tang-chun-man-tse-ying-suet",
+        "seo-seung-jae-chae-yoo-jung",
+        "kim-won-ho-jeong-na-eun",
+        "chen-tang-jie-toh-ee-wei"
+      ],
+      "matches": {
+        "R1M1": { "home": 2, "away": 0, "games": [ [21, 16], [21, 15] ], "date": "2024-07-31" },
+        "R1M2": { "home": 2, "away": 0, "games": [ [23, 21], [21, 14] ], "date": "2024-07-31" },
+        "R1M3": { "home": 0, "away": 2, "games": [ [15, 21], [10, 21] ], "date": "2024-07-31" },
+        "R1M4": { "home": 2, "away": 0, "games": [ [21, 19], [21, 14] ], "date": "2024-07-31" },
+        "R2M1": { "home": 2, "away": 0, "games": [ [21, 14], [21, 15] ], "date": "2024-08-01" },
+        "R2M2": { "home": 1, "away": 2, "games": [ [16, 21], [22, 20], [21, 23] ], "date": "2024-08-01" },
+        "R3M1": { "home": 2, "away": 0, "games": [ [21, 8], [21, 11] ], "date": "2024-08-02" }
+      },
+      "thirdPlace": {
+        "homeId": "yuta-watanabe-arisa-higashino",
+        "awayId": "seo-seung-jae-chae-yoo-jung",
+        "home": 2,
+        "away": 0,
+        "games": [
+          [21, 13],
+          [22, 20]
+        ],
+        "date": "2024-08-02"
+      }
+    }
+  ]
+}

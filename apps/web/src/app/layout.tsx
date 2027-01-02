@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { ViewTransition } from "react";
+import Link from "next/link";
 import { Anybody, Baloo_2, Big_Shoulders, Bricolage_Grotesque, Familjen_Grotesk, Fredoka, Inter, Manrope, Saira } from "next/font/google";
 import { BottomBar, TopBar } from "@/components/app-nav";
 import { MotionProvider } from "@/components/motion-provider";
@@ -41,13 +42,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             Skip to content
           </a>
           <TopBar />
-          <ViewTransition default="none" update="page">
+          {/* Only menu links ask for the page fade. React ignores taps while it prepares one, so updates inside a page must never start it. */}
+          <ViewTransition default="none" update={{ page: "page", default: "none" }}>
             <main id="main" className="min-w-0">{children}</main>
           </ViewTransition>
           <footer className="border-t border-line pb-28 md:pb-0">
             <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-4 py-8 text-sm text-ink-3 sm:px-6">
               <p className="text-base font-bold text-ink">Every match has a story.</p>
               <p>HostMyMatch is a prototype. Real results always show their source.</p>
+              <Link href="/venues" className="inline-flex min-h-11 items-center font-semibold text-ink-2 hover:text-ink">Venues</Link>
             </div>
           </footer>
           <BottomBar />

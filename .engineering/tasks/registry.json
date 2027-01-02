@@ -1359,6 +1359,48 @@
       "adrs": [
         "ADR-0008"
       ]
+    },
+    {
+      "id": "P3-017",
+      "title": "Explore page with search and filters, and real Paris 2024 badminton results",
+      "phase": 3,
+      "milestone": "M3.1",
+      "priority": "P1",
+      "risk": "T2",
+      "status": "done",
+      "owner": "frontend-engineer",
+      "dependsOn": [
+        "P3-016"
+      ],
+      "acceptance": [
+        "Search finds an event by name, player, sport or place, and filters by sport, format and status combine",
+        "A search can be shared as a link and survives reload and the back button",
+        "Real, own and example tournaments are told apart",
+        "Five Paris 2024 events replay through the engine to the real medalists, including a retirement and a walkover",
+        "Every result names its source"
+      ],
+      "evidence": [
+        "apps/web/src/app/explore/explorer.tsx",
+        "apps/web/src/app/c/paris-2024-badminton/page.tsx",
+        "data/real-competitions/paris-2024-badminton.json",
+        "packages/competition-engine/src/paris-2024.test.ts",
+        "apps/web/e2e/explore.spec.ts",
+        "cmd: pnpm --filter @hostmymatch/competition-engine test -> 69 passed",
+        "cmd: playwright test -> 88 passed, 2 skipped"
+      ],
+      "risks": [
+        "Tournaments saved through the API are not listed yet; that is step 4",
+        "Paris group matches are not included",
+        "Organizers cannot record a retirement yet; only the engine understands one"
+      ],
+      "files": [
+        "apps/web/",
+        "data/real-competitions/",
+        "packages/competition-engine/"
+      ],
+      "adrs": [
+        "ADR-0008"
+      ]
     }
   ]
 }

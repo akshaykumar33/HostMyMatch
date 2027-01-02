@@ -3,19 +3,22 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
-import { Home, MapPin, PlusCircle, Trophy, UserRound, type LucideIcon } from "lucide-react";
+import { Compass, Home, PlusCircle, Trophy, UserRound, type LucideIcon } from "lucide-react";
 import * as m from "motion/react-m";
 import { AppearanceMenu } from "./appearance-menu";
 import { Logo } from "./brand";
 
 // The five areas of the product (design system §7). Same order on desktop and phone.
 const items: { href: string; label: string; icon: LucideIcon; match: (p: string) => boolean }[] = [
-  { href: "/", label: "Home", icon: Home, match: (p) => p === "/" || p.startsWith("/c/") },
+  { href: "/", label: "Home", icon: Home, match: (p) => p === "/" },
+  { href: "/explore", label: "Explore", icon: Compass, match: (p) => p.startsWith("/explore") || p.startsWith("/c/") },
   { href: "/tournaments", label: "Play", icon: Trophy, match: (p) => p === "/tournaments" || (p.startsWith("/tournaments/") && p !== "/tournaments/new") },
   { href: "/host", label: "Host", icon: PlusCircle, match: (p) => p.startsWith("/host") || p === "/tournaments/new" },
-  { href: "/venues", label: "Venues", icon: MapPin, match: (p) => p.startsWith("/venues") },
   { href: "/account", label: "Account", icon: UserRound, match: (p) => p.startsWith("/account") || p.startsWith("/invite") },
 ];
+
+/** Asks the layout for the page fade. */
+const PAGE_FADE = ["page"];
 
 // Reading the URL needs a Suspense boundary (Next.js 16): the bars render once with no active tab as
 // the static fallback, then highlight the active tab. Same markup, so nothing shifts.
@@ -34,7 +37,7 @@ function TopBarView({ path }: { path: string }) {
           {items.map(({ href, label, match }) => {
             const active = match(path);
             return (
-              <Link key={href} href={href} aria-current={active ? "page" : undefined}
+              <Link key={href} href={href} transitionTypes={PAGE_FADE} aria-current={active ? "page" : undefined}
                 className={`relative flex h-11 items-center px-4 text-[15px] font-semibold transition-colors ${active ? "text-ink" : "text-ink-2 hover:text-ink"}`}>
                 {active && <m.span layoutId="top-pill" aria-hidden className="absolute inset-0 rounded-full bg-surface-3" />}
                 <span className="relative">{label}</span>
@@ -67,7 +70,7 @@ function BottomBarView({ path }: { path: string }) {
           const active = match(path);
           return (
             <li key={href}>
-              <Link href={href} aria-current={active ? "page" : undefined}
+              <Link href={href} transitionTypes={PAGE_FADE} aria-current={active ? "page" : undefined}
                 className={`relative flex h-14 flex-col items-center justify-center gap-0.5 text-xs font-semibold ${active ? "text-accent-text" : "text-ink-2"}`}>
                 {active && <m.span layoutId="tab-pill" aria-hidden className="absolute inset-0 rounded-full bg-surface-3" />}
                 <Icon size={22} strokeWidth={active ? 2.4 : 2} aria-hidden className="relative" />
