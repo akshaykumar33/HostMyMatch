@@ -8,7 +8,7 @@ import { DB_CONFIG, Db } from "./db.ts";
 
 export interface AppOptions {
   db: pg.PoolConfig;
-  auth: { issuer: string; audience: string; keys?: JWTVerifyGetKey; jwksUri?: string; claimPrefix?: string };
+  auth: { issuer: string; audience: string; keys?: JWTVerifyGetKey; jwksUri?: string; claimPrefix?: string; allowUnconfirmedEmail?: boolean };
 }
 
 @Module({})
@@ -19,6 +19,7 @@ export class AppModule {
       issuer: options.auth.issuer,
       audience: options.auth.audience,
       claimPrefix: options.auth.claimPrefix,
+      allowUnconfirmedEmail: options.auth.allowUnconfirmedEmail,
       keys: options.auth.keys ?? createRemoteJWKSet(new URL(options.auth.jwksUri ?? `${options.auth.issuer}/protocol/openid-connect/certs`)),
     };
     return {

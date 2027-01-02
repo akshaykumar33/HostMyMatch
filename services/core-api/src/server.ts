@@ -9,6 +9,7 @@ const env = (k: string, d: string) => process.env[k] ?? d;
 export async function createApi() {
   const host = env("PGHOST", "127.0.0.1");
   const local = host === "127.0.0.1" || host === "localhost";
+  const issuer = env("OIDC_ISSUER", "http://localhost:8180/realms/hostmymatch");
   const app = await NestFactory.create(
     AppModule.configure({
       db: {
@@ -21,7 +22,8 @@ export async function createApi() {
         ...(process.env.VERCEL ? { max: 3, idleTimeoutMillis: 5_000 } : {}),
       },
       auth: {
-        issuer: env("OIDC_ISSUER", "http://localhost:8180/realms/hostmymatch"),
+        issuer,
+        allowUnconfirmedEmail: new URL(issuer).hostname === "localhost" && !process.env.VERCEL,
         audience: env("OIDC_AUDIENCE", "hostmymatch-api"),
         jwksUri: process.env.OIDC_JWKS_URI,
         claimPrefix: process.env.OIDC_CLAIM_PREFIX,
