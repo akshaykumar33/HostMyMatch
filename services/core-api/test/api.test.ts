@@ -16,7 +16,8 @@ const ISSUER = "https://id.hostmymatch.test/realms/hostmymatch";
 const AUDIENCE = "hostmymatch-api";
 const run = randomUUID().slice(0, 8);
 let app: INestApplication;
-let sign: (sub: string, email: string, opts?: { aud?: string; key?: CryptoKey }) => Promise<string>;
+let prefixed: INestApplication; // the same API behind a provider that prefixes its claims
+let sign: (sub: string, email: string, opts?: { aud?: string; key?: CryptoKey; claims?: Record<string, unknown> }) => Promise<string>;
 let attackerKey: CryptoKey;
 
 const http = () => request(app.getHttpServer());
@@ -34,7 +35,7 @@ beforeAll(async () => {
   attackerKey = (await generateKeyPair("RS256")).privateKey;
   const jwk = { ...(await exportJWK(publicKey)), kid: "test", alg: "RS256" };
   sign = (sub, email, opts = {}) =>
-    new SignJWT({ email, name: email.split("@")[0] })
+    new SignJWT(opts.claims ?? { email, name: email.split("@")[0] })
       .setProtectedHeader({ alg: "RS256", kid: "test" })
       .setSubject(sub).setIssuer(ISSUER).setAudience(opts.aud ?? AUDIENCE).setIssuedAt().setExpirationTime("5m")
       .sign(opts.key ?? privateKey);
@@ -44,6 +45,11 @@ beforeAll(async () => {
     { logger: false },
   );
   await app.init();
+  prefixed = await NestFactory.create(
+    AppModule.configure({ db: connections.app, auth: { issuer: ISSUER, audience: AUDIENCE, keys: createLocalJWKSet({ keys: [jwk] }), claimPrefix: "https://hostmymatch.test/" } }),
+    { logger: false },
+  );
+  await prefixed.init();
 
   alice = await sign(`alice-${run}`, `alice-${run}@example.test`);
   bob = await sign(`bob-${run}`, `bob-${run}@example.test`);
@@ -58,6 +64,7 @@ beforeAll(async () => {
 
 afterAll(async () => {
   await app?.close();
+  await prefixed?.close();
 });
 
 describe("sign-in (threat model #5)", () => {
@@ -67,6 +74,16 @@ describe("sign-in (threat model #5)", () => {
   });
   it("rejects a token issued for a different audience", async () => {
     await as(await sign(`eve-${run}`, "eve@example.test", { aud: "some-other-app" })).get("/me").expect(401);
+  });
+  it("rejects an email address nobody has confirmed", async () => {
+    await as(await sign(`eve-${run}`, "", { claims: { email: "eve@example.test", email_verified: false } })).get("/me").expect(401);
+  });
+  it("reads prefixed claims, and only those, when the provider uses them", async () => {
+    const me = (token: string) => request(prefixed.getHttpServer()).get("/me").set("Authorization", `Bearer ${token}`);
+    const p = "https://hostmymatch.test/";
+    await me(await sign(`fay-${run}`, "", { claims: { [`${p}email`]: `fay-${run}@example.test`, [`${p}email_verified`]: true } })).expect(200);
+    await me(await sign(`fay-${run}`, "", { claims: { [`${p}email`]: `fay-${run}@example.test`, [`${p}email_verified`]: false } })).expect(401);
+    await me(alice).expect(401);
   });
   it("a valid token maps to a user and lists their organizations", async () => {
     const r = await as(alice).get("/me").expect(200);
