@@ -70,3 +70,26 @@ test("a result can be cleared so an earlier one can be put right", async ({ page
   await page.getByRole("tab", { name: "Matches" }).click();
   await expect(page.getByRole("button", { name: /^Report / }).first()).toBeVisible();
 });
+
+test("a retirement and a no-show send the other side through", async ({ page }) => {
+  await page.goto("/tournaments/new?sport=badminton");
+  await page.getByLabel("Tournament name").fill("Ankle Cup");
+  await page.getByLabel("Teams or players, one per line").fill("Ana\nBea\nCam\nDee");
+  await page.getByRole("button", { name: "Create tournament" }).click();
+  const dialog = page.getByRole("dialog");
+  await page.getByRole("button", { name: /^Report / }).first().click();
+  await dialog.getByLabel("How did it end?").selectOption({ label: "Ana retired" });
+  await expect(dialog.getByText("Dee goes through.")).toBeVisible();
+  await dialog.getByRole("textbox").nth(0).fill("1");
+  await dialog.getByRole("textbox").nth(1).fill("0");
+  await dialog.getByRole("button", { name: "Save result" }).click();
+  await expect(dialog).toHaveCount(0);
+  await page.getByRole("button", { name: /^Report / }).first().click();
+  await dialog.getByLabel("How did it end?").selectOption({ label: "Cam did not turn up" });
+  await expect(dialog.getByRole("textbox")).toHaveCount(0);
+  await dialog.getByRole("button", { name: "Save result" }).click();
+  await expect(dialog).toHaveCount(0);
+  await page.getByRole("tab", { name: "Bracket" }).click();
+  await expect(page.getByRole("button", { name: /Ana retired\. Winner Dee/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Cam did not turn up\. Winner Bea/ })).toBeVisible();
+});
