@@ -20,6 +20,8 @@ export interface MatchResult {
   away: number;
   /** Shoot-out score when the match was level after play. */
   penalties?: { home: number; away: number };
+  /** The side that could not finish. The other side advances, whatever the score was by then. */
+  retired?: Side;
 }
 
 export type MatchStatus = 'waiting' | 'ready' | 'bye' | 'complete';
@@ -73,10 +75,11 @@ export function drawFromSeeds(participants: readonly Participant[]): (Participan
   return seedOrder(size).map((seed) => participants[seed - 1] ?? null);
 }
 
-/** Which side won. A level score needs a shoot-out; a level shoot-out is rejected. */
+/** Which side won. A retirement gives the match to the other side. Otherwise a level score needs a shoot-out; a level shoot-out is rejected. */
 export function winningSide(result: MatchResult): Side {
   if (!Number.isInteger(result.home) || !Number.isInteger(result.away) || result.home < 0 || result.away < 0)
     throw new InvalidResultError('scores must be non-negative integers');
+  if (result.retired) return result.retired === 'home' ? 'away' : 'home';
   if (result.home !== result.away) return result.home > result.away ? 'home' : 'away';
   const p = result.penalties;
   if (!p) throw new InvalidResultError('a knockout match level after play needs a penalty shoot-out');
